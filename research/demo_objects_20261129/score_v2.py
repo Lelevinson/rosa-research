@@ -5,10 +5,12 @@ import json, math, sys
 from collections import defaultdict
 s = json.load(open(sys.argv[1]))
 names = ['blue_on_tray', 'red_on_tray_random', 'closer_random', 'both_on_tray', 'unreachable_refused']
+if len(sys.argv) > 2 and sys.argv[2] == 'closer_only':
+    names = ['closer_random']       # extra takes: only the 'closer' prompt
 TRAY = (0.45, -0.28)
 res = defaultdict(list)
 for i, r in enumerate(s['requests']):
-    kind = names[i % 5]
+    kind = names[i % len(names)]
     fs = r.get('final_state') or {}
     calls = r.get('object_calls') or []
     ans = json.dumps(r.get('answer')).lower() if r.get('answer') else ''

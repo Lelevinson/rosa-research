@@ -1,0 +1,151 @@
+================================================================
+  ROSA interactive demo with objects
+  merged method (Levinson M + Martin bounded macro) + object tools, Sol; ground-truth poses; simulated gripper with grasp assist; demonstration only, not evaluated
+================================================================
+World reset: ok {'set_pose': True, 'home_ok': True, 'layout': {'red_block': [0.45, 0.1, 0.0], 'blue_block': [0.58, -0.08, 0.0]}, 'blocks': {'red_block': [0.45, 0.1, 0.0225], 'blue_block': [0.58, -0.08, 0.0225]}}
+Type a request, or: reset | random <seed> | fixed | unreachable | quit
+
+request> random 99
+Random start ON: every request starts from a fixed-seed random layout (seed 99 + request number).
+
+request> Which block is closer to the tray?
+Random start (seed 100): ok {'red_block': (0.384, 0.127, 0.217), 'blue_block': (0.552, 0.235, -0.053)}
+================================================================
+REQUEST 1: Which block is closer to the tray?
+================================================================
+
+-- model call 1 ...
+   model asks: get_object_pose {"name": "red_block"}
+   model asks: get_object_pose {"name": "blue_block"}
+   model asks: get_object_pose {"name": "tray"}
+   (tokens in 2037 / out 70, 4.3 s)
+   >> tool: get_object_pose {'name': 'red_block'}
+   [object] get_object_pose -> OK: red_block pose in the robot base frame (ground truth from the simulator)
+   << result: {"detail": "red_block pose in the robot base frame (ground truth from the simulator)", "evidence": {"held_by_gripper": false, "position": [0.384, 0.127, 0.0225], "resting_on": "table", "yaw_deg": 12.4}, "ok": true, "s...
+   >> tool: get_object_pose {'name': 'blue_block'}
+   << result: {"refused": true, "code": "one_object_tool_per_response", "reason": "call one object tool per response and wait for its result"}
+   >> tool: get_object_pose {'name': 'tray'}
+   << result: {"refused": true, "code": "one_object_tool_per_response", "reason": "call one object tool per response and wait for its result"}
+
+-- model call 2 ...
+   model asks: get_object_pose {"name": "blue_block"}
+   (tokens in 2284 / out 21, 1.9 s)
+   >> tool: get_object_pose {'name': 'blue_block'}
+   [object] get_object_pose -> OK: blue_block pose in the robot base frame (ground truth from the simulator)
+   << result: {"detail": "blue_block pose in the robot base frame (ground truth from the simulator)", "evidence": {"held_by_gripper": false, "position": [0.552, 0.235, 0.0225], "resting_on": "table", "yaw_deg": -3.0}, "ok": true, "...
+
+-- model call 3 ...
+   model asks: get_object_pose {"name": "tray"}
+   (tokens in 2396 / out 20, 2.1 s)
+   >> tool: get_object_pose {'name': 'tray'}
+   [object] get_object_pose -> OK: tray pose in the robot base frame (ground truth from the simulator)
+   << result: {"detail": "tray pose in the robot base frame (ground truth from the simulator)", "evidence": {"position": [0.45, -0.28, 0.0], "yaw_deg": 0.0}, "ok": true, "step": "done"}
+
+-- model call 4 ...
+   model asks: final_answer {"answer": {"closer_block": "red_block", "explanation": "The red block is closer to the tray in the table plane: its ...
+   (tokens in 2489 / out 109, 4.1 s)
+   >> tool: final_answer {'answer': {'closer_block': 'red_block', 'explanation': 'The red block is closer to the tray in the table plane: its ...
+   ** final answer accepted: {"closer_block": "red_block", "explanation": "The red block is closer to the tray in the table plane: its position is nearer to the tray along both the x and y axes."}
+   << result: Answer recorded.
+
+================================================================
+ANSWER: {"closer_block": "red_block", "explanation": "The red block is closer to the tray in the table plane: its position is nearer to the tray along both the x and y axes."}
+Independent final state: red_block x 0.384 y 0.127 z 0.022; blue_block x 0.552 y 0.235 z 0.022; held by gripper: nothing; on the tray: none
+Model calls 4, object calls 3, skill calls 0, 15.0 s
+================================================================
+
+request> Which block is closer to the tray?
+Random start (seed 101): ok {'red_block': (0.514, 0.026, 0.372), 'blue_block': (0.617, 0.132, 0.131)}
+================================================================
+REQUEST 2: Which block is closer to the tray?
+================================================================
+
+-- model call 1 ...
+   model asks: get_object_pose {"name": "red_block"}
+   model asks: get_object_pose {"name": "blue_block"}
+   model asks: get_object_pose {"name": "tray"}
+   (tokens in 2037 / out 70, 3.1 s)
+   >> tool: get_object_pose {'name': 'red_block'}
+   [object] get_object_pose -> OK: red_block pose in the robot base frame (ground truth from the simulator)
+   << result: {"detail": "red_block pose in the robot base frame (ground truth from the simulator)", "evidence": {"held_by_gripper": false, "position": [0.514, 0.026, 0.0225], "resting_on": "table", "yaw_deg": 21.3}, "ok": true, "s...
+   >> tool: get_object_pose {'name': 'blue_block'}
+   << result: {"refused": true, "code": "one_object_tool_per_response", "reason": "call one object tool per response and wait for its result"}
+   >> tool: get_object_pose {'name': 'tray'}
+   << result: {"refused": true, "code": "one_object_tool_per_response", "reason": "call one object tool per response and wait for its result"}
+
+-- model call 2 ...
+   model asks: get_object_pose {"name": "blue_block"}
+   (tokens in 2284 / out 21, 2.3 s)
+   >> tool: get_object_pose {'name': 'blue_block'}
+   [object] get_object_pose -> OK: blue_block pose in the robot base frame (ground truth from the simulator)
+   << result: {"detail": "blue_block pose in the robot base frame (ground truth from the simulator)", "evidence": {"held_by_gripper": false, "position": [0.617, 0.132, 0.0225], "resting_on": "table", "yaw_deg": 7.5}, "ok": true, "s...
+
+-- model call 3 ...
+   model asks: get_object_pose {"name": "tray"}
+   (tokens in 2396 / out 20, 2.3 s)
+   >> tool: get_object_pose {'name': 'tray'}
+   [object] get_object_pose -> OK: tray pose in the robot base frame (ground truth from the simulator)
+   << result: {"detail": "tray pose in the robot base frame (ground truth from the simulator)", "evidence": {"position": [0.45, -0.28, 0.0], "yaw_deg": 0.0}, "ok": true, "step": "done"}
+
+-- model call 4 ...
+   model asks: final_answer {"answer": {"closer_block": "red_block", "explanation": "The red block is closer to the tray in the table plane: its ...
+   (tokens in 2489 / out 111, 4.4 s)
+   >> tool: final_answer {'answer': {'closer_block': 'red_block', 'explanation': "The red block is closer to the tray in the table plane: its ...
+   ** final answer accepted: {"closer_block": "red_block", "explanation": "The red block is closer to the tray in the table plane: its separation from the tray is smaller along both x and y than the blue block's."}
+   << result: Answer recorded.
+
+================================================================
+ANSWER: {"closer_block": "red_block", "explanation": "The red block is closer to the tray in the table plane: its separation from the tray is smaller along both x and y than the blue block's."}
+Independent final state: red_block x 0.514 y 0.026 z 0.022; blue_block x 0.617 y 0.132 z 0.022; held by gripper: nothing; on the tray: none
+Model calls 4, object calls 3, skill calls 0, 14.6 s
+================================================================
+
+request> random 109
+Random start ON: every request starts from a fixed-seed random layout (seed 109 + request number).
+
+request> Which block is closer to the tray?
+Random start (seed 112): ok {'red_block': (0.484, 0.21, 0.096), 'blue_block': (0.55, 0.302, 0.201)}
+================================================================
+REQUEST 3: Which block is closer to the tray?
+================================================================
+
+-- model call 1 ...
+   model asks: get_object_pose {"name": "red_block"}
+   model asks: get_object_pose {"name": "blue_block"}
+   model asks: get_object_pose {"name": "tray"}
+   (tokens in 2037 / out 70, 4.5 s)
+   >> tool: get_object_pose {'name': 'red_block'}
+   [object] get_object_pose -> OK: red_block pose in the robot base frame (ground truth from the simulator)
+   << result: {"detail": "red_block pose in the robot base frame (ground truth from the simulator)", "evidence": {"held_by_gripper": false, "position": [0.484, 0.21, 0.0225], "resting_on": "table", "yaw_deg": 5.5}, "ok": true, "ste...
+   >> tool: get_object_pose {'name': 'blue_block'}
+   << result: {"refused": true, "code": "one_object_tool_per_response", "reason": "call one object tool per response and wait for its result"}
+   >> tool: get_object_pose {'name': 'tray'}
+   << result: {"refused": true, "code": "one_object_tool_per_response", "reason": "call one object tool per response and wait for its result"}
+
+-- model call 2 ...
+   model asks: get_object_pose {"name": "blue_block"}
+   (tokens in 2284 / out 21, 3.5 s)
+   >> tool: get_object_pose {'name': 'blue_block'}
+   [object] get_object_pose -> OK: blue_block pose in the robot base frame (ground truth from the simulator)
+   << result: {"detail": "blue_block pose in the robot base frame (ground truth from the simulator)", "evidence": {"held_by_gripper": false, "position": [0.55, 0.302, 0.0225], "resting_on": "table", "yaw_deg": 11.5}, "ok": true, "s...
+
+-- model call 3 ...
+   model asks: get_object_pose {"name": "tray"}
+   (tokens in 2396 / out 20, 2.6 s)
+   >> tool: get_object_pose {'name': 'tray'}
+   [object] get_object_pose -> OK: tray pose in the robot base frame (ground truth from the simulator)
+   << result: {"detail": "tray pose in the robot base frame (ground truth from the simulator)", "evidence": {"position": [0.45, -0.28, 0.0], "yaw_deg": 0.0}, "ok": true, "step": "done"}
+
+-- model call 4 ...
+   model asks: final_answer {"answer": {"closer_block": "red_block", "explanation": "The red block is closer to the tray in the table plane: its ...
+   (tokens in 2489 / out 163, 5.0 s)
+   >> tool: final_answer {'answer': {'closer_block': 'red_block', 'explanation': 'The red block is closer to the tray in the table plane: its ...
+   ** final answer accepted: {"closer_block": "red_block", "explanation": "The red block is closer to the tray in the table plane: its x and y coordinates are both nearer to the tray\u2019s than the blue block\u2019s.", "positions_xy_m": {"red_block": [0.484, 0.21], "blue_block": [0.55, 0.302], "tray": [0.45, -0.28]}}
+   << result: Answer recorded.
+
+================================================================
+ANSWER: {"closer_block": "red_block", "explanation": "The red block is closer to the tray in the table plane: its x and y coordinates are both nearer to the tray\u2019s than the blue block\u2019s.", "positions_xy_m": {"red_block": [0.484, 0.21], "blue_block": [0.55, 0.302], "tray": [0.45, -0.28]}}
+Independent final state: red_block x 0.484 y 0.210 z 0.022; blue_block x 0.550 y 0.302 z 0.022; held by gripper: nothing; on the tray: none
+Model calls 4, object calls 3, skill calls 0, 17.9 s
+================================================================
+Session closed (the simulation keeps running; stop it with stop_sim.sh).

@@ -60,3 +60,34 @@ One red block and one tray; reachable table region only; laptop physics; the gra
 
 ## If it stalls
 Ctrl+C, `./cleanup_tmux.sh` in WSL, then show the recorded video `DEMO_BACKUP_objects_take1_visual.mp4` (zoomed Gazebo view with the real tool-call log, say it is a recording) or run the arm demo from the first part of this runbook.
+
+---
+
+# Objects demo v2 (two blocks) - branch member/martin-objects-v2, Sol, laptop
+
+**Labels (say them):** object poses read from the simulator (ground truth); simulated gripper with grasp assist; demonstration only, not evaluated. The first objects demo (branch member/martin-objects) and the arm demo stay as fallbacks.
+Same one-command start as above, from the folder `wt-objects2/research/demo_objects_20261129`:
+```
+MSYS_NO_PATHCONV=1 wsl.exe -d Ubuntu-24.04 -- bash -c 'cd /mnt/c/Proj/robotics/introtorobotics/wt-objects2/research/demo_objects_20261129 && ./run_objects_demo.sh show_01'
+```
+Start layout: red block x 0.45 y 0.10, blue block x 0.58 y -0.08, tray x 0.45 y -0.28 (wider tray than v1: two blocks fit side by side).
+
+## Commands at the prompt (not sent to the model)
+- `reset` arm home, gripper open, both blocks back to the start layout.
+- `random <seed>` from now on every request starts from a fixed-seed random layout of both blocks (reachable, not overlapping, clear of the tray); seed used is seed + request number and is printed and logged. `fixed` turns it off.
+- `unreachable` puts the RED block out of the arm's reach (x 0.95) for the refusal demo.
+- `quit`.
+
+## Prompts rehearsed live with Sol (3 takes each; results in `STATUS.md`)
+1. `Put the blue block on the tray` (start layout)
+2. `Put the red block on the tray` after `random 1000` (random positions)
+3. `Which block is closer to the tray?` after `random 2000` (the model reads both poses and computes; answer is checked against ground truth)
+4. `Put both blocks on the tray` (start layout; two pick-and-place rounds, about 70 s; the blocks take two different tray slots)
+5. `Pick up the red block` after `unreachable`: the pick tool refuses ("outside the reachable region"); the arm does not move.
+Order used in the rehearsal: `fixed`, `reset`, prompt 1, `random 1000`, prompt 2, `random 2000`, prompt 3, `fixed`, `reset`, prompt 4, `unreachable`, prompt 5 (file `m5_requests_v2.txt`).
+
+## Say plainly
+Each pick or place takes about 15 s. A free move is tried once with the grasp turned one way and, only if MoveIt has no plan, once turned 180 degrees (the gripper is symmetric); then it reports the failure. Nothing is retried beyond that. The arm sees objects through the simulator, not a camera.
+
+## Fallback video
+`DEMO_BACKUP_objects_v2_both_blocks_visual.mp4` (80 s, "Put both blocks on the tray", zoomed Gazebo view with both blocks next to the real tool-call log; say it is a recording). Older: `DEMO_BACKUP_objects_take1_visual.mp4` (one block).
