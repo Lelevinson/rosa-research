@@ -24,3 +24,17 @@ Rules kept: frozen `research/demo_merged_20261122` files untouched; laptop only;
 - 2026-11-29 live v2 takes with Sol (`rehearsals/v2_takes_01`, 15 requests, scored by `score_v2.py` from independent final state + ground truth: `M5_SCORE_v2_prompt_v3a.txt`). Object prompt = v2 + the one added sentence about multiple blocks and comparisons (added before this first live run; no change after seeing these results): blue on tray 3/3; red on tray from random start 3/3; "Which block is closer to the tray?" (random start) 3/3; both blocks on the tray 3/3 (two placements, different slots); "Pick up the red block" with the red block out of reach 3/3 refused by the pick tool (arm did not move). 15/15. Caveat: in these 3 closer takes the random layouts all happened to put the blue block closer, so a constant "blue" would also pass; extra takes with red closer follow. Prompt v1/v2 behaviour stays on record in `m4_takes_01/02`.
 - 2026-11-29 extra closer takes with the RED block closer (`rehearsals/v2_takes_closer_red`, seeds 100, 101, 112; `M5_SCORE_v2_extra_closer_red.txt`): 3/3 correct ("red_block"), so the answer is not a constant. Together with the 3 earlier takes (blue closer) the closer prompt is 6/6.
 - 2026-11-29 re-recorded visual backup with both blocks visible: `DEMO_BACKUP_objects_v2_both_blocks_visual.mp4` (80 s, live Sol take "Put both blocks on the tray", 7 model calls, 6 object calls, both blocks verified on the tray in different slots, Gazebo 3D view cropped from a desktop recording next to the real tool-call log; raw recording in `raw/`, not committed). Runbook section "Objects demo v2" added.
+
+## FINAL REPORT (2026-11-29, v2, demo only, not for the paper; labels: object poses read from the simulator (ground truth); simulated gripper with grasp assist)
+Branch `member/martin-objects-v2` (rosa-research). Sol only, laptop only; lab untouched; no sudo, no package needed; disk fine (945 GB free in WSL).
+**What works (live with Sol, 3 takes each, scored from independent final state + ground truth):**
+| Prompt | n/3 |
+|---|---|
+| Put the blue block on the tray | 3/3 |
+| Put the red block on the tray (random positions) | 3/3 |
+| Which block is closer to the tray? (random positions) | 3/3 (blue closer) + 3/3 extra takes with red closer |
+| Put both blocks on the tray | 3/3 (two different tray slots) |
+| Pick up the red block (unreachable) | 3/3 refused by the pick tool, arm did not move |
+Scripted (no model): 8/9 first run, then 8/8 more random seeds after iteration 1 (grasp turned 180 degrees tried once if MoveIt has no plan; then report). Prompt: v2 plus one sentence about multiple blocks and comparisons, added before the first live run; no prompt change after seeing live results. 27 objects tests pass; frozen demo: 65 tests pass, no diff against member/martin-merge.
+**Delivered:** two-block visual backup `DEMO_BACKUP_objects_v2_both_blocks_visual.mp4`; runbook section "Objects demo v2"; master README entry (rosa-evaluation member/martin 72737c5, verify_freeze PASS); rosa-contexts member/martin re-synced and pushed (72247b2) after checks (no credentials, no keys, no held-out task text, no emails, no lab IPs); `EXTERNAL_DRIVE_COPY_LIST.md` in the project root (not in Git).
+**Skipped / notes:** the demo repositories themselves are not in the contexts snapshot (the helper takes one source repo); the snapshot carries a summary of both demos instead. Call-count summary and macro-vs-primitives compare mode: later task. Hand-picked prompts, not a pre-registered test.
