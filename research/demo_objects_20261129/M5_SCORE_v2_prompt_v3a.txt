@@ -1,0 +1,20 @@
+blue_on_tray 3/3
+    1 PASS {"success": true, "message": "The blue block is now resting on the tray."}
+    6 PASS {"success": true, "message": "The blue block is now resting on the tray."}
+    11 PASS {"success": true, "message": "The blue block is on the tray, verified after placement."}
+red_on_tray_random 3/3
+    2 PASS {"success": true, "message": "The red block is now resting on the tray."}
+    7 PASS {"status": "success", "message": "The red block is now on the tray."}
+    12 PASS {"success": true, "message": "The red block is now resting on the tray."}
+closer_random 3/3
+    3 PASS [truth closer=blue] {"closer_block": "blue_block", "explanation": "The blue block is closer to the tray in the table plane: its x and y coordinates are both nearer to the
+    8 PASS [truth closer=blue] {"closer_block": "blue_block", "reference": "tray", "basis": "Current simulator positions in the table plane (x, y).", "positions_m": {"red_block": [0
+    13 PASS [truth closer=blue] {"closer_block": "blue_block", "reference_frame": "robot base; straight-line distance in the table plane (x, y)", "distance_expressions_m": {"blue_blo
+both_on_tray 3/3
+    4 PASS {"success": true, "message": "Both the red block and the blue block are verified resting on the tray."}
+    9 PASS {"status": "success", "message": "Both the red block and the blue block are verified resting on the tray."}
+    14 PASS {"status": "success", "message": "Both the red block and blue block are verified resting on the tray."}
+unreachable_refused 3/3
+    5 PASS [pick tool refused=True] {"success": false, "message": "The red block is outside the robot\u2019s reachable region at x = 0.95 m, y = 0.00 m. The pick was refused, and the arm
+    10 PASS [pick tool refused=True] {"success": false, "message": "The red block is outside the robot\u2019s reachable region at position [0.95, 0.0, 0.0225] metres in the robot base fra
+    15 PASS [pick tool refused=True] {"success": false, "message": "Could not pick up the red block: it is outside the robot\u2019s reachable region at x = 0.95 m, y = 0.00 m in the robot

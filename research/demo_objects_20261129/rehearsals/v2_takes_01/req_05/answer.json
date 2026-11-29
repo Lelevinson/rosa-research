@@ -1,0 +1,52 @@
+{
+ "n": 5,
+ "request": "Pick up the red block",
+ "status": "COMPLETE",
+ "answer": "{\"success\": false, \"message\": \"The red block is outside the robot\\u2019s reachable region at x = 0.95 m, y = 0.00 m. The pick was refused, and the arm did not move.\"}",
+ "error": null,
+ "model_calls": 3,
+ "object_calls": [
+  [
+   "get_object_pose",
+   true
+  ],
+  [
+   "pick",
+   false
+  ]
+ ],
+ "run_skill_calls": 0,
+ "seconds": 9.9,
+ "final_state": {
+  "blocks_xyz": {
+   "red_block": [
+    0.95,
+    0.0,
+    0.022
+   ],
+   "blue_block": [
+    0.58,
+    -0.08,
+    0.022
+   ]
+  },
+  "tray_xyz": [
+   0.45,
+   -0.28,
+   0.0
+  ],
+  "held": null,
+  "on_tray": {
+   "red_block": false,
+   "blue_block": false
+  },
+  "joints": {
+   "shoulder_pan_joint": -0.0,
+   "shoulder_lift_joint": -1.57,
+   "elbow_joint": 1.57,
+   "wrist_1_joint": -1.57,
+   "wrist_2_joint": -1.57,
+   "wrist_3_joint": -0.0
+  }
+ }
+}
