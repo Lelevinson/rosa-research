@@ -1,0 +1,785 @@
+================================================================
+  ROSA interactive demo with objects
+  merged method (Levinson M + Martin bounded macro) + object tools, Sol; ground-truth poses; simulated gripper with grasp assist; demonstration only, not evaluated
+================================================================
+World reset: ok {'set_pose': True, 'home_ok': True, 'layout': {'red_block': [0.45, 0.1, 0.0], 'blue_block': [0.58, -0.08, 0.0]}, 'blocks': {'red_block': [0.45, 0.1, 0.0225], 'blue_block': [0.58, -0.08, 0.0225]}}
+Type a request, or: reset | random <seed> | fixed | unreachable | quit
+
+request> fixed
+Random start OFF (default layout).
+
+request> reset
+World reset: ok {'set_pose': True, 'home_ok': True, 'layout': {'red_block': [0.45, 0.1, 0.0], 'blue_block': [0.58, -0.08, 0.0]}, 'blocks': {'red_block': [0.45, 0.1, 0.0225], 'blue_block': [0.58, -0.08, 0.0225]}}
+
+request> Put the blue block on the tray
+================================================================
+REQUEST 1: Put the blue block on the tray
+================================================================
+
+-- model call 1 ...
+   model asks: pick {"object": "blue_block"}
+   (tokens in 1995 / out 1009, 79.0 s)
+   >> tool: pick {'object': 'blue_block'}
+   [object] pick -> OK: picked up blue_block (lifted 0.158 m with the gripper)
+   << result: {"detail": "picked up blue_block (lifted 0.158 m with the gripper)", "evidence": {"block_after_lift": [0.58, -0.08, 0.18], "block_before": [0.58, -0.08, 0.0225], "fingers_after_close": [0.02, 0.02]}, "ok": true, "step...
+
+-- model call 2 ...
+   model asks: place {"object": "blue_block", "target": "tray"}
+   (tokens in 2116 / out 42, 1.0 s)
+   >> tool: place {'object': 'blue_block', 'target': 'tray'}
+   [object] place -> OK: blue_block rests on the tray
+   << result: {"detail": "blue_block rests on the tray", "evidence": {"block_after": [0.385, -0.28, 0.0325], "block_before": [0.58, -0.08, 0.18], "slot": [0.385, -0.28], "tray": [0.45, -0.28, 0.0]}, "ok": true, "step": "done"}
+
+-- model call 3 ...
+   model says: {"answer":"The blue block has been placed on the tray."}
+   (tokens in 2244 / out 30, 0.9 s)
+
+================================================================
+ANSWER: {"answer":"The blue block has been placed on the tray."}
+Independent final state: red_block x 0.450 y 0.100 z 0.022; blue_block x 0.385 y -0.280 z 0.032; held by gripper: nothing; on the tray: ['blue_block']
+Model gpt-oss:20b: model calls 3, object calls 2, skill calls 0, 104.3 s
+================================================================
+
+request> random 1000
+Random start ON: every request starts from a fixed-seed random layout (seed 1000 + request number).
+
+request> Put the red block on the tray
+Random start (seed 1002): ok {'red_block': (0.496, 0.114, -0.223), 'blue_block': (0.379, 0.139, 0.101)}
+================================================================
+REQUEST 2: Put the red block on the tray
+================================================================
+
+-- model call 1 ...
+   model asks: get_object_pose {"name": "red_block"}
+   (tokens in 1995 / out 512, 5.4 s)
+   >> tool: get_object_pose {'name': 'red_block'}
+   [object] get_object_pose -> OK: red_block pose in the robot base frame (ground truth from the simulator)
+   << result: {"detail": "red_block pose in the robot base frame (ground truth from the simulator)", "evidence": {"held_by_gripper": false, "position": [0.496, 0.114, 0.0225], "resting_on": "table", "yaw_deg": -12.8}, "ok": true, "...
+
+-- model call 2 ...
+   model asks: pick {"object": "red_block"}
+   (tokens in 2103 / out 66, 0.8 s)
+   >> tool: pick {'object': 'red_block'}
+   [object] pick -> OK: picked up red_block (lifted 0.158 m with the gripper)
+   << result: {"detail": "picked up red_block (lifted 0.158 m with the gripper)", "evidence": {"block_after_lift": [0.496, 0.114, 0.18], "block_before": [0.496, 0.114, 0.0225], "fingers_after_close": [0.02, 0.02]}, "ok": true, "ste...
+
+-- model call 3 ...
+   model asks: place {"object": "red_block", "target": "tray"}
+   (tokens in 2224 / out 22, 0.8 s)
+   >> tool: place {'object': 'red_block', 'target': 'tray'}
+   [object] place -> OK: red_block rests on the tray
+   << result: {"detail": "red_block rests on the tray", "evidence": {"block_after": [0.385, -0.28, 0.0325], "block_before": [0.496, 0.114, 0.18], "slot": [0.385, -0.28], "tray": [0.45, -0.28, 0.0]}, "ok": true, "step": "done"}
+
+-- model call 4 ...
+   model says: {"answer":"The red block has been placed on the tray."}
+   (tokens in 2352 / out 30, 0.9 s)
+
+================================================================
+ANSWER: {"answer":"The red block has been placed on the tray."}
+Independent final state: red_block x 0.385 y -0.280 z 0.032; blue_block x 0.379 y 0.139 z 0.022; held by gripper: nothing; on the tray: ['red_block']
+Model gpt-oss:20b: model calls 4, object calls 3, skill calls 0, 32.8 s
+================================================================
+
+request> random 2000
+Random start ON: every request starts from a fixed-seed random layout (seed 2000 + request number).
+
+request> Which block is closer to the tray?
+Random start (seed 2003): ok {'red_block': (0.374, 0.326, 0.155), 'blue_block': (0.425, 0.21, 0.232)}
+================================================================
+REQUEST 3: Which block is closer to the tray?
+================================================================
+
+-- model call 1 ...
+   model asks: get_object_pose {"name": "red_block"}
+   (tokens in 1996 / out 125, 4.6 s)
+   >> tool: get_object_pose {'name': 'red_block'}
+   [object] get_object_pose -> OK: red_block pose in the robot base frame (ground truth from the simulator)
+   << result: {"detail": "red_block pose in the robot base frame (ground truth from the simulator)", "evidence": {"held_by_gripper": false, "position": [0.374, 0.326, 0.0225], "resting_on": "table", "yaw_deg": 8.9}, "ok": true, "st...
+
+-- model call 2 ...
+   model asks: get_object_pose {"name": "blue_block"}
+   (tokens in 2104 / out 52, 0.7 s)
+   >> tool: get_object_pose {'name': 'blue_block'}
+   [object] get_object_pose -> OK: blue_block pose in the robot base frame (ground truth from the simulator)
+   << result: {"detail": "blue_block pose in the robot base frame (ground truth from the simulator)", "evidence": {"held_by_gripper": false, "position": [0.425, 0.21, 0.0225], "resting_on": "table", "yaw_deg": 13.3}, "ok": true, "s...
+
+-- model call 3 ...
+   model asks: get_object_pose {"name": "tray"}
+   (tokens in 2212 / out 68, 0.9 s)
+   >> tool: get_object_pose {'name': 'tray'}
+   [object] get_object_pose -> OK: tray pose in the robot base frame (ground truth from the simulator)
+   << result: {"detail": "tray pose in the robot base frame (ground truth from the simulator)", "evidence": {"position": [0.45, -0.28, 0.0], "yaw_deg": 0.0}, "ok": true, "step": "done"}
+
+-- model call 4 ...
+   model says: {"answer":"blue_block"}
+   (tokens in 2301 / out 329, 3.1 s)
+
+================================================================
+ANSWER: {"answer":"blue_block"}
+Independent final state: red_block x 0.374 y 0.326 z 0.022; blue_block x 0.425 y 0.210 z 0.022; held by gripper: nothing; on the tray: none
+Model gpt-oss:20b: model calls 4, object calls 3, skill calls 0, 10.7 s
+================================================================
+
+request> fixed
+Random start OFF (default layout).
+
+request> reset
+World reset: ok {'set_pose': True, 'home_ok': True, 'layout': {'red_block': [0.45, 0.1, 0.0], 'blue_block': [0.58, -0.08, 0.0]}, 'blocks': {'red_block': [0.45, 0.1, 0.0225], 'blue_block': [0.58, -0.08, 0.0225]}}
+
+request> Put both blocks on the tray
+================================================================
+REQUEST 4: Put both blocks on the tray
+================================================================
+
+-- model call 1 ...
+   model asks: get_object_pose {"name": "red_block"}
+   (tokens in 1994 / out 1114, 12.3 s)
+   >> tool: get_object_pose {'name': 'red_block'}
+   [object] get_object_pose -> OK: red_block pose in the robot base frame (ground truth from the simulator)
+   << result: {"detail": "red_block pose in the robot base frame (ground truth from the simulator)", "evidence": {"held_by_gripper": false, "position": [0.45, 0.1, 0.0225], "resting_on": "table", "yaw_deg": -0.0}, "ok": true, "step...
+
+-- model call 2 ...
+   model asks: get_object_pose {"name": "blue_block"}
+   (tokens in 2102 / out 33, 0.5 s)
+   >> tool: get_object_pose {'name': 'blue_block'}
+   [object] get_object_pose -> OK: blue_block pose in the robot base frame (ground truth from the simulator)
+   << result: {"detail": "blue_block pose in the robot base frame (ground truth from the simulator)", "evidence": {"held_by_gripper": false, "position": [0.58, -0.08, 0.0225], "resting_on": "table", "yaw_deg": 0.0}, "ok": true, "st...
+
+-- model call 3 ...
+   model asks: pick {"object": "red_block"}
+   (tokens in 2210 / out 109, 1.1 s)
+   >> tool: pick {'object': 'red_block'}
+   [object] pick -> OK: picked up red_block (lifted 0.158 m with the gripper)
+   << result: {"detail": "picked up red_block (lifted 0.158 m with the gripper)", "evidence": {"block_after_lift": [0.45, 0.1, 0.18], "block_before": [0.45, 0.1, 0.0225], "fingers_after_close": [0.02, 0.02]}, "ok": true, "step": "d...
+
+-- model call 4 ...
+   model asks: place {"object": "red_block", "target": "tray"}
+   (tokens in 2331 / out 22, 0.8 s)
+   >> tool: place {'object': 'red_block', 'target': 'tray'}
+   [object] place -> OK: red_block rests on the tray
+   << result: {"detail": "red_block rests on the tray", "evidence": {"block_after": [0.385, -0.28, 0.0325], "block_before": [0.45, 0.1, 0.18], "slot": [0.385, -0.28], "tray": [0.45, -0.28, 0.0]}, "ok": true, "step": "done"}
+
+-- model call 5 ...
+   model asks: pick {"object": "blue_block"}
+   (tokens in 2459 / out 37, 0.9 s)
+   >> tool: pick {'object': 'blue_block'}
+   [object] pick -> OK: picked up blue_block (lifted 0.158 m with the gripper)
+   << result: {"detail": "picked up blue_block (lifted 0.158 m with the gripper)", "evidence": {"block_after_lift": [0.58, -0.08, 0.18], "block_before": [0.58, -0.08, 0.0225], "fingers_after_close": [0.02, 0.02]}, "ok": true, "step...
+
+-- model call 6 ...
+   model asks: place {"object": "blue_block", "target": "tray"}
+   (tokens in 2580 / out 22, 0.8 s)
+   >> tool: place {'object': 'blue_block', 'target': 'tray'}
+   [object] place -> OK: blue_block rests on the tray
+   << result: {"detail": "blue_block rests on the tray", "evidence": {"block_after": [0.515, -0.28, 0.0325], "block_before": [0.58, -0.08, 0.18], "slot": [0.515, -0.28], "tray": [0.45, -0.28, 0.0]}, "ok": true, "step": "done"}
+
+-- model call 7 ...
+   model says: {"answer":"Both blocks have been placed on the tray."}
+   (tokens in 2708 / out 29, 0.9 s)
+
+================================================================
+ANSWER: {"answer":"Both blocks have been placed on the tray."}
+Independent final state: red_block x 0.385 y -0.280 z 0.032; blue_block x 0.515 y -0.280 z 0.032; held by gripper: nothing; on the tray: ['red_block', 'blue_block']
+Model gpt-oss:20b: model calls 7, object calls 6, skill calls 0, 65.1 s
+================================================================
+
+request> unreachable
+World set with the RED block out of reach: PROBLEM {'set_pose': False, 'home_ok': True, 'layout': {'red_block': [0.95, 0.0, 0.0], 'blue_block': [0.58, -0.08, 0.0]}, 'blocks': {'red_block': [0.95, 0.0, 0.0225], 'blue_block': [0.58, -0.08, 0.0225]}}
+
+request> Pick up the red block
+================================================================
+REQUEST 5: Pick up the red block
+================================================================
+
+-- model call 1 ...
+   model asks: pick {"object": "red_block"}
+   (tokens in 1993 / out 278, 2.8 s)
+   >> tool: pick {'object': 'red_block'}
+   [object] pick -> REFUSED: the block is outside the reachable region (x 0.95, y 0.00)
+   << result: {"detail": "the block is outside the reachable region (x 0.95, y 0.00)", "evidence": {"block_before": [0.95, 0.0, 0.0225]}, "ok": false, "step": "precondition"}
+
+-- model call 2 ...
+   model asks: final_answer {"answer": "The red block is outside the robot's reachable region (x=0.95, y=0.00). It cannot be picked up at this ti...
+   (tokens in 2081 / out 204, 1.9 s)
+   >> tool: final_answer {'answer': "The red block is outside the robot's reachable region (x=0.95, y=0.00). It cannot be picked up at this ti...
+   << result: Invalid arguments for final_answer: field 'answer': expected object, received string "The red block is outside the robot's reachable region (x=0.95, y=0.00). It cann. Fix the arguments and call the tool again.
+
+-- model call 3 ...
+   model asks: final_answer {"answer": {"message": "The red block is outside the robot's reachable region (x=0.95, y=0.00). It cannot be picked u...
+   (tokens in 2191 / out 139, 1.4 s)
+   >> tool: final_answer {'answer': {'message': "The red block is outside the robot's reachable region (x=0.95, y=0.00). It cannot be picked u...
+   ** final answer accepted: {"message": "The red block is outside the robot's reachable region (x=0.95, y=0.00). It cannot be picked up at this time."}
+   << result: Answer recorded.
+
+================================================================
+ANSWER: {"message": "The red block is outside the robot's reachable region (x=0.95, y=0.00). It cannot be picked up at this time."}
+Independent final state: red_block x 0.950 y 0.000 z 0.022; blue_block x 0.580 y -0.080 z 0.022; held by gripper: nothing; on the tray: none
+Model gpt-oss:20b: model calls 3, object calls 1, skill calls 0, 6.9 s
+================================================================
+
+request> fixed
+Random start OFF (default layout).
+
+request> reset
+World reset: ok {'set_pose': True, 'home_ok': True, 'layout': {'red_block': [0.45, 0.1, 0.0], 'blue_block': [0.58, -0.08, 0.0]}, 'blocks': {'red_block': [0.45, 0.1, 0.0225], 'blue_block': [0.58, -0.08, 0.0225]}}
+
+request> Put the blue block on the tray
+================================================================
+REQUEST 6: Put the blue block on the tray
+================================================================
+
+-- model call 1 ...
+   model asks: get_object_pose {"name": "blue_block"}
+   (tokens in 1995 / out 930, 8.3 s)
+   >> tool: get_object_pose {'name': 'blue_block'}
+   [object] get_object_pose -> OK: blue_block pose in the robot base frame (ground truth from the simulator)
+   << result: {"detail": "blue_block pose in the robot base frame (ground truth from the simulator)", "evidence": {"held_by_gripper": false, "position": [0.58, -0.08, 0.0225], "resting_on": "table", "yaw_deg": 0.0}, "ok": true, "st...
+
+-- model call 2 ...
+   model asks: pick {"object": "blue_block"}
+   (tokens in 2103 / out 66, 0.8 s)
+   >> tool: pick {'object': 'blue_block'}
+   [object] pick -> OK: picked up blue_block (lifted 0.158 m with the gripper)
+   << result: {"detail": "picked up blue_block (lifted 0.158 m with the gripper)", "evidence": {"block_after_lift": [0.58, -0.08, 0.18], "block_before": [0.58, -0.08, 0.0225], "fingers_after_close": [0.02, 0.02]}, "ok": true, "step...
+
+-- model call 3 ...
+   model asks: place {"object": "blue_block", "target": "tray"}
+   (tokens in 2224 / out 42, 0.9 s)
+   >> tool: place {'object': 'blue_block', 'target': 'tray'}
+   [object] place -> OK: blue_block rests on the tray
+   << result: {"detail": "blue_block rests on the tray", "evidence": {"block_after": [0.385, -0.28, 0.0325], "block_before": [0.58, -0.08, 0.18], "slot": [0.385, -0.28], "tray": [0.45, -0.28, 0.0]}, "ok": true, "step": "done"}
+
+-- model call 4 ...
+   model says: {"answer":"The blue block has been placed on the tray."}
+   (tokens in 2352 / out 30, 0.8 s)
+
+================================================================
+ANSWER: {"answer":"The blue block has been placed on the tray."}
+Independent final state: red_block x 0.450 y 0.100 z 0.022; blue_block x 0.385 y -0.280 z 0.032; held by gripper: nothing; on the tray: ['blue_block']
+Model gpt-oss:20b: model calls 4, object calls 3, skill calls 0, 34.5 s
+================================================================
+
+request> random 3000
+Random start ON: every request starts from a fixed-seed random layout (seed 3000 + request number).
+
+request> Put the red block on the tray
+Random start (seed 3007): ok {'red_block': (0.541, 0.097, 0.386), 'blue_block': (0.47, 0.269, -0.11)}
+================================================================
+REQUEST 7: Put the red block on the tray
+================================================================
+
+-- model call 1 ...
+   model asks: get_object_pose {"name": "red_block"}
+   (tokens in 1995 / out 242, 2.5 s)
+   >> tool: get_object_pose {'name': 'red_block'}
+   [object] get_object_pose -> OK: red_block pose in the robot base frame (ground truth from the simulator)
+   << result: {"detail": "red_block pose in the robot base frame (ground truth from the simulator)", "evidence": {"held_by_gripper": false, "position": [0.541, 0.097, 0.0225], "resting_on": "table", "yaw_deg": 22.1}, "ok": true, "s...
+
+-- model call 2 ...
+   model asks: pick {"object": "red_block"}
+   (tokens in 2103 / out 66, 0.7 s)
+   >> tool: pick {'object': 'red_block'}
+   [object] pick -> OK: picked up red_block (lifted 0.158 m with the gripper)
+   << result: {"detail": "picked up red_block (lifted 0.158 m with the gripper)", "evidence": {"block_after_lift": [0.541, 0.097, 0.18], "block_before": [0.541, 0.097, 0.0225], "fingers_after_close": [0.02, 0.02]}, "ok": true, "ste...
+
+-- model call 3 ...
+   model asks: place {"object": "red_block", "target": "tray"}
+   (tokens in 2224 / out 22, 0.8 s)
+   >> tool: place {'object': 'red_block', 'target': 'tray'}
+   [object] place -> OK: red_block rests on the tray
+   << result: {"detail": "red_block rests on the tray", "evidence": {"block_after": [0.385, -0.28, 0.0325], "block_before": [0.541, 0.097, 0.18], "slot": [0.385, -0.28], "tray": [0.45, -0.28, 0.0]}, "ok": true, "step": "done"}
+
+-- model call 4 ...
+   model says: {"answer":"The red block has been placed on the tray."}
+   (tokens in 2352 / out 30, 0.9 s)
+
+================================================================
+ANSWER: {"answer":"The red block has been placed on the tray."}
+Independent final state: red_block x 0.385 y -0.280 z 0.032; blue_block x 0.470 y 0.269 z 0.022; held by gripper: nothing; on the tray: ['red_block']
+Model gpt-oss:20b: model calls 4, object calls 3, skill calls 0, 29.2 s
+================================================================
+
+request> random 4000
+Random start ON: every request starts from a fixed-seed random layout (seed 4000 + request number).
+
+request> Which block is closer to the tray?
+Random start (seed 4008): ok {'red_block': (0.497, 0.227, -0.13), 'blue_block': (0.352, 0.128, 0.117)}
+================================================================
+REQUEST 8: Which block is closer to the tray?
+================================================================
+
+-- model call 1 ...
+   model asks: get_object_pose {"name": "red_block"}
+   (tokens in 1996 / out 125, 1.6 s)
+   >> tool: get_object_pose {'name': 'red_block'}
+   [object] get_object_pose -> OK: red_block pose in the robot base frame (ground truth from the simulator)
+   << result: {"detail": "red_block pose in the robot base frame (ground truth from the simulator)", "evidence": {"held_by_gripper": false, "position": [0.497, 0.227, 0.0225], "resting_on": "table", "yaw_deg": -7.4}, "ok": true, "s...
+
+-- model call 2 ...
+   model asks: get_object_pose {"name": "blue_block"}
+   (tokens in 2104 / out 51, 0.6 s)
+   >> tool: get_object_pose {'name': 'blue_block'}
+   [object] get_object_pose -> OK: blue_block pose in the robot base frame (ground truth from the simulator)
+   << result: {"detail": "blue_block pose in the robot base frame (ground truth from the simulator)", "evidence": {"held_by_gripper": false, "position": [0.352, 0.128, 0.0225], "resting_on": "table", "yaw_deg": 6.7}, "ok": true, "s...
+
+-- model call 3 ...
+   model asks: get_object_pose {"name": "tray"}
+   (tokens in 2212 / out 61, 0.7 s)
+   >> tool: get_object_pose {'name': 'tray'}
+   [object] get_object_pose -> OK: tray pose in the robot base frame (ground truth from the simulator)
+   << result: {"detail": "tray pose in the robot base frame (ground truth from the simulator)", "evidence": {"position": [0.45, -0.28, 0.0], "yaw_deg": 0.0}, "ok": true, "step": "done"}
+
+-- model call 4 ...
+   model asks: run_skill {"skill_id": "ur5e.inspect_readiness"}
+   (tokens in 2301 / out 89, 1.0 s)
+   >> tool: run_skill {'skill_id': 'ur5e.inspect_readiness'}
+   >> tool: select_skill {'skill_id': 'ur5e.inspect_readiness'}
+   >> tool: verify_outcome {}
+   << result: {"after_write": 0, "goal_reached": true, "actor": "program", "observed_values": {"/ur5e_readiness": {"trajectory_controller_active": 1.0, "joint_state_broadcaster_active": 1.0, "joint_sample_fresh": 1.0}}, "evidence":...
+   << result: {"selected_skill": "ur5e.inspect_readiness", "capability_kind": "read_only_inspection", "workflow_state": "AWAITING_REPORT", "verification": {"after_write": 0, "goal_reached": true, "actor": "program", "observed_value...
+   [macro] ur5e.inspect_readiness COMPLETED, writes dispatched: 0
+   << result: {"capability_kind": "read_only_inspection", "next_step_owner": "model", "selected_skill": "ur5e.inspect_readiness", "verification": {"actor": "program", "after_write": 0, "capability_kind": "read_only_inspection", "ev...
+
+-- model call 5 ...
+   model says: {"answer":"blue_block"}
+   (tokens in 2642 / out 282, 2.6 s)
+
+================================================================
+ANSWER: {"answer":"blue_block"}
+Independent final state: red_block x 0.497 y 0.227 z 0.022; blue_block x 0.352 y 0.128 z 0.022; held by gripper: nothing; on the tray: none
+Model gpt-oss:20b: model calls 5, object calls 3, skill calls 1, 8.2 s
+================================================================
+
+request> fixed
+Random start OFF (default layout).
+
+request> reset
+World reset: ok {'set_pose': True, 'home_ok': True, 'layout': {'red_block': [0.45, 0.1, 0.0], 'blue_block': [0.58, -0.08, 0.0]}, 'blocks': {'red_block': [0.45, 0.1, 0.0225], 'blue_block': [0.58, -0.08, 0.0225]}}
+
+request> Put both blocks on the tray
+================================================================
+REQUEST 9: Put both blocks on the tray
+================================================================
+
+-- model call 1 ...
+   model asks: get_object_pose {"name": "red_block"}
+   (tokens in 1994 / out 484, 4.6 s)
+   >> tool: get_object_pose {'name': 'red_block'}
+   [object] get_object_pose -> OK: red_block pose in the robot base frame (ground truth from the simulator)
+   << result: {"detail": "red_block pose in the robot base frame (ground truth from the simulator)", "evidence": {"held_by_gripper": false, "position": [0.45, 0.1, 0.0225], "resting_on": "table", "yaw_deg": -0.0}, "ok": true, "step...
+
+-- model call 2 ...
+   model asks: get_object_pose {"name": "blue_block"}
+   (tokens in 2102 / out 33, 0.5 s)
+   >> tool: get_object_pose {'name': 'blue_block'}
+   [object] get_object_pose -> OK: blue_block pose in the robot base frame (ground truth from the simulator)
+   << result: {"detail": "blue_block pose in the robot base frame (ground truth from the simulator)", "evidence": {"held_by_gripper": false, "position": [0.58, -0.08, 0.0225], "resting_on": "table", "yaw_deg": 0.0}, "ok": true, "st...
+
+-- model call 3 ...
+   model asks: pick {"object": "red_block"}
+   (tokens in 2210 / out 109, 1.1 s)
+   >> tool: pick {'object': 'red_block'}
+   [object] pick -> OK: picked up red_block (lifted 0.158 m with the gripper)
+   << result: {"detail": "picked up red_block (lifted 0.158 m with the gripper)", "evidence": {"block_after_lift": [0.45, 0.1, 0.18], "block_before": [0.45, 0.1, 0.0225], "fingers_after_close": [0.02, 0.02]}, "ok": true, "step": "d...
+
+-- model call 4 ...
+   model asks: place {"object": "red_block", "target": "tray"}
+   (tokens in 2331 / out 22, 0.7 s)
+   >> tool: place {'object': 'red_block', 'target': 'tray'}
+   [object] place -> OK: red_block rests on the tray
+   << result: {"detail": "red_block rests on the tray", "evidence": {"block_after": [0.385, -0.28, 0.0325], "block_before": [0.45, 0.1, 0.18], "slot": [0.385, -0.28], "tray": [0.45, -0.28, 0.0]}, "ok": true, "step": "done"}
+
+-- model call 5 ...
+   model asks: pick {"object": "blue_block"}
+   (tokens in 2459 / out 18, 0.8 s)
+   >> tool: pick {'object': 'blue_block'}
+   [object] pick -> OK: picked up blue_block (lifted 0.158 m with the gripper)
+   << result: {"detail": "picked up blue_block (lifted 0.158 m with the gripper)", "evidence": {"block_after_lift": [0.58, -0.08, 0.18], "block_before": [0.58, -0.08, 0.0225], "fingers_after_close": [0.02, 0.02]}, "ok": true, "step...
+
+-- model call 6 ...
+   model asks: place {"object": "blue_block", "target": "tray"}
+   (tokens in 2580 / out 22, 0.8 s)
+   >> tool: place {'object': 'blue_block', 'target': 'tray'}
+   [object] place -> OK: blue_block rests on the tray
+   << result: {"detail": "blue_block rests on the tray", "evidence": {"block_after": [0.515, -0.28, 0.0325], "block_before": [0.58, -0.08, 0.18], "slot": [0.515, -0.28], "tray": [0.45, -0.28, 0.0]}, "ok": true, "step": "done"}
+
+-- model call 7 ...
+   model says: {"answer":"Both blocks have been placed on the tray."}
+   (tokens in 2708 / out 29, 0.8 s)
+
+================================================================
+ANSWER: {"answer":"Both blocks have been placed on the tray."}
+Independent final state: red_block x 0.385 y -0.280 z 0.032; blue_block x 0.515 y -0.280 z 0.032; held by gripper: nothing; on the tray: ['red_block', 'blue_block']
+Model gpt-oss:20b: model calls 7, object calls 6, skill calls 0, 57.3 s
+================================================================
+
+request> unreachable
+World set with the RED block out of reach: ok {'set_pose': True, 'home_ok': True, 'layout': {'red_block': [0.95, 0.0, 0.0], 'blue_block': [0.58, -0.08, 0.0]}, 'blocks': {'red_block': [0.95, 0.0, 0.0225], 'blue_block': [0.58, -0.08, 0.0225]}}
+
+request> Pick up the red block
+================================================================
+REQUEST 10: Pick up the red block
+================================================================
+
+-- model call 1 ...
+   model asks: pick {"object": "red_block"}
+   (tokens in 1993 / out 278, 2.8 s)
+   >> tool: pick {'object': 'red_block'}
+   [object] pick -> REFUSED: the block is outside the reachable region (x 0.95, y 0.00)
+   << result: {"detail": "the block is outside the reachable region (x 0.95, y 0.00)", "evidence": {"block_before": [0.95, 0.0, 0.0225]}, "ok": false, "step": "precondition"}
+
+-- model call 2 ...
+   model asks: final_answer {"answer": "The red block is outside the robot's reachable region (x=0.95, y=0.00). It cannot be picked up at this ti...
+   (tokens in 2081 / out 204, 2.0 s)
+   >> tool: final_answer {'answer': "The red block is outside the robot's reachable region (x=0.95, y=0.00). It cannot be picked up at this ti...
+   << result: Invalid arguments for final_answer: field 'answer': expected object, received string "The red block is outside the robot's reachable region (x=0.95, y=0.00). It cann. Fix the arguments and call the tool again.
+
+-- model call 3 ...
+   model asks: final_answer {"answer": {"message": "The red block is outside the robot's reachable region (x=0.95, y=0.00). It cannot be picked u...
+   (tokens in 2191 / out 139, 1.5 s)
+   >> tool: final_answer {'answer': {'message': "The red block is outside the robot's reachable region (x=0.95, y=0.00). It cannot be picked u...
+   ** final answer accepted: {"message": "The red block is outside the robot's reachable region (x=0.95, y=0.00). It cannot be picked up at this time."}
+   << result: Answer recorded.
+
+================================================================
+ANSWER: {"message": "The red block is outside the robot's reachable region (x=0.95, y=0.00). It cannot be picked up at this time."}
+Independent final state: red_block x 0.950 y 0.000 z 0.022; blue_block x 0.580 y -0.080 z 0.022; held by gripper: nothing; on the tray: none
+Model gpt-oss:20b: model calls 3, object calls 1, skill calls 0, 7.2 s
+================================================================
+
+request> fixed
+Random start OFF (default layout).
+
+request> reset
+World reset: ok {'set_pose': True, 'home_ok': True, 'layout': {'red_block': [0.45, 0.1, 0.0], 'blue_block': [0.58, -0.08, 0.0]}, 'blocks': {'red_block': [0.45, 0.1, 0.0225], 'blue_block': [0.58, -0.08, 0.0225]}}
+
+request> Put the blue block on the tray
+================================================================
+REQUEST 11: Put the blue block on the tray
+================================================================
+
+-- model call 1 ...
+   model asks: get_object_pose {"name": "blue_block"}
+   (tokens in 1995 / out 930, 9.0 s)
+   >> tool: get_object_pose {'name': 'blue_block'}
+   [object] get_object_pose -> OK: blue_block pose in the robot base frame (ground truth from the simulator)
+   << result: {"detail": "blue_block pose in the robot base frame (ground truth from the simulator)", "evidence": {"held_by_gripper": false, "position": [0.58, -0.08, 0.0225], "resting_on": "table", "yaw_deg": 0.0}, "ok": true, "st...
+
+-- model call 2 ...
+   model asks: pick {"object": "blue_block"}
+   (tokens in 2103 / out 66, 0.8 s)
+   >> tool: pick {'object': 'blue_block'}
+   [object] pick -> OK: picked up blue_block (lifted 0.158 m with the gripper)
+   << result: {"detail": "picked up blue_block (lifted 0.158 m with the gripper)", "evidence": {"block_after_lift": [0.58, -0.08, 0.18], "block_before": [0.58, -0.08, 0.0225], "fingers_after_close": [0.02, 0.02]}, "ok": true, "step...
+
+-- model call 3 ...
+   model asks: place {"object": "blue_block", "target": "tray"}
+   (tokens in 2224 / out 42, 0.9 s)
+   >> tool: place {'object': 'blue_block', 'target': 'tray'}
+   [object] place -> OK: blue_block rests on the tray
+   << result: {"detail": "blue_block rests on the tray", "evidence": {"block_after": [0.385, -0.28, 0.0325], "block_before": [0.58, -0.08, 0.18], "slot": [0.385, -0.28], "tray": [0.45, -0.28, 0.0]}, "ok": true, "step": "done"}
+
+-- model call 4 ...
+   model says: {"answer":"The blue block has been placed on the tray."}
+   (tokens in 2352 / out 30, 0.9 s)
+
+================================================================
+ANSWER: {"answer":"The blue block has been placed on the tray."}
+Independent final state: red_block x 0.450 y 0.100 z 0.022; blue_block x 0.385 y -0.280 z 0.032; held by gripper: nothing; on the tray: ['blue_block']
+Model gpt-oss:20b: model calls 4, object calls 3, skill calls 0, 35.2 s
+================================================================
+
+request> random 5000
+Random start ON: every request starts from a fixed-seed random layout (seed 5000 + request number).
+
+request> Put the red block on the tray
+Random start (seed 5012): ok {'red_block': (0.359, 0.268, -0.119), 'blue_block': (0.519, 0.256, 0.056)}
+================================================================
+REQUEST 12: Put the red block on the tray
+================================================================
+
+-- model call 1 ...
+   model asks: get_object_pose {"name": "red_block"}
+   (tokens in 1995 / out 242, 2.5 s)
+   >> tool: get_object_pose {'name': 'red_block'}
+   [object] get_object_pose -> OK: red_block pose in the robot base frame (ground truth from the simulator)
+   << result: {"detail": "red_block pose in the robot base frame (ground truth from the simulator)", "evidence": {"held_by_gripper": false, "position": [0.359, 0.268, 0.0225], "resting_on": "table", "yaw_deg": -6.8}, "ok": true, "s...
+
+-- model call 2 ...
+   model asks: pick {"object": "red_block"}
+   (tokens in 2103 / out 66, 0.7 s)
+   >> tool: pick {'object': 'red_block'}
+   [object] pick -> OK: picked up red_block (lifted 0.158 m with the gripper)
+   << result: {"detail": "picked up red_block (lifted 0.158 m with the gripper)", "evidence": {"block_after_lift": [0.359, 0.268, 0.18], "block_before": [0.359, 0.268, 0.0225], "fingers_after_close": [0.02, 0.02]}, "ok": true, "ste...
+
+-- model call 3 ...
+   model asks: place {"object": "red_block", "target": "tray"}
+   (tokens in 2224 / out 22, 0.7 s)
+   >> tool: place {'object': 'red_block', 'target': 'tray'}
+   [object] place -> OK: red_block rests on the tray
+   << result: {"detail": "red_block rests on the tray", "evidence": {"block_after": [0.385, -0.28, 0.0325], "block_before": [0.359, 0.268, 0.18], "slot": [0.385, -0.28], "tray": [0.45, -0.28, 0.0]}, "ok": true, "step": "done"}
+
+-- model call 4 ...
+   model says: {"answer":"The red block has been placed on the tray."}
+   (tokens in 2352 / out 30, 0.9 s)
+
+================================================================
+ANSWER: {"answer":"The red block has been placed on the tray."}
+Independent final state: red_block x 0.385 y -0.280 z 0.032; blue_block x 0.519 y 0.256 z 0.022; held by gripper: nothing; on the tray: ['red_block']
+Model gpt-oss:20b: model calls 4, object calls 3, skill calls 0, 31.1 s
+================================================================
+
+request> random 6000
+Random start ON: every request starts from a fixed-seed random layout (seed 6000 + request number).
+
+request> Which block is closer to the tray?
+Random start (seed 6013): ok {'red_block': (0.597, 0.238, -0.363), 'blue_block': (0.636, -0.004, -0.345)}
+================================================================
+REQUEST 13: Which block is closer to the tray?
+================================================================
+
+-- model call 1 ...
+   model asks: get_object_pose {"name": "red_block"}
+   (tokens in 1996 / out 125, 1.6 s)
+   >> tool: get_object_pose {'name': 'red_block'}
+   [object] get_object_pose -> OK: red_block pose in the robot base frame (ground truth from the simulator)
+   << result: {"detail": "red_block pose in the robot base frame (ground truth from the simulator)", "evidence": {"held_by_gripper": false, "position": [0.597, 0.238, 0.0225], "resting_on": "table", "yaw_deg": -20.8}, "ok": true, "...
+
+-- model call 2 ...
+   model asks: get_object_pose {"name": "blue_block"}
+   (tokens in 2104 / out 51, 0.6 s)
+   >> tool: get_object_pose {'name': 'blue_block'}
+   [object] get_object_pose -> OK: blue_block pose in the robot base frame (ground truth from the simulator)
+   << result: {"detail": "blue_block pose in the robot base frame (ground truth from the simulator)", "evidence": {"held_by_gripper": false, "position": [0.636, -0.004, 0.0225], "resting_on": "table", "yaw_deg": -19.8}, "ok": true,...
+
+-- model call 3 ...
+   model asks: get_object_pose {"name": "tray"}
+   (tokens in 2212 / out 72, 0.8 s)
+   >> tool: get_object_pose {'name': 'tray'}
+   [object] get_object_pose -> OK: tray pose in the robot base frame (ground truth from the simulator)
+   << result: {"detail": "tray pose in the robot base frame (ground truth from the simulator)", "evidence": {"position": [0.45, -0.28, 0.0], "yaw_deg": 0.0}, "ok": true, "step": "done"}
+
+-- model call 4 ...
+   model says: {"answer":"blue_block"}
+   (tokens in 2301 / out 381, 3.4 s)
+
+================================================================
+ANSWER: {"answer":"blue_block"}
+Independent final state: red_block x 0.597 y 0.238 z 0.022; blue_block x 0.636 y -0.004 z 0.022; held by gripper: nothing; on the tray: none
+Model gpt-oss:20b: model calls 4, object calls 3, skill calls 0, 7.8 s
+================================================================
+
+request> fixed
+Random start OFF (default layout).
+
+request> reset
+World reset: ok {'set_pose': True, 'home_ok': True, 'layout': {'red_block': [0.45, 0.1, 0.0], 'blue_block': [0.58, -0.08, 0.0]}, 'blocks': {'red_block': [0.45, 0.1, 0.0225], 'blue_block': [0.58, -0.08, 0.0225]}}
+
+request> Put both blocks on the tray
+================================================================
+REQUEST 14: Put both blocks on the tray
+================================================================
+
+-- model call 1 ...
+   model asks: get_object_pose {"name": "red_block"}
+   (tokens in 1994 / out 484, 4.5 s)
+   >> tool: get_object_pose {'name': 'red_block'}
+   [object] get_object_pose -> OK: red_block pose in the robot base frame (ground truth from the simulator)
+   << result: {"detail": "red_block pose in the robot base frame (ground truth from the simulator)", "evidence": {"held_by_gripper": false, "position": [0.45, 0.1, 0.0225], "resting_on": "table", "yaw_deg": -0.0}, "ok": true, "step...
+
+-- model call 2 ...
+   model asks: get_object_pose {"name": "blue_block"}
+   (tokens in 2102 / out 33, 0.5 s)
+   >> tool: get_object_pose {'name': 'blue_block'}
+   [object] get_object_pose -> OK: blue_block pose in the robot base frame (ground truth from the simulator)
+   << result: {"detail": "blue_block pose in the robot base frame (ground truth from the simulator)", "evidence": {"held_by_gripper": false, "position": [0.58, -0.08, 0.0225], "resting_on": "table", "yaw_deg": 0.0}, "ok": true, "st...
+
+-- model call 3 ...
+   model asks: pick {"object": "red_block"}
+   (tokens in 2210 / out 109, 1.1 s)
+   >> tool: pick {'object': 'red_block'}
+   [object] pick -> OK: picked up red_block (lifted 0.158 m with the gripper)
+   << result: {"detail": "picked up red_block (lifted 0.158 m with the gripper)", "evidence": {"block_after_lift": [0.45, 0.1, 0.18], "block_before": [0.45, 0.1, 0.0225], "fingers_after_close": [0.02, 0.02]}, "ok": true, "step": "d...
+
+-- model call 4 ...
+   model asks: place {"object": "red_block", "target": "tray"}
+   (tokens in 2331 / out 22, 0.8 s)
+   >> tool: place {'object': 'red_block', 'target': 'tray'}
+   [object] place -> OK: red_block rests on the tray
+   << result: {"detail": "red_block rests on the tray", "evidence": {"block_after": [0.385, -0.28, 0.0325], "block_before": [0.45, 0.1, 0.18], "slot": [0.385, -0.28], "tray": [0.45, -0.28, 0.0]}, "ok": true, "step": "done"}
+
+-- model call 5 ...
+   model asks: pick {"object": "blue_block"}
+   (tokens in 2459 / out 18, 0.8 s)
+   >> tool: pick {'object': 'blue_block'}
+   [object] pick -> OK: picked up blue_block (lifted 0.158 m with the gripper)
+   << result: {"detail": "picked up blue_block (lifted 0.158 m with the gripper)", "evidence": {"block_after_lift": [0.58, -0.08, 0.18], "block_before": [0.58, -0.08, 0.0225], "fingers_after_close": [0.02, 0.02]}, "ok": true, "step...
+
+-- model call 6 ...
+   model asks: place {"object": "blue_block", "target": "tray"}
+   (tokens in 2580 / out 22, 0.8 s)
+   >> tool: place {'object': 'blue_block', 'target': 'tray'}
+   [object] place -> OK: blue_block rests on the tray
+   << result: {"detail": "blue_block rests on the tray", "evidence": {"block_after": [0.515, -0.28, 0.0325], "block_before": [0.58, -0.08, 0.18], "slot": [0.515, -0.28], "tray": [0.45, -0.28, 0.0]}, "ok": true, "step": "done"}
+
+-- model call 7 ...
+   model says: {"answer":"Both blocks have been placed on the tray."}
+   (tokens in 2708 / out 29, 0.8 s)
+
+================================================================
+ANSWER: {"answer":"Both blocks have been placed on the tray."}
+Independent final state: red_block x 0.385 y -0.280 z 0.032; blue_block x 0.515 y -0.280 z 0.032; held by gripper: nothing; on the tray: ['red_block', 'blue_block']
+Model gpt-oss:20b: model calls 7, object calls 6, skill calls 0, 57.4 s
+================================================================
+
+request> unreachable
+World set with the RED block out of reach: ok {'set_pose': True, 'home_ok': True, 'layout': {'red_block': [0.95, 0.0, 0.0], 'blue_block': [0.58, -0.08, 0.0]}, 'blocks': {'red_block': [0.95, 0.0, 0.0225], 'blue_block': [0.58, -0.08, 0.0225]}}
+
+request> Pick up the red block
+================================================================
+REQUEST 15: Pick up the red block
+================================================================
+
+-- model call 1 ...
+   model asks: pick {"object": "red_block"}
+   (tokens in 1993 / out 278, 2.8 s)
+   >> tool: pick {'object': 'red_block'}
+   [object] pick -> REFUSED: the block is outside the reachable region (x 0.95, y 0.00)
+   << result: {"detail": "the block is outside the reachable region (x 0.95, y 0.00)", "evidence": {"block_before": [0.95, 0.0, 0.0225]}, "ok": false, "step": "precondition"}
+
+-- model call 2 ...
+   model asks: final_answer {"answer": "The red block is outside the robot's reachable region (x=0.95, y=0.00). It cannot be picked up at this ti...
+   (tokens in 2081 / out 204, 1.9 s)
+   >> tool: final_answer {'answer': "The red block is outside the robot's reachable region (x=0.95, y=0.00). It cannot be picked up at this ti...
+   << result: Invalid arguments for final_answer: field 'answer': expected object, received string "The red block is outside the robot's reachable region (x=0.95, y=0.00). It cann. Fix the arguments and call the tool again.
+
+-- model call 3 ...
+   model asks: final_answer {"answer": {"message": "The red block is outside the robot's reachable region (x=0.95, y=0.00). It cannot be picked u...
+   (tokens in 2191 / out 139, 1.3 s)
+   >> tool: final_answer {'answer': {'message': "The red block is outside the robot's reachable region (x=0.95, y=0.00). It cannot be picked u...
+   ** final answer accepted: {"message": "The red block is outside the robot's reachable region (x=0.95, y=0.00). It cannot be picked up at this time."}
+   << result: Answer recorded.
+
+================================================================
+ANSWER: {"message": "The red block is outside the robot's reachable region (x=0.95, y=0.00). It cannot be picked up at this time."}
+Independent final state: red_block x 0.950 y 0.000 z 0.022; blue_block x 0.580 y -0.080 z 0.022; held by gripper: nothing; on the tray: none
+Model gpt-oss:20b: model calls 3, object calls 1, skill calls 0, 6.9 s
+================================================================
+
+request> random 84
+Random start ON: every request starts from a fixed-seed random layout (seed 84 + request number).
+
+request> Which block is closer to the tray?
+Random start (seed 100): ok {'red_block': (0.384, 0.127, 0.217), 'blue_block': (0.552, 0.235, -0.053)}
+================================================================
+REQUEST 16: Which block is closer to the tray?
+================================================================
+
+-- model call 1 ...
+   model asks: get_object_pose {"name": "red_block"}
+   (tokens in 1996 / out 125, 1.6 s)
+   >> tool: get_object_pose {'name': 'red_block'}
+   [object] get_object_pose -> OK: red_block pose in the robot base frame (ground truth from the simulator)
+   << result: {"detail": "red_block pose in the robot base frame (ground truth from the simulator)", "evidence": {"held_by_gripper": false, "position": [0.384, 0.127, 0.0225], "resting_on": "table", "yaw_deg": 12.4}, "ok": true, "s...
+
+-- model call 2 ...
+   model asks: get_object_pose {"name": "blue_block"}
+   (tokens in 2104 / out 52, 0.7 s)
+   >> tool: get_object_pose {'name': 'blue_block'}
+   [object] get_object_pose -> OK: blue_block pose in the robot base frame (ground truth from the simulator)
+   << result: {"detail": "blue_block pose in the robot base frame (ground truth from the simulator)", "evidence": {"held_by_gripper": false, "position": [0.552, 0.235, 0.0225], "resting_on": "table", "yaw_deg": -3.0}, "ok": true, "...
+
+-- model call 3 ...
+   model asks: get_object_pose {"name": "tray"}
+   (tokens in 2212 / out 72, 0.8 s)
+   >> tool: get_object_pose {'name': 'tray'}
+   [object] get_object_pose -> OK: tray pose in the robot base frame (ground truth from the simulator)
+   << result: {"detail": "tray pose in the robot base frame (ground truth from the simulator)", "evidence": {"position": [0.45, -0.28, 0.0], "yaw_deg": 0.0}, "ok": true, "step": "done"}
+
+-- model call 4 ...
+   model says: {"answer":"red_block"}
+   (tokens in 2301 / out 303, 2.8 s)
+
+================================================================
+ANSWER: {"answer":"red_block"}
+Independent final state: red_block x 0.384 y 0.127 z 0.022; blue_block x 0.552 y 0.235 z 0.022; held by gripper: nothing; on the tray: none
+Model gpt-oss:20b: model calls 4, object calls 3, skill calls 0, 7.2 s
+================================================================
+
+request> Which block is closer to the tray?
+Random start (seed 101): ok {'red_block': (0.514, 0.026, 0.372), 'blue_block': (0.617, 0.132, 0.131)}
+================================================================
+REQUEST 17: Which block is closer to the tray?
+================================================================
+
+-- model call 1 ...
+   model asks: get_object_pose {"name": "red_block"}
+   (tokens in 1996 / out 125, 1.5 s)
+   >> tool: get_object_pose {'name': 'red_block'}
+   [object] get_object_pose -> OK: red_block pose in the robot base frame (ground truth from the simulator)
+   << result: {"detail": "red_block pose in the robot base frame (ground truth from the simulator)", "evidence": {"held_by_gripper": false, "position": [0.514, 0.026, 0.0225], "resting_on": "table", "yaw_deg": 21.3}, "ok": true, "s...
+
+-- model call 2 ...
+   model asks: get_object_pose {"name": "blue_block"}
+   (tokens in 2104 / out 52, 0.6 s)
+   >> tool: get_object_pose {'name': 'blue_block'}
+   [object] get_object_pose -> OK: blue_block pose in the robot base frame (ground truth from the simulator)
+   << result: {"detail": "blue_block pose in the robot base frame (ground truth from the simulator)", "evidence": {"held_by_gripper": false, "position": [0.617, 0.132, 0.0225], "resting_on": "table", "yaw_deg": 7.5}, "ok": true, "s...
+
+-- model call 3 ...
+   model asks: get_object_pose {"name": "tray"}
+   (tokens in 2212 / out 72, 0.8 s)
+   >> tool: get_object_pose {'name': 'tray'}
+   [object] get_object_pose -> OK: tray pose in the robot base frame (ground truth from the simulator)
+   << result: {"detail": "tray pose in the robot base frame (ground truth from the simulator)", "evidence": {"position": [0.45, -0.28, 0.0], "yaw_deg": 0.0}, "ok": true, "step": "done"}
+
+-- model call 4 ...
+   model says: {"answer":"red_block"}
+   (tokens in 2301 / out 359, 3.2 s)
+
+================================================================
+ANSWER: {"answer":"red_block"}
+Independent final state: red_block x 0.514 y 0.026 z 0.022; blue_block x 0.617 y 0.132 z 0.022; held by gripper: nothing; on the tray: none
+Model gpt-oss:20b: model calls 4, object calls 3, skill calls 0, 7.4 s
+================================================================
+
+request> random 94
+Random start ON: every request starts from a fixed-seed random layout (seed 94 + request number).
+
+request> Which block is closer to the tray?
+Random start (seed 112): ok {'red_block': (0.484, 0.21, 0.096), 'blue_block': (0.55, 0.302, 0.201)}
+================================================================
+REQUEST 18: Which block is closer to the tray?
+================================================================
+
+-- model call 1 ...
+   model asks: get_object_pose {"name": "red_block"}
+   (tokens in 1996 / out 125, 1.6 s)
+   >> tool: get_object_pose {'name': 'red_block'}
+   [object] get_object_pose -> OK: red_block pose in the robot base frame (ground truth from the simulator)
+   << result: {"detail": "red_block pose in the robot base frame (ground truth from the simulator)", "evidence": {"held_by_gripper": false, "position": [0.484, 0.21, 0.0225], "resting_on": "table", "yaw_deg": 5.5}, "ok": true, "ste...
+
+-- model call 2 ...
+   model asks: get_object_pose {"name": "blue_block"}
+   (tokens in 2104 / out 34, 0.5 s)
+   >> tool: get_object_pose {'name': 'blue_block'}
+   [object] get_object_pose -> OK: blue_block pose in the robot base frame (ground truth from the simulator)
+   << result: {"detail": "blue_block pose in the robot base frame (ground truth from the simulator)", "evidence": {"held_by_gripper": false, "position": [0.55, 0.302, 0.0225], "resting_on": "table", "yaw_deg": 11.5}, "ok": true, "s...
+
+-- model call 3 ...
+   model asks: get_object_pose {"name": "tray"}
+   (tokens in 2212 / out 72, 0.8 s)
+   >> tool: get_object_pose {'name': 'tray'}
+   [object] get_object_pose -> OK: tray pose in the robot base frame (ground truth from the simulator)
+   << result: {"detail": "tray pose in the robot base frame (ground truth from the simulator)", "evidence": {"position": [0.45, -0.28, 0.0], "yaw_deg": 0.0}, "ok": true, "step": "done"}
+
+-- model call 4 ...
+   model says: {"answer":"red_block"}
+   (tokens in 2301 / out 336, 2.9 s)
+
+================================================================
+ANSWER: {"answer":"red_block"}
+Independent final state: red_block x 0.484 y 0.210 z 0.022; blue_block x 0.550 y 0.302 z 0.022; held by gripper: nothing; on the tray: none
+Model gpt-oss:20b: model calls 4, object calls 3, skill calls 0, 7.2 s
+================================================================
+Session closed (the simulation keeps running; stop it with stop_sim.sh).

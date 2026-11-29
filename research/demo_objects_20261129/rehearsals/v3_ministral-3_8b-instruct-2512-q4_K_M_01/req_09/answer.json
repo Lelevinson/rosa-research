@@ -1,0 +1,68 @@
+{
+ "n": 9,
+ "request": "Put both blocks on the tray",
+ "status": "COMPLETE",
+ "answer": "{\"blocks_on_tray\": [\"red_block\", \"blue_block\"], \"status\": \"success\"}",
+ "error": null,
+ "model_calls": 7,
+ "object_calls": [
+  [
+   "get_object_pose",
+   true
+  ],
+  [
+   "get_object_pose",
+   true
+  ],
+  [
+   "pick",
+   true
+  ],
+  [
+   "place",
+   true
+  ],
+  [
+   "pick",
+   true
+  ],
+  [
+   "place",
+   true
+  ]
+ ],
+ "run_skill_calls": 0,
+ "seconds": 55.9,
+ "final_state": {
+  "blocks_xyz": {
+   "red_block": [
+    0.385,
+    -0.28,
+    0.032
+   ],
+   "blue_block": [
+    0.515,
+    -0.28,
+    0.032
+   ]
+  },
+  "tray_xyz": [
+   0.45,
+   -0.28,
+   0.0
+  ],
+  "held": null,
+  "on_tray": {
+   "red_block": true,
+   "blue_block": true
+  },
+  "joints": {
+   "shoulder_pan_joint": -0.727,
+   "shoulder_lift_joint": -1.294,
+   "elbow_joint": 1.733,
+   "wrist_1_joint": -2.01,
+   "wrist_2_joint": -1.571,
+   "wrist_3_joint": 0.843
+  }
+ }
+}

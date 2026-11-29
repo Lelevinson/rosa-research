@@ -1,0 +1,95 @@
+{
+ "label": "merged method (Levinson M + Martin bounded macro) + object tools, Sol; ground-truth poses; simulated gripper with grasp assist; demonstration only, not evaluated",
+ "started": "2026-11-30T02:20:02+0800",
+ "model": "bonsai-2:4b",
+ "endpoint": "http://127.0.0.1:11439",
+ "settings": {
+  "num_ctx": 65536,
+  "num_predict": 4096,
+  "temperature": 0,
+  "seed": 42,
+  "use_mmap": true,
+  "reasoning": false,
+  "max_iterations": 40
+ },
+ "his_commit": "e233cf51389885d0aaffa5453687f57437551764",
+ "requests": [
+  {
+   "n": 1,
+   "request": "Put both blocks on the tray.",
+   "status": "COMPLETE",
+   "answer": "{\"message\": \"Both blocks have been successfully placed on the tray.\", \"status\": \"success\"}",
+   "error": null,
+   "model_calls": 9,
+   "object_calls": [
+    [
+     "get_object_pose",
+     true
+    ],
+    [
+     "get_object_pose",
+     true
+    ],
+    [
+     "pick",
+     true
+    ],
+    [
+     "place",
+     true
+    ],
+    [
+     "pick",
+     true
+    ],
+    [
+     "place",
+     true
+    ],
+    [
+     "get_object_pose",
+     true
+    ],
+    [
+     "get_object_pose",
+     true
+    ]
+   ],
+   "run_skill_calls": 0,
+   "seconds": 67.3,
+   "final_state": {
+    "blocks_xyz": {
+     "red_block": [
+      0.385,
+      -0.28,
+      0.032
+     ],
+     "blue_block": [
+      0.515,
+      -0.28,
+      0.032
+     ]
+    },
+    "tray_xyz": [
+     0.45,
+     -0.28,
+     0.0
+    ],
+    "held": null,
+    "on_tray": {
+     "red_block": true,
+     "blue_block": true
+    },
+    "joints": {
+     "shoulder_pan_joint": -0.727,
+     "shoulder_lift_joint": -1.294,
+     "elbow_joint": 1.733,
+     "wrist_1_joint": -2.01,
+     "wrist_2_joint": -1.571,
+     "wrist_3_joint": 0.843
+    }
+   }
+  }
+ ],
+ "ended": "2026-11-30T02:21:34+0800"
+}

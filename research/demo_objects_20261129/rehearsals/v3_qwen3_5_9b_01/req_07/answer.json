@@ -1,0 +1,72 @@
+{
+ "n": 7,
+ "request": "Put the red block on the tray",
+ "random_start": {
+  "seed": 3007,
+  "layout": {
+   "red_block": [
+    0.541,
+    0.097,
+    0.386
+   ],
+   "blue_block": [
+    0.47,
+    0.269,
+    -0.11
+   ]
+  },
+  "reset_ok": true
+ },
+ "status": "COMPLETE",
+ "answer": "{\"message\": \"Red block has been placed on the tray.\", \"status\": \"success\"}",
+ "error": null,
+ "model_calls": 4,
+ "object_calls": [
+  [
+   "get_object_pose",
+   true
+  ],
+  [
+   "pick",
+   true
+  ],
+  [
+   "place",
+   true
+  ]
+ ],
+ "run_skill_calls": 0,
+ "seconds": 28.7,
+ "final_state": {
+  "blocks_xyz": {
+   "red_block": [
+    0.385,
+    -0.28,
+    0.032
+   ],
+   "blue_block": [
+    0.47,
+    0.269,
+    0.022
+   ]
+  },
+  "tray_xyz": [
+   0.45,
+   -0.28,
+   0.0
+  ],
+  "held": null,
+  "on_tray": {
+   "red_block": true,
+   "blue_block": false
+  },
+  "joints": {
+   "shoulder_pan_joint": -0.913,
+   "shoulder_lift_joint": -1.547,
+   "elbow_joint": 2.031,
+   "wrist_1_joint": -2.056,
+   "wrist_2_joint": -1.571,
+   "wrist_3_joint": 0.272
+  }
+ }
+}

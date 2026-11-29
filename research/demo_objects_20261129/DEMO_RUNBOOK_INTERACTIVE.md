@@ -91,3 +91,13 @@ Each pick or place takes about 15 s. A free move is tried once with the grasp tu
 
 ## Fallback video
 `DEMO_BACKUP_objects_v2_both_blocks_visual.mp4` (80 s, "Put both blocks on the tray", zoomed Gazebo view with both blocks next to the real tool-call log; say it is a recording). Older: `DEMO_BACKUP_objects_take1_visual.mp4` (one block).
+
+---
+
+# v3: local models on the lab GPU (branch member/martin-objects-v3) - demonstration only, not evaluated
+Same labels as v2. Only if you want a LOCAL model instead of Sol (Sol is the safe default). Gazebo and MoveIt stay on the laptop; only the model runs on the lab GPU.
+1. Lab: check `bash /media/naeem/d1/marvel-proj/runtime/lab_gpu_check.sh` (via `ssh lab-rosa`): `foreign` must be empty, else someone else uses the GPU. Then start OUR Ollama (never Levinson's, port 11435): `tmux new-session -d -s marvel-objv3-ollama "cd /media/naeem/d1/marvel-proj/runtime && HOME=/media/naeem/d1/marvel-proj/runtime/home OLLAMA_HOST=127.0.0.1:11439 OLLAMA_MODELS=/media/naeem/d1/marvel-proj/models OLLAMA_MAX_LOADED_MODELS=1 OLLAMA_NUM_PARALLEL=1 bin/ollama serve"`.
+2. Laptop (WSL): in a tmux session run `python -B lab_tunnel_relay.py 11439 11439` from this folder (research env python; it uses the Windows ssh.exe key login, no password).
+3. Start the demo: `EXTRA_ARGS="--model bonsai-2:4b --num-ctx 65536 --gpu-guard" ./run_objects_demo.sh show_01` (best model of the rehearsal; qwen3.5:9b is the runner-up). Same prompts as v2.
+4. Afterwards stop the Ollama tmux session on the lab and the tunnel; the GPU should show about 362 MiB (desktop daemon only).
+Fallback videos: `DEMO_BACKUP_objects_v3_bonsai_both_blocks_visual.mp4` (local bonsai-2:4b), `DEMO_BACKUP_objects_v2_both_blocks_visual.mp4` (Sol).

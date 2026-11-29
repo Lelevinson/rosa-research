@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
-# Read-only GPU guard for the lab (ours only). Prints one JSON line: foreign compute processes (not our Ollama tree, not desktop daemons) and memory used.
-OURS=$(pgrep -f "marvel-proj/runtime/bin/ollama serve" | head -1)
+# Read-only GPU guard for the lab (ours only). Prints one JSON line: foreign compute processes (not our Ollama trees, not desktop daemons) and memory used.
+# Our Ollama servers: runtime/bin (0.40.6) and runtime/ollama-0.40.17/bin (lfm3 only). Levinson's lives under rosa_exam and never matches.
+OURS=$(pgrep -f "marvel-proj/runtime/(bin|ollama-0.40.17/bin)/ollama serve" | tr '\n' ' ')
 TREE=""
-if [ -n "$OURS" ]; then
-  TREE="$OURS $(ps -eo pid,ppid | awk -v r=$OURS 'BEGIN{p[r]=1} {if(p[$2]){p[$1]=1; print $1}}' | tr '\n' ' ')"
-fi
+for r in $OURS; do
+  TREE="$TREE $r $(ps -eo pid,ppid | awk -v r=$r 'BEGIN{p[r]=1} {if(p[$2]){p[$1]=1; print $1}}' | tr '\n' ' ')"
+done
 python3 - "$TREE" <<'PY'
 import json, subprocess, sys
 tree = set(sys.argv[1].split())
@@ -17,5 +18,5 @@ for line in apps:
     if pid in tree or any(i in name for i in ignore):
         continue
     foreign.append({'pid': pid, 'name': name, 'mib': used})
-print(json.dumps({'foreign': foreign, 'gpu_mem_used_mib': mem, 'our_ollama_pid': sorted(tree)[0] if tree else None}))
+print(json.dumps({'foreign': foreign, 'gpu_mem_used_mib': mem, 'our_ollama_pids': sorted(tree)[:3]}))
 PY

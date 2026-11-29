@@ -4,6 +4,7 @@ Usage: python render_objects_split.py <session folder> <request folder name e.g.
 The raw desktop recording is NOT committed (it shows the whole screen).
 LABEL: object poses read from the simulator (ground truth); simulated gripper with grasp assist; demonstration only, not evaluated."""
 import datetime
+import os
 import json
 import shutil
 import subprocess
@@ -17,6 +18,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / 'demo_merged_202
 from render_video import BG, DIM, FG, ACC, GOOD, WARN, short  # noqa: E402
 
 FPS = 5
+MODEL_LABEL = os.environ.get('MODEL_LABEL', 'Sol')      # v3: e.g. MODEL_LABEL='bonsai-2:4b on the lab GPU'
 FONT = ImageFont.truetype('C:/Windows/Fonts/consola.ttf', 17)
 BIG = ImageFont.truetype('C:/Windows/Fonts/consolab.ttf', 22)
 SMALL = ImageFont.truetype('C:/Windows/Fonts/consola.ttf', 14)
@@ -48,7 +50,7 @@ def events(folder):
 def panel(log, now):
     img = Image.new('RGB', (PW, PH), BG)
     d = ImageDraw.Draw(img)
-    d.text((16, 12), 'Tool-call log (recorded, Sol)', font=BIG, fill=FG)
+    d.text((16, 12), 'Tool-call log (recorded, %s)' % MODEL_LABEL, font=BIG, fill=FG)
     d.line((16, 46, PW - 16, 46), fill=(60, 64, 76), width=2)
     for i, (_, colour, text) in enumerate([e for e in log if e[0] <= now][-14:]):
         d.text((16, 58 + i * 34), short(text, 58), font=FONT, fill=colour)
