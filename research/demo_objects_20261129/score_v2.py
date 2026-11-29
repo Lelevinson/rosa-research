@@ -10,7 +10,7 @@ if len(sys.argv) > 2 and sys.argv[2] == 'closer_only':
 TRAY = (0.45, -0.28)
 res = defaultdict(list)
 for i, r in enumerate(s['requests']):
-    kind = names[i % len(names)]
+    kind = names[i % len(names)] if not (len(sys.argv) > 2 and sys.argv[2] == 'v3') else (names[i % 5] if i < 15 else 'closer_random')   # v3: 15 requests of the 5-prompt cycle + 3 extra red-closer takes
     fs = r.get('final_state') or {}
     calls = r.get('object_calls') or []
     ans = json.dumps(r.get('answer')).lower() if r.get('answer') else ''

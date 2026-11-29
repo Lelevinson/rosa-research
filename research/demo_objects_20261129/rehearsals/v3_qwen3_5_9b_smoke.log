@@ -1,0 +1,78 @@
+================================================================
+  ROSA interactive demo with objects
+  merged method (Levinson M + Martin bounded macro) + object tools, Sol; ground-truth poses; simulated gripper with grasp assist; demonstration only, not evaluated
+================================================================
+World reset: ok {'set_pose': True, 'home_ok': True, 'layout': {'red_block': [0.45, 0.1, 0.0], 'blue_block': [0.58, -0.08, 0.0]}, 'blocks': {'red_block': [0.45, 0.1, 0.0225], 'blue_block': [0.58, -0.08, 0.0225]}}
+Type a request, or: reset | random <seed> | fixed | unreachable | quit
+
+request> fixed
+Random start OFF (default layout).
+
+request> reset
+World reset: ok {'set_pose': True, 'home_ok': True, 'layout': {'red_block': [0.45, 0.1, 0.0], 'blue_block': [0.58, -0.08, 0.0]}, 'blocks': {'red_block': [0.45, 0.1, 0.0225], 'blue_block': [0.58, -0.08, 0.0225]}}
+
+request> Where is the blue block?
+================================================================
+REQUEST 1: Where is the blue block?
+================================================================
+
+-- model call 1 ...
+   model asks: get_object_pose {"name": "blue_block"}
+   (tokens in 2785 / out 27, 20.9 s)
+   >> tool: get_object_pose {'name': 'blue_block'}
+   [object] get_object_pose -> OK: blue_block pose in the robot base frame (ground truth from the simulator)
+   << result: {"detail": "blue_block pose in the robot base frame (ground truth from the simulator)", "evidence": {"held_by_gripper": false, "position": [0.58, -0.08, 0.0225], "resting_on": "table", "yaw_deg": 0.0}, "ok": true, "st...
+
+-- model call 2 ...
+   model says: The blue block is located at position [0.58, -0.08, 0.0225] meters in the robot base frame, resting on the table with a yaw of 0.0 degrees. It is not currently held by the gripper.
+   (tokens in 2907 / out 59, 0.8 s)
+
+================================================================
+ANSWER: The blue block is located at position [0.58, -0.08, 0.0225] meters in the robot base frame, resting on the table with a yaw of 0.0 degrees. It is not currently held by the gripper.
+Independent final state: red_block x 0.450 y 0.100 z 0.022; blue_block x 0.580 y -0.080 z 0.022; held by gripper: nothing; on the tray: none
+Model qwen3.5:9b: model calls 2, object calls 1, skill calls 0, 22.5 s
+================================================================
+
+request> Put the blue block on the tray
+================================================================
+REQUEST 2: Put the blue block on the tray
+================================================================
+
+-- model call 1 ...
+   model asks: get_object_pose {"name": "blue_block"}
+   model says: I need to first check where the blue block is currently located before I can pick it up and place it on the tray. Let me get the pose of the blue block.
+   (tokens in 2786 / out 63, 0.9 s)
+   >> tool: get_object_pose {'name': 'blue_block'}
+   [object] get_object_pose -> OK: blue_block pose in the robot base frame (ground truth from the simulator)
+   << result: {"detail": "blue_block pose in the robot base frame (ground truth from the simulator)", "evidence": {"held_by_gripper": false, "position": [0.58, -0.08, 0.0225], "resting_on": "table", "yaw_deg": 0.0}, "ok": true, "st...
+
+-- model call 2 ...
+   model asks: pick {"object": "blue_block"}
+   model says: Good, the blue block is currently on the table at position [0.58, -0.08, 0.0225] and is not held by the gripper. Now I need to pick it up first before placing it on the tray.
+   (tokens in 2944 / out 84, 1.0 s)
+   >> tool: pick {'object': 'blue_block'}
+   [object] pick -> OK: picked up blue_block (lifted 0.158 m with the gripper)
+   << result: {"detail": "picked up blue_block (lifted 0.158 m with the gripper)", "evidence": {"block_after_lift": [0.58, -0.08, 0.18], "block_before": [0.58, -0.08, 0.0225], "fingers_after_close": [0.02, 0.02]}, "ok": true, "step...
+
+-- model call 3 ...
+   model asks: place {"object": "blue_block", "target": "tray"}
+   model says: Good, the blue block has been picked up successfully. Now I need to place it on the tray.
+   (tokens in 3144 / out 61, 1.2 s)
+   >> tool: place {'object': 'blue_block', 'target': 'tray'}
+   [object] place -> OK: blue_block rests on the tray
+   << result: {"detail": "blue_block rests on the tray", "evidence": {"block_after": [0.385, -0.28, 0.0325], "block_before": [0.58, -0.08, 0.18], "slot": [0.385, -0.28], "tray": [0.45, -0.28, 0.0]}, "ok": true, "step": "done"}
+
+-- model call 4 ...
+   model asks: final_answer {"answer": {"message": "Blue block has been placed on the tray.", "status": "success"}}
+   model says: The blue block has been successfully placed on the tray. The task is complete.
+   (tokens in 3328 / out 63, 1.2 s)
+   >> tool: final_answer {'answer': {'message': 'Blue block has been placed on the tray.', 'status': 'success'}}
+   ** final answer accepted: {"message": "Blue block has been placed on the tray.", "status": "success"}
+   << result: Answer recorded.
+
+================================================================
+ANSWER: {"message": "Blue block has been placed on the tray.", "status": "success"}
+Independent final state: red_block x 0.450 y 0.100 z 0.022; blue_block x 0.385 y -0.280 z 0.032; held by gripper: nothing; on the tray: ['blue_block']
+Model qwen3.5:9b: model calls 4, object calls 3, skill calls 0, 28.1 s
+================================================================
+Session closed (the simulation keeps running; stop it with stop_sim.sh).

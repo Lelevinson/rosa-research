@@ -18,4 +18,5 @@ for i in $(seq 1 90); do
 done
 sleep 5
 if [ -n "$REQ" ]; then ARGS="--requests-file $REQ"; else ARGS=""; fi
+ARGS="$ARGS $EXTRA_ARGS"        # v3: e.g. EXTRA_ARGS="--model qwen3.5:9b --num-ctx 65536 --gpu-guard"
 /home/martin/.local/share/rosa-envs/research/bin/python -B interactive_demo_objects.py "rehearsals/$NAME" "runs/$NAME/gz_partition.txt" $ARGS 2>&1 | tee "rehearsals/$NAME.log"
