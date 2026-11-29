@@ -62,7 +62,7 @@ class SkillTests(unittest.TestCase):
     def test_pick_planning_failure_stops_opens_gripper_and_does_not_retry(self):
         arm = FakeObjectsArm(fail={'move_to_pose'}); out = sk.Skills(arm).pick()
         self.assertFalse(out['ok']); self.assertEqual(out['step'], 'plan_pre_grasp')
-        self.assertEqual(len([m for m in arm.moves if m[0] == 'pose']), 1)           # one attempt only
+        self.assertEqual(len([m for m in arm.moves if m[0] == 'pose']), 2)           # the goal and its 180-degree-equivalent, then stop (no retry loop)
         self.assertEqual(arm.fingers, [0.0, 0.0]); self.assertFalse(arm.attached)
 
     def test_pick_fails_safe_when_fingers_close_on_nothing(self):

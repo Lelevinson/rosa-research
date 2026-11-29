@@ -75,6 +75,15 @@ class Skills:
             pass
         return result(False, step, detail, **evidence)
 
+    def move_above(self, xyz, yaw):
+        """Free move with the gripper pointing down. The two-finger gripper is symmetric, so yaw and yaw+180 degrees are the same grasp; the second is tried only if the first
+        has no MoveIt plan (wrist joint range). At most these two goals, then it reports failure (v2 iteration 1, 2026-11-29, found by seed 2)."""
+        ok, d = self.arm.move_to_pose(xyz, ol.quat_down_yaw(yaw))
+        if ok:
+            return True, d, yaw
+        ok2, d2 = self.arm.move_to_pose(xyz, ol.quat_down_yaw(yaw + math.pi))
+        return ok2, ('%s; equivalent orientation (+180 deg): %s' % (d, d2)) if not ok2 else d2, yaw + math.pi
+
     # ---------------------------------------------------------------- pick
     def pick(self, name='red_block'):
         arm = self.arm
@@ -103,7 +112,9 @@ class Skills:
             return self.fail_safe('open_gripper', 'gripper did not open', name=name, **evidence)
         arm.sync_scene(self.scene_blocks())
         x, y = b[0], b[1]
-        ok, d = arm.move_to_pose((x, y, PRE_GRASP_Z), quat)
+        ok, d, yaw = self.move_above((x, y, PRE_GRASP_Z), yaw)
+        quat = ol.quat_down_yaw(yaw)
+        self.grasp_yaw = yaw
         if not ok:
             return self.fail_safe('plan_pre_grasp', 'MoveIt could not reach the pre-grasp pose (%s); the arm did not move' % d, name=name, **evidence)
         grasp_z = b[2] + TCP_TO_BLOCK_GRASP
@@ -165,9 +176,9 @@ class Skills:
             return result(False, 'precondition', 'there is no free space left in the tray (the block stays in the gripper)', **evidence)
         sx, sy = slot
         evidence['slot'] = [round(sx, 4), round(sy, 4)]
-        quat = ol.quat_down_yaw(self.grasp_yaw)
         arm.sync_scene(self.scene_blocks(exclude=(name,)))
-        ok, d = arm.move_to_pose((sx, sy, CARRY_Z), quat)
+        ok, d, yaw = self.move_above((sx, sy, CARRY_Z), self.grasp_yaw)
+        quat = ol.quat_down_yaw(yaw)
         if not ok:
             return self.fail_safe('plan_above_target', 'MoveIt could not reach the pose above the tray (%s)' % d, name=name, **evidence)
         rest_z = TRAY_FLOOR_TOP + BLOCK_HALF

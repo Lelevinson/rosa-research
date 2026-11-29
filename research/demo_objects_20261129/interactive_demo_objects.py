@@ -3,7 +3,9 @@ LABEL: merged method (Levinson M + Martin bounded macro) plus object tools, Sol;
 demonstration only, not evaluated, not for the paper.
 Needs the objects simulation + MoveIt already running (run_objects_demo.sh starts everything). Usage:
   python interactive_demo_objects.py <new output folder> <gz_partition.txt> [--requests-file FILE] [--block "x y yaw"]
-Commands at the prompt:  reset (arm home, gripper open, block back to its start pose)   quit.  The world is NOT reset between requests (so 'pick' then 'place' can be separate requests)."""
+Commands at the prompt:  reset (arm home, gripper open, blocks back to their start poses)  |  random <seed> (from now on every request starts from a fixed-seed random layout of the two blocks)
+  |  fixed (back to the default layout)  |  unreachable (red block moved out of the arm's reach, for the refusal demo)  |  quit.
+Without 'random' the world is NOT reset between requests (so 'pick' then 'place' can be separate requests).  v2: second (blue) block."""
 import argparse
 import json
 import os
@@ -45,14 +47,17 @@ def main():
     ap.add_argument('output')
     ap.add_argument('partition_file')
     ap.add_argument('--requests-file')
-    ap.add_argument('--block', default='0.45 0.10 0.0', help='block start pose used by "reset" (must match the simulation)')
+    ap.add_argument('--block', default='0.45 0.10 0.0', help='red block start pose used by "reset" (must match the simulation)')
+    ap.add_argument('--blue', default='0.58 -0.08 0.0', help='blue block start pose used by "reset" (must match the simulation)')
+    ap.add_argument('--random-seed', type=int, default=None, help='start every request from a fixed-seed random layout (seed + request number); same as the "random <seed>" command')
     ap.add_argument('--request-budget', type=int, default=400)
     args = ap.parse_args()
     out = Path(args.output)
     out.mkdir(parents=True, exist_ok=False)
     scripted = [l.strip() for l in Path(args.requests_file).read_text(encoding='utf-8').splitlines() if l.strip() and not l.startswith('#')] if args.requests_file else None
     partition = Path(args.partition_file).read_text().strip()
-    block_start = tuple(float(v) for v in args.block.split())
+    layout0 = {'red_block': tuple(float(v) for v in args.block.split()), 'blue_block': tuple(float(v) for v in args.blue.split())}
+    state = {'seed': args.random_seed}
     h = his_m.load()
     from rosa_reliability.ros_arm import ArmTransport, JOINTS
     from rosa_reliability.ros_readiness import ArmReadinessTransport
@@ -70,9 +75,9 @@ def main():
         session = remembered_session(request_budget=args.request_budget, status={})
         auth = session.__enter__()
         chat = ChatSiwc(model='gpt-6.1-sol', backend=SiwcBackend(request_budget=args.request_budget, token_provider=auth.access_token))
-        ok, info = sk.reset_world(arm_obj, block_start, partition)
+        ok, info = sk.reset_world(arm_obj, layout0, partition)
         say('World reset: %s %s' % ('ok' if ok else 'PROBLEM', info))
-        say('Type a request, or: reset | quit')
+        say('Type a request, or: reset | random <seed> | fixed | unreachable | quit')
         queue, number = (list(scripted) if scripted is not None else None), 0
         while True:
             if queue is not None:
@@ -88,13 +93,27 @@ def main():
                 continue
             if line.lower() in ('quit', 'exit'):
                 break
-            if line.lower() == 'reset':
-                ok, info = sk.reset_world(arm_obj, block_start, partition); skills.held = False
+            word = line.lower().split()
+            if word[0] == 'reset':
+                ok, info = sk.reset_world(arm_obj, layout0, partition); skills.held = False
                 say('World reset: %s %s' % ('ok' if ok else 'PROBLEM', info)); continue
+            if word[0] == 'random' and len(word) == 2 and word[1].lstrip('-').isdigit():
+                state['seed'] = int(word[1]); say('Random start ON: every request starts from a fixed-seed random layout (seed %d + request number).' % state['seed']); continue
+            if word[0] == 'fixed':
+                state['seed'] = None; say('Random start OFF (default layout).'); continue
+            if word[0] == 'unreachable':
+                lay = {**layout0, 'red_block': sk.UNREACHABLE_RED}
+                ok, info = sk.reset_world(arm_obj, lay, partition); skills.held = False
+                say('World set with the RED block out of reach: %s %s' % ('ok' if ok else 'PROBLEM', info)); continue
             number += 1
             folder = out / ('req_%02d' % number); folder.mkdir()
             record = {'n': number, 'request': line}
             meta['requests'].append(record)
+            if state['seed'] is not None:
+                layout = sk.random_layout(state['seed'] + number)
+                ok, info = sk.reset_world(arm_obj, layout, partition); skills.held = False
+                record['random_start'] = {'seed': state['seed'] + number, 'layout': layout, 'reset_ok': ok}
+                say('Random start (seed %d): %s %s' % (state['seed'] + number, 'ok' if ok else 'PROBLEM', {k: v for k, v in layout.items()}))
             say(BAR); say('REQUEST %d: %s' % (number, line)); say(BAR)
             recorder = h['Recorder'](folder / 'trace.jsonl')
             printer = ObjectsPrinter(recorder)
@@ -117,16 +136,17 @@ def main():
                 arm.close()
             seconds = round(time.perf_counter() - started, 1)
             recorder.add('episode_end', answer=answer, error=error, seconds=seconds)
-            block, tray = arm_obj.truth.pose('red_block'), arm_obj.truth.pose('tray')
-            held = skills.is_held()
-            on_tray = skills.block_on_tray()
+            poses = arm_obj.truth.all()
+            block, tray = poses['red_block'], poses['tray']
+            held = skills.held_block()
+            on_tray = {n: skills.block_on_tray(n) for n in ol.BLOCKS}
             final = observer.read('/ur5e', list(JOINTS))
             record.update(status='COMPLETE' if answer else 'NO_ANSWER' if not error else 'ERROR', answer=answer, error=error, model_calls=printer.model_calls,
                           object_calls=[(e['tool'], e['ok']) for e in log.of('object_call_end')], run_skill_calls=runner.calls, seconds=seconds,
-                          final_state={'block_xyz': [round(v, 3) for v in block[:3]], 'block_held': held, 'block_on_tray': on_tray, 'joints': {k: round(v, 3) for k, v in final.items()}})
+                          final_state={'blocks_xyz': {n: [round(v, 3) for v in poses[n][:3]] for n in ol.BLOCKS}, 'tray_xyz': [round(v, 3) for v in tray[:3]], 'held': held, 'on_tray': on_tray, 'joints': {k: round(v, 3) for k, v in final.items()}})
             say(''); say(BAR)
             say('ANSWER: %s' % (answer if answer else ('ERROR: ' + str(error) if error else '(no answer)')))
-            say('Independent final state: block at x %.3f y %.3f z %.3f, held by gripper: %s, on the tray: %s' % (block[0], block[1], block[2], held, on_tray))
+            say('Independent final state: ' + '; '.join('%s x %.3f y %.3f z %.3f' % (n, *poses[n][:3]) for n in ol.BLOCKS) + '; held by gripper: %s; on the tray: %s' % (held or 'nothing', [n for n, v in on_tray.items() if v] or 'none'))
             say('Model calls %d, object calls %d, skill calls %d, %.1f s' % (printer.model_calls, len(log.of('object_call_end')), runner.calls, seconds))
             say(BAR)
             (folder / 'answer.json').write_text(json.dumps(record, indent=1, default=str), encoding='utf-8')
