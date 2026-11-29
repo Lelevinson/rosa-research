@@ -14,15 +14,17 @@ from pydantic import BaseModel, ConfigDict, StrictStr
 import objects_skills as sk
 
 OBJECT_RULES = ('For objects on the table use get_object_pose to read where an object is (position in the robot base frame, ground truth from the simulator), '
-                'pick to pick one up and place to put the held object on a target. The only object is red_block and the only target is the tray. '
+                'pick to pick one up and place to put the held object on a target. The objects are red_block and blue_block (same size) and the only target is the tray; the tray has room for two blocks. '
+                'The gripper holds one block at a time. To move both blocks, do one block completely (pick, then place) before the next. '
                 'If a request is outside these skills or names an object or target that does not exist, say so with final_answer and do not move the arm. '
                 'Before moving an object, read its pose with get_object_pose; if the request is already satisfied (for example the red block already rests on the tray), say so with final_answer and do not move the arm. '
+                'For questions that compare objects (closer, farther, left, right), read each pose with get_object_pose and compute the answer from the positions (distance = straight-line distance in the table plane x, y). '
                 'If pick or place refuses or fails, report that; do not repeat it.')
-GET_DESC = ('Read where an object is: returns its position (metres) and yaw in the robot base frame. Ground truth from the simulator, read-only. Names: red_block, tray.')
+GET_DESC = ('Read where an object is: returns its position (metres) and yaw in the robot base frame. Ground truth from the simulator, read-only. Names: red_block, blue_block, tray.')
 PICK_DESC = ('Pick up one object with the gripper (bounded routine: read pose, move above, descend, close, lift, verify). Refuses without moving if it cannot start. '
-             'Use at most once per task. Name: red_block.')
+             'Use at most twice per task (once per block). Names: red_block, blue_block.')
 PLACE_DESC = ('Place the held object on a target (bounded routine: check held, move above, lower, open, retreat, verify it rests there). Refuses without moving if nothing is held. '
-              'Use at most once per task. Arguments: object red_block, target tray.')
+              'Use at most twice per task (once per block). Arguments: object red_block or blue_block, target tray.')
 
 
 class GetArgs(BaseModel):
@@ -42,7 +44,7 @@ class PlaceArgs(BaseModel):
 
 
 class ObjectTools:
-    def __init__(self, skills, log, request_of=None, max_pick=1, max_place=1):
+    def __init__(self, skills, log, request_of=None, max_pick=2, max_place=2):
         self.skills, self.log, self.request_of = skills, log, request_of
         self.counts = {'pick': 0, 'place': 0}
         self.limits = {'pick': max_pick, 'place': max_place}
@@ -62,12 +64,12 @@ class ObjectTools:
             return start, json.dumps({'refused': True, 'code': 'one_object_tool_per_response', 'reason': 'call one object tool per response and wait for its result'})
         self._last = request
         if tool in self.limits and self.counts[tool] >= self.limits[tool]:
-            return start, json.dumps({'refused': True, 'code': tool + '_limit_reached', 'reason': 'at most %d %s per task' % (self.limits[tool], tool)})
+            return start, json.dumps({'refused': True, 'code': tool + '_limit_reached', 'reason': 'at most %d %s per task (one per block)' % (self.limits[tool], tool)})
         return start, None
 
     def _finish(self, start, tool, outcome):
         self.log.add('object_call_end', tool=tool, parent_call_seq=start, ok=outcome['ok'], step=outcome['step'], detail=outcome['detail'], evidence=outcome['evidence'],
-                     refused=outcome['step'] in ('precondition', 'read_pose'))
+                     refused=outcome['step'] in ('precondition', 'read_pose', 'plan_pre_grasp'))
         return json.dumps({'ok': outcome['ok'], 'step': outcome['step'], 'detail': outcome['detail'], 'evidence': outcome['evidence']}, sort_keys=True)
 
     def get_object_pose(self, name):

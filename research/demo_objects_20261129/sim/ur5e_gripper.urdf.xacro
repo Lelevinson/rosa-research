@@ -76,6 +76,14 @@
       <detach_topic>/objects/red_block/detach</detach_topic>
       <output_topic>/objects/red_block/attached</output_topic>
     </plugin>
+    <plugin filename="gz-sim-detachable-joint-system" name="gz::sim::systems::DetachableJoint">
+      <parent_link>wrist_3_link</parent_link>
+      <child_model>blue_block</child_model>
+      <child_link>block_link</child_link>
+      <attach_topic>/objects/blue_block/attach</attach_topic>
+      <detach_topic>/objects/blue_block/detach</detach_topic>
+      <output_topic>/objects/blue_block/attached</output_topic>
+    </plugin>
   </gazebo>
 
   <!-- ros2_control - the UR joints (same as ur_simulation_gz) + the two finger joints in the same system -->

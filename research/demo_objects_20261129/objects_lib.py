@@ -30,6 +30,8 @@ BASE = 'base_link'
 ARM_JOINTS = ('shoulder_pan_joint', 'shoulder_lift_joint', 'elbow_joint', 'wrist_1_joint', 'wrist_2_joint', 'wrist_3_joint')
 FINGERS = ('left_finger_joint', 'right_finger_joint')
 GRIPPER_OPEN, GRIPPER_CLOSED = 0.0, 0.034
+BLOCKS = ('red_block', 'blue_block')
+TRAY_DIMS = (0.30, 0.20, 0.01, 0.012, 0.03)   # floor x, y, thickness, wall thickness, wall height (v2: wider tray, matches sim/make_world.py)
 DOWN = (0.0, 1.0, 0.0, 0.0)            # xyzw: tool z pointing down (rotation of pi about y)
 
 
@@ -96,8 +98,8 @@ class ObjectsArm:
         self.gripper_traj = ActionClient(self.node, FollowJointTrajectory, '/gripper_controller/follow_joint_trajectory')
         self.cartesian = self.node.create_client(GetCartesianPath, '/compute_cartesian_path')
         self.scene = self.node.create_client(ApplyPlanningScene, '/apply_planning_scene')
-        self.attach_pub = self.node.create_publisher(Empty, '/objects/red_block/attach', 1)
-        self.detach_pub = self.node.create_publisher(Empty, '/objects/red_block/detach', 1)
+        self.attach_pub = {b: self.node.create_publisher(Empty, '/objects/%s/attach' % b, 1) for b in BLOCKS}
+        self.detach_pub = {b: self.node.create_publisher(Empty, '/objects/%s/detach' % b, 1) for b in BLOCKS}
         self.joints = {}
         self.node.create_subscription(JointState, '/joint_states', self._on_joint, 10)
         for client, label in (((self.move_group, 'move_action'),) if need_moveit else ()) + ((self.arm_traj, 'arm trajectory'), (self.gripper_traj, 'gripper trajectory')):
@@ -173,19 +175,22 @@ class ObjectsArm:
         request = ApplyPlanningScene.Request(scene=scene)
         return self.wait_future(self.scene.call_async(request), 10)
 
-    def sync_scene(self, include_block=True):
-        """Put the table, tray and (optionally) the block into the MoveIt planning scene from the simulator ground truth, so plans avoid them."""
+    def sync_scene(self, blocks=BLOCKS):
+        """Put the table, tray and the listed blocks into the MoveIt planning scene from the simulator ground truth, so plans avoid them. Blocks not listed are removed from the scene."""
         poses = self.truth.all()
         ok = self.add_box('table_top', (0.60, 0.0, -0.05), (0.90, 1.2, 0.1))
         tx, ty = poses['tray'][0], poses['tray'][1]
-        fw, fd, fh, w, wh = 0.24, 0.18, 0.01, 0.012, 0.03
+        fw, fd, fh, w, wh = TRAY_DIMS
         parts = {'tray_floor': (tx, ty, fh / 2, fw, fd, fh), 'tray_n': (tx, ty + fd / 2 - w / 2, fh + wh / 2, fw, w, wh), 'tray_s': (tx, ty - fd / 2 + w / 2, fh + wh / 2, fw, w, wh),
                  'tray_e': (tx + fw / 2 - w / 2, ty, fh + wh / 2, w, fd, wh), 'tray_w': (tx - fw / 2 + w / 2, ty, fh + wh / 2, w, fd, wh)}
         for name, (x, y, z, sx, sy, sz) in parts.items():
             ok = self.add_box(name, (x, y, z), (sx, sy, sz)) and ok
-        if include_block:
-            b = poses['red_block']
-            ok = self.add_box('red_block', (b[0], b[1], b[2]), (0.045, 0.045, 0.045), quat=b[3:]) and ok
+        for name in BLOCKS:
+            if name in blocks and name in poses:
+                b = poses[name]
+                ok = self.add_box(name, (b[0], b[1], b[2]), (0.045, 0.045, 0.045), quat=b[3:]) and ok
+            else:
+                ok = self.remove_object(name) and ok
         return ok
 
     def remove_object(self, name):
@@ -278,12 +283,14 @@ class ObjectsArm:
         return res.result().status == GoalStatus.STATUS_SUCCEEDED, 'trajectory_status=%d' % res.result().status
 
     # ------------------------------------------------------------ grasp assist
-    def attach_block(self):
-        self.attach_pub.publish(Empty())
+    def attach_block(self, name='red_block'):
+        self.attach_pub[name].publish(Empty())
         rclpy.spin_once(self.node, timeout_sec=0.1)
 
-    def detach_block(self):
-        self.detach_pub.publish(Empty())
+    def detach_block(self, name=None):
+        """Detach one block, or every block when name is None."""
+        for b in ([name] if name else BLOCKS):
+            self.detach_pub[b].publish(Empty())
         rclpy.spin_once(self.node, timeout_sec=0.1)
 
     def close(self):

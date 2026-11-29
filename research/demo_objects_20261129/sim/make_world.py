@@ -1,25 +1,26 @@
 """Generate the objects world SDF (study-local). LABEL: object poses read from the simulator (ground truth); simulated gripper with grasp assist; demonstration only.
 World frame = robot base_link frame (the robot is spawned at the world origin, base_link identity), table top at z = 0 (same height as the robot base).
-Usage: python make_world.py <out.sdf> [--block X Y YAW] [--tray X Y]   (metres, radians; block at rest on the table, tray on the table)"""
+Usage: python make_world.py <out.sdf> [--block X Y YAW] [--blue X Y YAW] [--tray X Y]   (metres, radians; block at rest on the table, tray on the table)"""
 import argparse
 import math
 from pathlib import Path
 
 BLOCK_SIZE = 0.045            # 4.5 cm cube
-TRAY = dict(floor=(0.24, 0.18, 0.01), wall=0.012, wall_h=0.03)
+TRAY = dict(floor=(0.30, 0.20, 0.01), wall=0.012, wall_h=0.03)   # v2: wider tray (was 0.24 x 0.18) so two blocks fit side by side
+COLORS = {'red_block': '0.85 0.05 0.05 1', 'blue_block': '0.05 0.15 0.90 1'}
 
 
-def block(x, y, yaw):
+def block(name, x, y, yaw):
     s = BLOCK_SIZE
     return f"""
-    <model name="red_block">
+    <model name="{name}">
       <pose>{x} {y} {s / 2} 0 0 {yaw}</pose>
       <link name="block_link">
         <inertial><mass>0.05</mass><inertia><ixx>0.00002</ixx><iyy>0.00002</iyy><izz>0.00002</izz><ixy>0</ixy><ixz>0</ixz><iyz>0</iyz></inertia></inertial>
         <collision name="c"><geometry><box><size>{s} {s} {s}</size></box></geometry>
           <surface><friction><ode><mu>1.5</mu><mu2>1.5</mu2></ode></friction><contact><ode><kp>100000</kp><kd>100</kd></ode></contact></surface></collision>
         <visual name="v"><geometry><box><size>{s} {s} {s}</size></box></geometry>
-          <material><ambient>0.85 0.05 0.05 1</ambient><diffuse>0.85 0.05 0.05 1</diffuse></material></visual>
+          <material><ambient>{COLORS[name]}</ambient><diffuse>{COLORS[name]}</diffuse></material></visual>
       </link>
     </model>"""
 
@@ -45,7 +46,7 @@ def tray(x, y):
     </model>"""
 
 
-def world(block_xy_yaw=(0.45, 0.10, 0.0), tray_xy=(0.45, -0.28)):
+def world(red=(0.45, 0.10, 0.0), blue=(0.58, -0.08, 0.0), tray_xy=(0.45, -0.28)):
     return f"""<?xml version="1.0"?>
 <!-- STUDY-LOCAL objects world. LABEL: object poses read from the simulator (ground truth); simulated gripper with grasp assist; demonstration only. -->
 <sdf version="1.9">
@@ -68,7 +69,7 @@ def world(block_xy_yaw=(0.45, 0.10, 0.0), tray_xy=(0.45, -0.28)):
         <collision name="c"><geometry><box><size>1.0 1.2 0.70</size></box></geometry></collision>
         <visual name="v"><geometry><box><size>1.0 1.2 0.70</size></box></geometry><material><ambient>0.6 0.45 0.3 1</ambient><diffuse>0.6 0.45 0.3 1</diffuse></material></visual>
       </link>
-    </model>{block(*block_xy_yaw)}{tray(*tray_xy)}
+    </model>{block('red_block', *red)}{block('blue_block', *blue)}{tray(*tray_xy)}
   </world>
 </sdf>
 """
@@ -77,8 +78,9 @@ def world(block_xy_yaw=(0.45, 0.10, 0.0), tray_xy=(0.45, -0.28)):
 if __name__ == '__main__':
     ap = argparse.ArgumentParser()
     ap.add_argument('out')
-    ap.add_argument('--block', nargs=3, type=float, default=[0.45, 0.10, 0.0])
+    ap.add_argument('--block', nargs=3, type=float, default=[0.45, 0.10, 0.0], help='red block x y yaw')
+    ap.add_argument('--blue', nargs=3, type=float, default=[0.58, -0.08, 0.0], help='blue block x y yaw')
     ap.add_argument('--tray', nargs=2, type=float, default=[0.45, -0.28])
     a = ap.parse_args()
-    Path(a.out).write_text(world(tuple(a.block), tuple(a.tray)), encoding='utf-8')
+    Path(a.out).write_text(world(tuple(a.block), tuple(a.blue), tuple(a.tray)), encoding='utf-8')
     print(a.out)

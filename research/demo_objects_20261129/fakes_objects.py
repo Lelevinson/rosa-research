@@ -11,7 +11,7 @@ class FakeTruth:
         self.arm = arm
 
     def all(self):
-        return {'red_block': self.arm.block, 'tray': self.arm.tray, 'table': (0.55, 0, -0.35, 0, 0, 0, 1)}
+        return {**self.arm.blocks, 'tray': self.arm.tray, 'table': (0.55, 0, -0.35, 0, 0, 0, 1)}
 
     def pose(self, name):
         poses = self.all()
@@ -21,16 +21,24 @@ class FakeTruth:
 
 
 class FakeObjectsArm:
-    def __init__(self, block=(0.45, 0.10, 0.0225), tray=(0.45, -0.28, 0.0), fail=None):
-        self.block = (block[0], block[1], block[2], 0.0, 0.0, 0.0, 1.0)
+    def __init__(self, block=(0.45, 0.10, 0.0225), tray=(0.45, -0.28, 0.0), fail=None, blue=(0.58, -0.08, 0.0225)):
+        self.blocks = {'red_block': (block[0], block[1], block[2], 0.0, 0.0, 0.0, 1.0), 'blue_block': (blue[0], blue[1], blue[2], 0.0, 0.0, 0.0, 1.0)}
         self.tray = (tray[0], tray[1], tray[2], 0.0, 0.0, 0.0, 1.0)
         self.tcp = (0.49, 0.13, 0.38)
         self.fingers = [0.0, 0.0]
-        self.attached = False
+        self.attached = None               # name of the attached block
         self.fail = fail or set()          # e.g. {'move_to_pose'}, {'close_no_block'}
         self.writes = 0
         self.moves = []
         self.truth = FakeTruth(self)
+
+    @property
+    def block(self):
+        return self.blocks['red_block']
+
+    @block.setter
+    def block(self, v):
+        self.blocks['red_block'] = v
 
     # --- queries
     def tcp_pose(self, timeout=5):
@@ -45,7 +53,8 @@ class FakeObjectsArm:
     # --- actions
     def _carry(self):
         if self.attached:
-            self.block = (self.tcp[0], self.tcp[1], self.tcp[2] - 0.02, *self.block[3:])
+            b = self.blocks[self.attached]
+            self.blocks[self.attached] = (self.tcp[0], self.tcp[1], self.tcp[2] - 0.02, *b[3:])
 
     def move_to_pose(self, xyz, quat=ol.DOWN, **kw):
         self.moves.append(('pose', tuple(xyz)))
@@ -63,34 +72,37 @@ class FakeObjectsArm:
 
     def set_gripper(self, position, seconds=1.5, wait=3.0):
         if position >= ol.GRIPPER_CLOSED - 1e-6:
-            near = math.dist(self.tcp, (self.block[0], self.block[1], self.block[2] + 0.02)) < 0.03
+            near = any(math.dist(self.tcp, (b[0], b[1], b[2] + 0.02)) < 0.03 for b in self.blocks.values())
             width = 0.020 if near and 'close_no_block' not in self.fail else 0.0336
             self.fingers = [width, width]
         else:
             self.fingers = [0.0, 0.0]
-            if self.attached:
-                self.attached = False
-            self._settle()
+            was, self.attached = self.attached, None
+            self._settle(was)
         return True
 
-    def attach_block(self):
-        near = math.dist(self.tcp, (self.block[0], self.block[1], self.block[2] + 0.02)) < 0.05
+    def attach_block(self, name='red_block'):
+        b = self.blocks[name]
+        near = math.dist(self.tcp, (b[0], b[1], b[2] + 0.02)) < 0.05
         if near and 0.01 < self.fingers[0] < 0.03:
-            self.attached = True
+            self.attached = name
 
-    def detach_block(self):
-        if self.attached:
-            self.attached = False
-            self._settle()
+    def detach_block(self, name=None):
+        if self.attached and name in (None, self.attached):
+            was, self.attached = self.attached, None
+            self._settle(was)
 
-    def _settle(self):
-        x, y, z = self.block[:3]
+    def _settle(self, name=None):
+        if not name:
+            return
+        b = self.blocks[name]
+        x, y, z = b[:3]
         tx, ty = self.tray[0], self.tray[1]
-        floor = 0.01 + BLOCK_HALF if abs(x - tx) < 0.12 and abs(y - ty) < 0.09 else BLOCK_HALF
+        floor = 0.01 + BLOCK_HALF if abs(x - tx) < 0.14 and abs(y - ty) < 0.09 else BLOCK_HALF
         if z < floor + 0.08:
-            self.block = (x, y, floor, *self.block[3:])
+            self.blocks[name] = (x, y, floor, *b[3:])
 
-    def sync_scene(self, include_block=True):
+    def sync_scene(self, blocks=None):
         return True
 
     def remove_object(self, name):

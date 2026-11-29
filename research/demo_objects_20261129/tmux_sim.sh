@@ -6,6 +6,7 @@ mkdir -p "$D/runs"
 tmux kill-session -t sim_$NAME 2>/dev/null
 E=()
 [ -n "$BLOCK_ARGS" ] && E+=(-e "BLOCK_ARGS=$BLOCK_ARGS")
+[ -n "$BLUE_ARGS" ] && E+=(-e "BLUE_ARGS=$BLUE_ARGS")
 [ -n "$TRAY_ARGS" ] && E+=(-e "TRAY_ARGS=$TRAY_ARGS")
 [ -n "$DESC" ] && E+=(-e "DESC=$DESC")
 tmux new-session -d -s sim_$NAME "${E[@]}" "bash $D/sim/start_sim.sh $D/runs/$NAME > $D/runs/$NAME.log 2>&1"

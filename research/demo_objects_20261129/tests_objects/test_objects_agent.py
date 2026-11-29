@@ -1,6 +1,7 @@
 """Objects tools and agent integration, fake model and fake arm: ZERO model calls, no Gazebo, no MoveIt. Demonstration only, not for the paper.
 Run in WSL with ROS sourced: python -m unittest discover -s tests_objects -v   (from research/demo_objects_20261129)."""
 import json
+import math
 import sys
 import tempfile
 import unittest
@@ -70,7 +71,7 @@ class SkillTests(unittest.TestCase):
 
     def test_pick_refuses_when_already_held(self):
         arm = FakeObjectsArm(); s = sk.Skills(arm); s.pick()
-        out = s.pick(); self.assertEqual(out['step'], 'precondition'); self.assertIn('already held', out['detail'])
+        out = s.pick(); self.assertEqual(out['step'], 'precondition'); self.assertIn('already holding', out['detail'])
 
     def test_place_failure_does_not_claim_success(self):
         arm = FakeObjectsArm(); s = sk.Skills(arm); s.pick(); arm.fail.add('move_to_pose')
@@ -80,6 +81,43 @@ class SkillTests(unittest.TestCase):
         import math
         self.assertAlmostEqual(sk.yaw_for_grasp(math.radians(100)), math.radians(10), places=6)
         self.assertAlmostEqual(sk.yaw_for_grasp(math.radians(-80)), math.radians(10), places=6)
+
+
+class TwoBlockTests(unittest.TestCase):
+    """v2: second (blue) block, tray slots, unreachable refusal, random start."""
+    def test_blue_block_pick_and_place(self):
+        arm = FakeObjectsArm(); s = sk.Skills(arm)
+        self.assertTrue(s.pick('blue_block')['ok']); self.assertEqual(s.held_block(), 'blue_block')
+        self.assertTrue(s.place('blue_block', 'tray')['ok']); self.assertTrue(s.block_on_tray('blue_block')); self.assertFalse(s.block_on_tray('red_block'))
+
+    def test_both_blocks_take_different_slots(self):
+        arm = FakeObjectsArm(); s = sk.Skills(arm)
+        for name in ('red_block', 'blue_block'):
+            self.assertTrue(s.pick(name)['ok']); out = s.place(name); self.assertTrue(out['ok'], out)
+        a, b = arm.blocks['red_block'], arm.blocks['blue_block']
+        self.assertTrue(s.block_on_tray('red_block') and s.block_on_tray('blue_block'))
+        self.assertGreater(math.hypot(a[0] - b[0], a[1] - b[1]), 0.07)
+
+    def test_cannot_pick_second_block_while_holding_one(self):
+        arm = FakeObjectsArm(); s = sk.Skills(arm); s.pick('red_block'); n = len(arm.moves)
+        out = s.pick('blue_block'); self.assertEqual(out['step'], 'precondition'); self.assertEqual(len(arm.moves), n)
+
+    def test_unreachable_block_is_refused_without_moving(self):
+        arm = FakeObjectsArm(block=sk.UNREACHABLE_RED[:2] + (0.0225,)); out = sk.Skills(arm).pick('red_block')
+        self.assertFalse(out['ok']); self.assertEqual(out['step'], 'precondition'); self.assertIn('outside the reachable', out['detail']); self.assertEqual(arm.moves, [])
+
+    def test_planning_failure_is_reported_as_refusal_flag(self):
+        arm = FakeObjectsArm(fail={'move_to_pose'}); log = EventLog(); t = ObjectTools(sk.Skills(arm), log); t.pick('blue_block')
+        end = log.of('object_call_end')[-1]; self.assertTrue(end['refused']); self.assertFalse(end['ok'])
+
+    def test_random_layout_is_fixed_by_seed_reachable_and_apart(self):
+        self.assertEqual(sk.random_layout(7), sk.random_layout(7)); self.assertNotEqual(sk.random_layout(7), sk.random_layout(8))
+        for seed in range(200):
+            lay = sk.random_layout(seed); r, b = lay['red_block'], lay['blue_block']
+            self.assertGreaterEqual(math.hypot(r[0] - b[0], r[1] - b[1]), sk.MIN_GAP)
+            for p in (r, b):
+                self.assertTrue(sk.REACH_X[0] <= p[0] <= sk.REACH_X[1] and sk.REACH_Y[0] <= p[1] <= sk.REACH_Y[1])
+                self.assertTrue(abs(p[0] - 0.45) > 0.22 or abs(p[1] + 0.28) > 0.2)
 
 
 class ToolTests(unittest.TestCase):
@@ -92,7 +130,7 @@ class ToolTests(unittest.TestCase):
         self.assertEqual([x.name for x in t.tools()], ['get_object_pose', 'pick', 'place'])
 
     def test_second_pick_is_refused_by_the_limit(self):
-        t, arm, log = self.tools(); t.pick('red_block')
+        t, arm, log = self.tools(); t.pick('red_block'); t.pick('blue_block')
         out = json.loads(t.pick('red_block')); self.assertEqual(out['code'], 'pick_limit_reached')
 
     def test_one_object_tool_per_response(self):
