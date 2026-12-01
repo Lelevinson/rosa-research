@@ -81,12 +81,20 @@ class Skills:
 
     def move_above(self, xyz, yaw):
         """Free move with the gripper pointing down. The two-finger gripper is symmetric, so yaw and yaw+180 degrees are the same grasp; the second is tried only if the first
-        has no MoveIt plan (wrist joint range). At most these two goals, then it reports failure (v2 iteration 1, 2026-11-29, found by seed 2)."""
+        has no MoveIt plan (wrist joint range). v2 iteration 1 (2026-11-29, seed 2): two goals; v4 iteration (2026-12-02): plus one relaxed round (see below); then it reports failure."""
         ok, d = self.arm.move_to_pose(xyz, ol.quat_down_yaw(yaw))
         if ok:
             return True, d, yaw
         ok2, d2 = self.arm.move_to_pose(xyz, ol.quat_down_yaw(yaw + math.pi))
-        return ok2, ('%s; equivalent orientation (+180 deg): %s' % (d, d2)) if not ok2 else d2, yaw + math.pi
+        if ok2:
+            return True, d2, yaw + math.pi
+        # v4: MoveIt (OMPL) sometimes finds no plan for reachable goals (error 99999). One fixed second round with a longer planning time and slightly looser tolerances
+        # (position 8 mm, orientation 0.06 rad: still pointing straight down), both orientations, then report the failure. At most four goals per move, no loop.
+        ok3, d3 = self.arm.move_to_pose(xyz, ol.quat_down_yaw(yaw), planning_time=10.0, tolerance=0.008, ori_tol=0.06)
+        if ok3:
+            return True, d3, yaw
+        ok4, d4 = self.arm.move_to_pose(xyz, ol.quat_down_yaw(yaw + math.pi), planning_time=10.0, tolerance=0.008, ori_tol=0.06)
+        return ok4, ('%s; +180 deg: %s; relaxed: %s; relaxed +180 deg: %s' % (d, d2, d3, d4)) if not ok4 else d4, yaw + math.pi
 
     # ---------------------------------------------------------------- pick
     def pick(self, name='red_block'):
@@ -121,6 +129,12 @@ class Skills:
         arm.sync_scene(self.scene_blocks())
         x, y = b[0], b[1]
         ok, d, yaw = self.move_above((x, y, PRE_GRASP_Z), yaw)
+        if not ok and not self.held_block():
+            # v4 (found by the Qwen rehearsal, 2026-12-02): after long moves to the far side of the tray MoveIt sometimes finds no plan in either grasp orientation. ONE fixed fallback, no loop:
+            # go to the home pose (nothing is held), then try the same two orientations once more; then report the failure.
+            evidence['retried_via_home'] = True
+            if arm.move_home():
+                ok, d, yaw = self.move_above((x, y, PRE_GRASP_Z), self.grasp_yaw)
         quat = ol.quat_down_yaw(yaw)
         self.grasp_yaw = yaw
         if not ok:
@@ -224,7 +238,7 @@ class Skills:
         sx, sy = spot
         evidence['spot'] = [round(sx, 4), round(sy, 4)]
         high = kind == 'stack' and rest_z > 0.05
-        hover_z = CARRY_Z + (0.06 if high else 0.0)
+        hover_z = CARRY_Z
         arm.sync_scene(self.scene_blocks(exclude=(name,)))
         ok, d, yaw = self.move_above((sx, sy, hover_z), self.grasp_yaw)
         quat = ol.quat_down_yaw(yaw)

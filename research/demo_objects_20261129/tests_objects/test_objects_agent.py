@@ -62,7 +62,8 @@ class SkillTests(unittest.TestCase):
     def test_pick_planning_failure_stops_opens_gripper_and_does_not_retry(self):
         arm = FakeObjectsArm(fail={'move_to_pose'}); out = sk.Skills(arm).pick()
         self.assertFalse(out['ok']); self.assertEqual(out['step'], 'plan_pre_grasp')
-        self.assertEqual(len([m for m in arm.moves if m[0] == 'pose']), 2)           # the goal and its 180-degree-equivalent, then stop (no retry loop)
+        self.assertEqual(len([m for m in arm.moves if m[0] == 'pose']), 8)           # four goals per move (two orientations, strict then relaxed), ONE fallback via the home pose with the same four, then stop (no retry loop)
+        self.assertEqual(len([m for m in arm.moves if m[0] == 'home']), 1)
         self.assertEqual(arm.fingers, [0.0, 0.0]); self.assertFalse(arm.attached)
 
     def test_pick_fails_safe_when_fingers_close_on_nothing(self):
@@ -192,6 +193,14 @@ class V4Tests(unittest.TestCase):
     def test_unknown_target_lists_the_valid_ones(self):
         arm = FakeObjectsArm(); s = sk.Skills(arm); s.pick('red_block')
         out = s.place('red_block', 'shelf'); self.assertFalse(out['ok']); self.assertIn('tray, table', out['detail'])
+
+    def test_pick_fallback_via_home_succeeds_when_the_first_plans_fail(self):
+        arm = FakeObjectsArm(); s = sk.Skills(arm); orig = arm.move_to_pose; calls = [0]
+        def flaky(xyz, quat=ol.DOWN, **kw):
+            calls[0] += 1
+            return (False, 'error_code=99999') if calls[0] <= 4 else orig(xyz, quat, **kw)
+        arm.move_to_pose = flaky
+        out = s.pick('red_block'); self.assertTrue(out['ok'], out); self.assertTrue(out['evidence']['retried_via_home'])
 
     def test_unknown_color_is_refused_without_moving(self):
         arm = FakeObjectsArm(); out = sk.Skills(arm).pick('purple_block')

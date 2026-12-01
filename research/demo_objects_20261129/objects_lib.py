@@ -32,6 +32,7 @@ FINGERS = ('left_finger_joint', 'right_finger_joint')
 GRIPPER_OPEN, GRIPPER_CLOSED = 0.0, 0.034
 BLOCKS = ('red_block', 'blue_block', 'green_block', 'yellow_block')
 TRAY_DIMS = (0.40, 0.26, 0.01, 0.012, 0.03)   # floor x, y, thickness, wall thickness, wall height (v4: larger tray, matches sim/make_world.py)
+HOME_JOINTS = (0.0, -1.57, 1.57, -1.57, -1.57, 0.0)
 DOWN = (0.0, 1.0, 0.0, 0.0)            # xyzw: tool z pointing down (rotation of pi about y)
 
 
@@ -156,6 +157,19 @@ class ObjectsArm:
         got = self.joint_state()
         return all(abs(got[f] - position) < 0.012 for f in FINGERS) or position == GRIPPER_CLOSED
 
+    def move_home(self, seconds=6.0):
+        """Joint-space move to the home pose (arm up, gripper open or closed as it is). Used once by pick as a fixed fallback (no block held) when MoveIt finds no plan to the pre-grasp pose."""
+        goal = FollowJointTrajectory.Goal()
+        goal.trajectory.joint_names = list(ARM_JOINTS)
+        goal.trajectory.points = [JointTrajectoryPoint(positions=list(HOME_JOINTS), time_from_start=rclpy.duration.Duration(seconds=seconds).to_msg())]
+        future = self.arm_traj.send_goal_async(goal)
+        if not self.wait_future(future, 5) or not future.result().accepted:
+            return False
+        result = future.result().get_result_async()
+        self.wait_future(result, seconds + 10)
+        j = self.joint_state()
+        return all(abs(j[n] - v) < 0.05 for n, v in zip(ARM_JOINTS, HOME_JOINTS))
+
     def finger_positions(self):
         j = self.joint_state()
         return [j[f] for f in FINGERS]
@@ -203,7 +217,7 @@ class ObjectsArm:
         return self.wait_future(self.scene.call_async(ApplyPlanningScene.Request(scene=scene)), 10)
 
     # ------------------------------------------------------------ motion
-    def move_to_pose(self, xyz, quat=DOWN, planning_time=5.0, velocity=0.3, tolerance=0.004):
+    def move_to_pose(self, xyz, quat=DOWN, planning_time=5.0, velocity=0.3, tolerance=0.004, ori_tol=0.03):
         """MoveIt 2 pose goal for the gripper TCP (plan and execute). Returns (ok, detail)."""
         request = MotionPlanRequest()
         request.group_name = GROUP
@@ -226,7 +240,7 @@ class ObjectsArm:
         oc.header.frame_id = BASE
         oc.link_name = TCP
         oc.orientation.x, oc.orientation.y, oc.orientation.z, oc.orientation.w = quat
-        oc.absolute_x_axis_tolerance = oc.absolute_y_axis_tolerance = oc.absolute_z_axis_tolerance = 0.03
+        oc.absolute_x_axis_tolerance = oc.absolute_y_axis_tolerance = oc.absolute_z_axis_tolerance = ori_tol
         oc.weight = 1.0
         request.goal_constraints = [Constraints(position_constraints=[pc], orientation_constraints=[oc])]
         goal = MoveGroup.Goal(request=request, planning_options=PlanningOptions(plan_only=False))

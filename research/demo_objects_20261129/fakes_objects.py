@@ -64,6 +64,11 @@ class FakeObjectsArm:
         self.tcp = tuple(xyz); self._carry()
         return True, 'error_code=1'
 
+    def move_home(self, seconds=6.0):
+        self.moves.append(('home',))
+        self.tcp = (0.49, 0.13, 0.38); self._carry()
+        return 'move_home' not in self.fail
+
     def move_straight(self, xyz, quat=ol.DOWN, **kw):
         self.moves.append(('straight', tuple(xyz)))
         if 'move_straight' in self.fail:

@@ -19,12 +19,16 @@ dflt = sk.DEFAULT_LAYOUT
 # case: (layout, steps [(name, target)], expected resting_on {block: where})
 CASES = {
     'all_four_tray': (dflt, [(n, 'tray') for n in sk.BLOCKS], {n: 'tray' for n in sk.BLOCKS}),
+    'all_four_tray_b': (dflt, [(n, 'tray') for n in sk.BLOCKS], {n: 'tray' for n in sk.BLOCKS}),
+    'all_four_tray_c': (dflt, [(n, 'tray') for n in sk.BLOCKS], {n: 'tray' for n in sk.BLOCKS}),
+    'all_four_tray_d': (dflt, [(n, 'tray') for n in sk.BLOCKS], {n: 'tray' for n in sk.BLOCKS}),
     'stack_red_on_blue': (dflt, [('red_block', 'on_blue_block')], {'red_block': 'on_blue_block'}),
     'tower_blue_green_red': (dflt, [('green_block', 'on_blue_block'), ('red_block', 'on_green_block')], {'green_block': 'on_blue_block', 'red_block': 'on_green_block'}),
     'red_to_table': (dflt, [('red_block', 'table')], {'red_block': 'table'}),
     'blue_tray_green_on_red_outside': (dflt, [('blue_block', 'tray'), ('green_block', 'on_red_block')], {'blue_block': 'tray', 'green_block': 'on_red_block'}),
     'stack_in_tray': (dflt, [('red_block', 'tray'), ('blue_block', 'on_red_block')], {'red_block': 'tray', 'blue_block': 'on_red_block'}),
     'unstack_to_tray': (dflt, [('red_block', 'on_blue_block'), ('red_block', 'tray')], {'red_block': 'tray'}),
+    'req13_red_blue_tray_green_on_yellow': (dflt, [('red_block', 'tray'), ('blue_block', 'tray'), ('green_block', 'on_yellow_block')], {'red_block': 'tray', 'blue_block': 'tray', 'green_block': 'on_yellow_block'}),
     'random_stack_seed5': (sk.random_layout(5), [('yellow_block', 'on_green_block')], {'yellow_block': 'on_green_block'}),
 }
 for _seed in (6, 7, 8):
