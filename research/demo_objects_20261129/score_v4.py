@@ -10,7 +10,7 @@ B = ['red_block', 'blue_block', 'green_block', 'yellow_block']
 T = {n: 'table' for n in B}
 PROMPTS = [
     ('stack red on blue', {**T, 'red_block': 'on_blue_block'}),
-    ('tower blue-green-red', {**T, 'green_block': 'on_blue_block', 'red_block': 'on_green_block'}),
+    ('tower blue-green-red (anywhere)', {**T, 'blue_block': 'any', 'green_block': 'on_blue_block', 'red_block': 'on_green_block'}),
     ('red outside the tray', {**T, 'red_block': 'table'}),
     ('all four on the tray', {n: 'tray' for n in B}),
     ('farthest block to the tray (yellow)', {**T, 'yellow_block': 'tray'}),
@@ -50,7 +50,8 @@ def score(path):
         got = resting({k: v for k, v in (fs.get('blocks_xyz') or {}).items()})
         calls = r.get('object_calls') or []
         moved = any(k for t, k in calls if t in ('pick', 'place'))
-        ok = bool(got) and got == want and not fs.get('held') and bool(r.get('answer'))
+        match = bool(got) and all(want[k] == 'any' or got.get(k) == want[k] for k in want)
+        ok = match and not fs.get('held') and bool(r.get('answer'))
         if i in REFUSE:
             ok = ok and not moved
         rows.append((ok, i + 1, label, got, want, (json.dumps(r.get('answer')) if r.get('answer') else (r.get('error') or ''))[:200]))

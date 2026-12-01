@@ -161,6 +161,13 @@ class V4Tests(unittest.TestCase):
         n = len(arm.moves); out = s.place('yellow_block', 'on_red_block')
         self.assertFalse(out['ok']); self.assertEqual(out['step'], 'precondition'); self.assertEqual(len(arm.moves), n)
 
+    def test_tower_of_three_in_the_tray_and_no_fourth_level(self):
+        arm = FakeObjectsArm(); s = sk.Skills(arm)
+        self.move(s, 'blue_block', 'tray'); self.move(s, 'green_block', 'on_blue_block'); self.move(s, 'red_block', 'on_green_block')
+        self.assertEqual(s.resting_on('red_block'), 'on_green_block'); self.assertTrue(s.block_on_tray('red_block'))
+        self.assertTrue(s.pick('yellow_block')['ok']); out = s.place('yellow_block', 'on_red_block')
+        self.assertFalse(out['ok']); self.assertIn('three blocks high', out['detail'])
+
     def test_cannot_pick_a_block_that_has_another_on_top(self):
         arm = FakeObjectsArm(); s = sk.Skills(arm)
         self.move(s, 'red_block', 'on_blue_block'); n = len(arm.moves)
