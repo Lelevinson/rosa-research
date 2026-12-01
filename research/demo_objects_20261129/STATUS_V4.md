@@ -1,4 +1,4 @@
-# Objects demo v4: handoff report (2026-12-02)
+# Objects demo v4: handoff report (written 2026-12-02 morning)
 
 Demonstration only. Not evaluated. Not for the paper.
 Labels to say out loud: object poses are read from the simulator (ground truth); the gripper is simulated with grasp assist.
@@ -8,95 +8,109 @@ Written for: Martin, to hand to Claude chat. Short sentences on purpose.
 ## 1. What was asked
 - More coloured blocks, a larger tray, and prompts like "stack the blocks" or "put a block outside the tray".
 - Test the new prompts with Qwen, then bonsai, then Sol.
+- Check why the Qwen demo gave trouble.
 - Keep v3 untouched as the safe version.
 
-## 2. What was built (branch `member/martin-objects-v4`, made from v3)
+## 2. Result in one paragraph
+v4 works. With the final code, Sol passed 13 of 13 prompts, Qwen 12 of 13 (the miss was my bug, fixed and retested: now passes), and bonsai 12 of 13 (the miss is a wrong distance calculation by the model). v3 is untouched and still the tested default. Nothing was pushed to GitHub.
+
+## 3. What was built (branch `member/martin-objects-v4`, made from v3)
 Folder: `wt-objects4/research/demo_objects_20261129/`
 - 4 blocks: red, blue, green, yellow (same size).
 - Larger tray (0.40 x 0.26 m) with 4 resting slots.
-- `place(object, target)` now accepts three targets:
+- `place(object, target)` has three targets:
   - `tray`
   - `table` (a free spot on the table outside the tray)
-  - `on_<block>` (stack on another block, at most 3 high)
+  - `on_<block>` (stack on another block, at most 3 high, also inside the tray)
 - `pick` refuses a block that has another block on top. The arm does not move.
-- `get_object_pose` now also says what a block rests on and which block is on top.
-- Limits: at most 4 picks and 4 places per request (v3 had 2 and 2). One object tool per model reply, as before.
-- Agent rules text updated for the new blocks and targets. Nothing else in the agent changed. No per-model tuning.
-- `demo.py --version v4` starts it (v3 is the default). Menu: `Model:`. Commands are printed at start.
-- Files: `objects_skills.py`, `objects_lib.py`, `objects_agent.py`, `fakes_objects.py`, `sim/make_world.py`, `sim/start_sim.sh`, `sim/ur5e_gripper.urdf.xacro`, `m_v4_scripted.py`, `m_v4_requests.txt`, `score_v4.py`, `run_v4_scripted.sh`, runbook section "v4".
-- The frozen demo was not touched.
+- `get_object_pose` also says what a block rests on and which block is on top.
+- Limits: at most 4 picks and 4 places per request, in total. One object tool per model reply (as before).
+- Agent rules text updated for the new blocks and targets, plus two fixes found by the rehearsals (section 5). Same text for every model. No per-model tuning.
+- `demo.py --version v4` starts it (v3 is the default). The commands are printed at start.
+- The frozen demo (`demo_merged_20261122`) has no changes at all (0 diff lines) and its 65 tests pass.
 
-## 3. Tests
-- Unit tests (no simulator, no model): 40 pass (27 old + 13 new: stacking, towers, table, four slots, refusals, fallback).
-- Live scripted check in the real simulator, no model:
-  - First full set: 10 of 11. One miss: a random layout (seed 6) where MoveIt found no plan.
-  - After fixes: seeds 6, 7, 8 all pass (3 of 3). All four blocks on the tray: 4 of 4 repeats. The case that failed for Qwen (request 13) passes.
-  - Refusals pass: pick of a block under a stack, and the unreachable red block (the arm does not move).
+## 4. Tests
+- Unit tests, no simulator and no model: 43 pass (27 old + 16 new: stacking, towers, table, four slots, refusals, fallbacks).
+- Live scripted check in the real simulator, no model (`m_v4_scripted.py`):
+  - Stacking, towers, table, stacking in the tray, unstack then place, random layouts (seeds 5 to 8): pass.
+  - All four blocks on the tray: 4 of 4 repeats pass after the fixes.
+  - Refusals pass: pick of a block under a stack, unreachable red block (the arm does not move).
 
-## 4. Bugs found and fixed tonight (iterations, all logged)
-1. The first start crashed Gazebo. Cause: my edit copied the red-block grasp plugin three times, so red was welded three times. Fixed: one plugin per block.
-2. Qwen request 13 (stack green on yellow, far corner) failed. Cause: for stacks I lifted the arm 6 cm too high, out of comfortable reach. Fixed: normal carry height.
-3. MoveIt (OMPL) sometimes finds no plan for a goal that is reachable (error 99999). Fixed with a bounded second round: each free move gets up to 4 goals (two grasp turns, strict then slightly looser tolerance). `pick` gets ONE fallback through the home pose. Then it reports the failure. No retry loop.
-4. Reading block positions (`gz topic`) timed out once after 15 s and ended a Qwen session. Fixed: the read is repeated up to 3 times (infrastructure only).
-5. The random start region was moved a little away from the edge of the arm's reach (y up to 0.31).
+## 5. Bugs found tonight and fixed (all logged as iterations)
+1. First start crashed Gazebo. My edit copied the red-block grasp plugin three times. Fixed: one plugin per block.
+2. Stacks lifted the arm 6 cm too high, out of comfortable reach (Qwen's request 13 failed). Fixed.
+3. MoveIt (OMPL) sometimes finds no plan for a reachable goal (error 99999). Fixed with bounded fallbacks:
+   - every free move gets up to 4 goals (two grasp turns, strict then slightly looser tolerance);
+   - `pick` gets ONE fallback through the home pose;
+   - `place` gets ONE stepping stone high above the table;
+   - then it reports the failure. No retry loop.
+4. A fresh `gz topic` process sometimes found no data for 45 s and ended whole sessions (happened twice). An idle simulator does publish poses (about 55 per second), so the cause is discovery for a new process. Fixed: one long-lived subscriber keeps the latest pose message. Checked live: same values as one-shot reads, fresh after a move, restarts by itself.
+   - Tried and rejected: the ROS bridge topic (no names in the messages) and Gazebo's scene service (returns stale poses).
+5. The random start region was moved away from the edge of the arm's reach.
+6. Tool text: "once per block" was wrong (the real limit is four in total). Sol refused to unstack-and-place because of it. Fixed.
+7. Rules text: added "you have no calculation tool, do the arithmetic yourself". Sol had said it had no calculation tool for the distance questions.
+8. The "three blocks high" check was 1 cm too strict inside the tray. Qwen built a tower in the tray and the third block was refused. Fixed (found by Qwen, confirmed by retest).
+9. Launcher: our Ollama was started with a relative path, so the GPU guard did not recognise it as ours and waited for itself. Fixed. Also the guard now ignores the `rustdesk` remote-desktop app.
 
-## 4b. Tool text fix found by Sol (applied to all models)
-- The pick and place descriptions said "once per block". The real limit is four in total, and a block may be picked again after it was placed. Sol refused prompt #12 because of this wrong text. Fixed.
-- Added one sentence to the rules: the model has no calculation tool and does the distance arithmetic itself. Sol had said "no calculation tool is available" for the farthest and closest questions. Qwen and bonsai had already done the arithmetic themselves.
-- This is a fix for every model, not tuning for one model. The Sol try 3 result is with this text. Qwen and bonsai still have to be rerun with this text (see below).
+## 6. Final model results (final code, one take per prompt, same agent and tool text for all)
+The 13 prompts are in `m_v4_requests.txt`. Scoring is from the independent final state (`score_v4.py`); answers are kept for a human check.
 
-## 5. Model rehearsals (one take per prompt, 13 prompts, same agent and prompt for every model)
-The 13 prompts are in `m_v4_requests.txt`. Scoring is from the independent final state (`score_v4.py`).
-
-| Run | Result | Notes |
+| Model | Result | Misses |
 |---|---|---|
-| Qwen3.5 9B, round 1 (code before fixes 2-4) | 11 of 13 | Miss #4 (all four on the tray): MoveIt found no plan for the third block, Qwen reported "partially completed" (honest). Miss #13: far-corner stack failure (bug 2). |
-| Qwen3.5 9B, round 2 | 4 of 4 before it was paused | Stopped when another lab user started on the GPU. |
-| Qwen3.5 9B, round 3 | 6 of 6 before a crash | Crash = bug 4 (one position read timed out). Not a Qwen error. |
-| bonsai-2:4b, round 3 | 4 of 4 before it was stopped | Stopped because Levinson's exam started on the GPU. |
-| Sol, try 1 | 1 of 13 | From request 2 on, the service returned `SafeError('error')`. It was temporary: a probe about 1 hour later worked. I never tried to sign in. |
-| Sol, try 2 (old tool text) | 9 of 13 | #4: MoveIt found no plan, Sol reported it honestly. #5 and #8 (farthest / closest block): Sol said it had no calculation tool. #12 (unstack then place): Sol said the tools allow one pick per block. The last three came from my tool text, see section 4b. |
-| **Sol, try 3 (corrected tool text)** | **13 of 13** | All 13 prompts pass, including all four blocks on the tray, the tower, the distance questions and both refusals. |
+| Sol | 13 of 13 | none |
+| Qwen3.5 9B | 12 of 13, then 13 of 13 | #2 tower: bug 8 above (mine). Retest after the fix: pass. |
+| bonsai-2:4b | 12 of 13 | #8 "closest block": it computed the distances wrongly and named the red block (true answer: blue). Same wrong answer in two runs. A model error. |
 
-### Still open when I wrote this
-- Qwen and bonsai have not yet completed a full 13-prompt run on the final code. Reason: Levinson's exam is using the lab GPU (his `rosa_exam` Ollama, 8.5 GB). The demo waits for a free GPU and I do not touch his job.
-- A driver (`run_v4_models.sh`) keeps retrying every 15 minutes. If it finishes, the results are in `v4_models_summary.log` and the sessions under `wt-objects4/research/demo_objects_20261129/rehearsals/`. Score a session with `python score_v4.py <session>/SESSION.json`.
-- What Qwen and bonsai showed so far (before the last text fix): Qwen 11 of 13 in round 1 and 6 of 6 later before a crash; bonsai 4 of 4 before it was stopped. All four-block, stacking and refusal prompts passed for them at least once.
+The tower retest (blue at the bottom, green, red on top): Sol, Qwen and bonsai all pass.
 
-## 5b. Is the Qwen demo able to run? (v3 and v4)
-- Yes. Qwen ran the full demo through the same launcher: round 1 completed all 13 v4 prompts (11 passed), and later runs passed 6 of 6 prompts before an unrelated crash.
-- Things that probably caused your difficulties (not confirmed, I could not see your screen):
-  1. The first version of the launcher started our Ollama with a relative path, so the GPU guard did not recognise it as ours and waited 15 minutes for itself. Fixed.
-  2. The guard waits (it looks like a freeze) whenever another process uses the lab GPU. Seen tonight: a `deepfake` Python job, `rustdesk`, and Levinson's exam. rustdesk is now ignored; the others are real and the guard correctly waits. The screen only says `[gpu-guard] ... waiting 15 minutes`.
-  3. The lab needs the right VPN. Cloudflare WARP was on and the lab connection timed out until it was switched off.
-  4. Typing into the demo through a pipe does not work; type at the `request>` prompt.
-- If the lab is busy tomorrow, pick `sol`. It needs no lab.
+Earlier rounds, for the record (older code, found the bugs above):
+- Qwen round 1: 11 of 13. Sol try 2 (old tool text): 9 of 13. Sol try 1: 1 of 13, because the service returned `SafeError('error')` from request 2 on; that was temporary (it worked an hour later). I never tried to sign in.
+- Partial runs stopped by the position-read problem, or paused while another lab user or Levinson's exam used the GPU.
 
-## 6. GPU rules followed
-- The GPU guard checks the lab before the demo starts and before every request.
-- When someone else used the GPU (a `deepfake` Python job at one point, then Levinson's exam), the demo waited. I never touched their processes or files.
-- Our Ollama unloads the model after 5 minutes idle, and it is stopped after each run.
-- Right now nothing of ours is on the lab GPU.
-- One extra fix to the guard earlier tonight: it ignores the `rustdesk` remote-desktop app (not a compute job).
-
-## 7. Prompts that worked live (Qwen, bonsai) and how they behave
-- Stack red on blue, tower of three, red on the table outside the tray: pass.
-- All four on the tray: pass after the fixes (takes about 2.5 minutes).
-- Farthest block to the tray, closest block and "tell me where it ended up": pass (Qwen computed the distances itself).
-- Refusals: "Pick up the purple block" and "put the red block on top of itself" are refused with no arm movement.
+What the prompts show (good for the professor):
+- Stacking, towers, "outside the tray", "all four on the tray", "put the farthest block on the tray", "yellow first, then green", compound requests, and two refusals ("pick up the purple block", "put the red block on top of itself").
 - Qwen and bonsai print short explanations before tool calls (`model says:`). Sol prints none.
 
-## 8. How to start (Windows, no Git Bash)
+## 7. Is the Qwen demo able to run?
+Yes. Qwen ran the full demo through the same launcher many times tonight (full 13-prompt runs and the tower retest). Things that probably caused your difficulties (not confirmed, I could not see your screen):
+1. My first launcher version started our Ollama with a relative path, so the GPU guard waited 15 minutes for its own process (looked like a freeze). Fixed.
+2. The guard waits whenever another process uses the lab GPU. Seen tonight: a `deepfake` Python job, `rustdesk`, and Levinson's exam (about 3 hours). The screen only says `[gpu-guard] ... waiting 15 minutes`. This is correct behaviour, but it looks like a freeze. If you see it and cannot wait, pick `sol`.
+3. The lab needs the right VPN. Cloudflare WARP was on and the lab connection timed out until it was switched off.
+4. Typing into the demo through a pipe does not work. Type at the `request>` prompt.
+5. A one-off Gazebo read timeout ended Qwen sessions twice (bug 4). Fixed.
+
+## 8. GPU and lab rules followed
+- The GPU guard checks the lab before the demo starts and before every request. When someone else used the GPU, the demo waited. I never touched their processes or files. Levinson's Ollama, folders and sessions were not touched.
+- Our Ollama unloads the model after 5 minutes idle and is stopped after every run.
+- Now: nothing of ours is on the lab GPU (323 MiB used, desktop daemon only). Lab data disk: 293 GB free. Lab root disk: 2.8 GB free (it was 3.9 GB earlier today; our files are on the data disk, so I do not think it is ours, but I could not prove it).
+
+## 9. How to start (Windows, no Git Bash)
 - v3 (tested): `python C:\Proj\robotics\introtorobotics\demo.py` or `demo.bat`.
 - v4: `python C:\Proj\robotics\introtorobotics\demo.py --version v4`.
-- Menu question: `Model:` then type `sol`, `bonsai` or `qwen`.
-- Local models need the VPN (not Cloudflare WARP) and a free lab GPU.
+- It asks `Model:`. Type `sol`, `bonsai` or `qwen`. Press Enter alone for Sol.
+- Local models need the lab VPN (not Cloudflare WARP) and a free lab GPU. If the lab is busy, use `sol`.
+- Commands at the prompt: `reset`, `random <seed>`, `fixed`, `unreachable`, `quit`.
+- A four-block request takes 2 to 3 minutes. Type `reset` between prompts.
 
-## 9. Honest limits
-- v4 is new. Each prompt was run once per model. Not a study.
-- MoveIt planning failures still happen about 1 in 15 moves. The demo then reports the failure and the arm does not retry endlessly. If it happens live, say so.
-- A four-block request takes 2 to 3 minutes.
-- The tray, table and block poses come from the simulator, not from a camera.
+## 10. Suggested prompts for the professor (all passed with the final code)
+1. Stack the red block on top of the blue block.
+2. Build a tower with the blue block at the bottom, the green block in the middle and the red block on top.
+3. Put the red block on the tray and the blue block on top of the green block.
+4. Put all four blocks on the tray. (about 2.5 minutes)
+5. Put the block that is farthest from the tray on the tray. (Sol, Qwen, bonsai pass)
+6. Pick up the purple block. (refused)
+7. Put the red block on top of itself. (refused)
+Avoid for bonsai: "which block is closest to the tray" (it gets the arithmetic wrong). Sol and Qwen get it right.
 
-## 10. Not pushed
-Nothing was pushed to GitHub. Local commits only (v3 and v4 branches).
+## 11. Honest limits
+- Each prompt was run once per model. This is not a study.
+- MoveIt planning failures still happen now and then. The demo then reports the failure and the arm does not retry forever. If it happens live, say so and use `reset`.
+- Poses come from the simulator, not from a camera.
+- v4 is new. v3 is the tested version. Sol is the safest model.
+
+## 12. Where things are, and Git
+- Code: `C:\Proj\robotics\introtorobotics\wt-objects4\research\demo_objects_20261129\` (branch `member/martin-objects-v4`, 9 local commits on top of v3).
+- Launcher: `C:\Proj\robotics\introtorobotics\demo.py`, `demo.bat`.
+- Evidence (sessions): `wt-objects4/research/demo_objects_20261129/rehearsals/` (final runs: `show_1202_0541_qwen`, `show_1202_0602_bonsai`, `show_1202_0619_sol`, tower retests `show_1202_0637_sol`, `show_1202_0640_qwen`, `show_1202_0645_bonsai`). Older rounds are in `C:\Proj\robotics\introtorobotics\v4_round1`, `v4_round3_partial`, `v4_sol_round1`, `v4_round4`.
+- Nothing was pushed to GitHub. v3 got 3 small local commits too (guard ignores rustdesk, runbook path, warm-up file).
+- The frozen demo and the objects v1 to v3 results were not changed.
