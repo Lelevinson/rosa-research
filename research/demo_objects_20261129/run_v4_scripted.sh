@@ -15,5 +15,5 @@ for i in $(seq 1 90); do
 done
 sleep 5
 mkdir -p rehearsals
-./run_py.sh m_v4_scripted.py "runs/$NAME/gz_partition.txt" "rehearsals/${NAME}.json" $CASES 2>&1 | tee "rehearsals/${NAME}.log"
+./run_py.sh ${SCRIPT:-m_v4_scripted.py} "runs/$NAME/gz_partition.txt" "rehearsals/${NAME}.json" $CASES 2>&1 | tee "rehearsals/${NAME}.log"
 echo SCRIPTED_DONE >> "rehearsals/${NAME}.log"

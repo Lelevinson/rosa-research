@@ -25,6 +25,7 @@ TRAY_SLOTS = ((-0.09, -0.055), (0.09, -0.055), (-0.09, 0.055), (0.09, 0.055))   
 TABLE_SPOTS = ((0.34, -0.05), (0.45, -0.05), (0.56, -0.05), (0.67, -0.05))   # v4: spots on the table outside the tray (target 'table'); the first one clear of every block is used
 SPOT_CLEARANCE = 0.09              # a table spot is free when no block is closer than this
 MAX_STACK_TOP_Z = 0.12             # v4: stack at most three blocks high (centre height of the top block)
+PLACE_VIA = (0.45, -0.05, 0.25)      # v4: stepping stone for place (TCP height 0.25: the held block clears a three-block stack)
 STACK_GAP = 0.006                  # v4: lower to this height above the resting level before releasing a block on another block
 BLOCKS = ol.BLOCKS
 
@@ -79,7 +80,7 @@ class Skills:
             pass
         return result(False, step, detail, **evidence)
 
-    def move_above(self, xyz, yaw):
+    def move_above(self, xyz, yaw, via=None):
         """Free move with the gripper pointing down. The two-finger gripper is symmetric, so yaw and yaw+180 degrees are the same grasp; the second is tried only if the first
         has no MoveIt plan (wrist joint range). v2 iteration 1 (2026-11-29, seed 2): two goals; v4 iteration (2026-12-02): plus one relaxed round (see below); then it reports failure."""
         ok, d = self.arm.move_to_pose(xyz, ol.quat_down_yaw(yaw))
@@ -94,7 +95,19 @@ class Skills:
         if ok3:
             return True, d3, yaw
         ok4, d4 = self.arm.move_to_pose(xyz, ol.quat_down_yaw(yaw + math.pi), planning_time=10.0, tolerance=0.008, ori_tol=0.06)
-        return ok4, ('%s; +180 deg: %s; relaxed: %s; relaxed +180 deg: %s' % (d, d2, d3, d4)) if not ok4 else d4, yaw + math.pi
+        if ok4:
+            return True, d4, yaw + math.pi
+        if via is not None:
+            # v4: place only (a block is held, so no move through the home pose): ONE stepping stone high above the table, clear of every block and the tray, then the same two strict goals once more.
+            okv, dv = self.arm.move_to_pose(via, ol.quat_down_yaw(yaw))
+            if okv:
+                ok5, d5 = self.arm.move_to_pose(xyz, ol.quat_down_yaw(yaw))
+                if ok5:
+                    return True, d5, yaw
+                ok6, d6 = self.arm.move_to_pose(xyz, ol.quat_down_yaw(yaw + math.pi))
+                if ok6:
+                    return True, d6, yaw + math.pi
+        return False, '%s; +180 deg: %s; relaxed: %s; relaxed +180 deg: %s; via stepping stone tried' % (d, d2, d3, d4), yaw + math.pi
 
     # ---------------------------------------------------------------- pick
     def pick(self, name='red_block'):
@@ -240,7 +253,7 @@ class Skills:
         high = kind == 'stack' and rest_z > 0.05
         hover_z = CARRY_Z
         arm.sync_scene(self.scene_blocks(exclude=(name,)))
-        ok, d, yaw = self.move_above((sx, sy, hover_z), self.grasp_yaw)
+        ok, d, yaw = self.move_above((sx, sy, hover_z), self.grasp_yaw, via=PLACE_VIA)
         quat = ol.quat_down_yaw(yaw)
         if not ok:
             return self.fail_safe('plan_above_target', 'MoveIt could not reach the pose above the target (%s)' % d, name=name, **evidence)

@@ -202,6 +202,20 @@ class V4Tests(unittest.TestCase):
         arm.move_to_pose = flaky
         out = s.pick('red_block'); self.assertTrue(out['ok'], out); self.assertTrue(out['evidence']['retried_via_home'])
 
+    def test_place_uses_one_stepping_stone_when_the_direct_goals_fail(self):
+        arm = FakeObjectsArm(); s = sk.Skills(arm); self.assertTrue(s.pick('red_block')['ok']); orig = arm.move_to_pose; calls = [0]
+        def flaky(xyz, quat=ol.DOWN, **kw):
+            calls[0] += 1
+            return (False, 'error_code=99999') if calls[0] <= 4 else orig(xyz, quat, **kw)
+        arm.move_to_pose = flaky
+        out = s.place('red_block', 'tray'); self.assertTrue(out['ok'], out)
+        self.assertIn(sk.PLACE_VIA, [m[1] for m in arm.moves if m[0] == 'pose'])
+
+    def test_place_gives_up_after_the_stepping_stone_and_reports_it(self):
+        arm = FakeObjectsArm(); s = sk.Skills(arm); s.pick('red_block'); arm.fail.add('move_to_pose'); n = len([m for m in arm.moves if m[0] == 'pose'])
+        out = s.place('red_block', 'tray'); self.assertFalse(out['ok']); self.assertEqual(out['step'], 'plan_above_target')
+        self.assertEqual(len([m for m in arm.moves if m[0] == 'pose']) - n, 5)           # four direct goals + the stepping stone (it fails here), then stop
+
     def test_unknown_color_is_refused_without_moving(self):
         arm = FakeObjectsArm(); out = sk.Skills(arm).pick('purple_block')
         self.assertFalse(out['ok']); self.assertEqual(arm.moves, [])

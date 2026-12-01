@@ -71,11 +71,48 @@ class GroundTruth:
     def __init__(self, partition, world='objects_world'):
         self.partition, self.world = partition, world
 
-    def all(self, timeout=15):
+    def start_stream(self):
+        """v4 (found by the Qwen rehearsals, 2026-12-02): a fresh `gz topic -e -n 1` process sometimes found no data for 15-45 s and ended the session (an idle simulation publishes poses at about 55 Hz, so
+        the simulator was not silent; discovery for a NEW process was). One long-lived subscriber is discovered once and keeps the latest complete pose message in memory (no new process per read)."""
+        import threading
+        if getattr(self, '_proc', None) and self._proc.poll() is None:
+            return
         env = {**os.environ, 'GZ_PARTITION': self.partition}
-        for attempt in range(3):       # v4: one read timed out after 15 s while the laptop was busy (Qwen rehearsal, 2026-12-02) and ended the session; the read is infrastructure, so it may be repeated (at most three times)
+        self._proc = subprocess.Popen(['gz', 'topic', '-e', '-t', '/world/%s/pose/info' % self.world], stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True, bufsize=1, env=env)
+        self._latest, self._latest_time = None, 0.0
+
+        def reader(proc):
+            acc = []
+            for line in proc.stdout:
+                if line.startswith('header {') and acc:
+                    self._latest, self._latest_time = ''.join(acc), time.monotonic()
+                    acc = []
+                acc.append(line)
+        threading.Thread(target=reader, args=(self._proc,), daemon=True).start()
+
+    def stop_stream(self):
+        proc = getattr(self, '_proc', None)
+        if proc and proc.poll() is None:
+            proc.terminate()
+
+    def all(self, timeout=15):
+        """Current world poses {name: (x, y, z, qx, qy, qz, qw)}: the latest message of the long-lived subscriber (at most 2 s old), else the one-shot CLI read (two tries), else failure."""
+        try:
+            t_call = time.monotonic()
+            self.start_stream()
+            end = t_call + 3.0
+            while time.monotonic() < end:
+                if self._latest and self._latest_time > t_call:      # a message completed after this call, like the one-shot read
+                    poses = parse_gz_poses(self._latest)
+                    if poses:
+                        return poses
+                time.sleep(0.05)
+        except Exception:
+            pass
+        env = {**os.environ, 'GZ_PARTITION': self.partition}
+        for attempt in range(2):
             try:
-                result = subprocess.run(['gz', 'topic', '-e', '-t', '/world/%s/pose/info' % self.world, '-n', '1'], capture_output=True, text=True, timeout=timeout, env=env)
+                result = subprocess.run(['gz', 'topic', '-e', '-t', '/world/%s/pose/info' % self.world, '-n', '1'], capture_output=True, text=True, timeout=min(timeout, 10), env=env)
             except subprocess.TimeoutExpired:
                 continue
             poses = parse_gz_poses(result.stdout)
@@ -312,6 +349,10 @@ class ObjectsArm:
         rclpy.spin_once(self.node, timeout_sec=0.1)
 
     def close(self):
+        try:
+            self.truth.stop_stream()
+        except Exception:
+            pass
         try:
             self.node.destroy_node()
         except Exception:
