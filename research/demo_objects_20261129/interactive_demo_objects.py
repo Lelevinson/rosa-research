@@ -75,8 +75,10 @@ def main():
     ap.add_argument('output')
     ap.add_argument('partition_file')
     ap.add_argument('--requests-file')
-    ap.add_argument('--block', default='0.45 0.10 0.0', help='red block start pose used by "reset" (must match the simulation)')
-    ap.add_argument('--blue', default='0.58 -0.08 0.0', help='blue block start pose used by "reset" (must match the simulation)')
+    ap.add_argument('--block', default='0.42 0.12 0.0', help='red block start pose used by "reset" (must match the simulation)')
+    ap.add_argument('--blue', default='0.60 0.06 0.0', help='blue block start pose used by "reset" (must match the simulation)')
+    ap.add_argument('--green', default='0.36 0.28 0.0', help='green block start pose used by "reset" (must match the simulation)')
+    ap.add_argument('--yellow', default='0.62 0.28 0.0', help='yellow block start pose used by "reset" (must match the simulation)')
     ap.add_argument('--random-seed', type=int, default=None, help='start every request from a fixed-seed random layout (seed + request number); same as the "random <seed>" command')
     ap.add_argument('--request-budget', type=int, default=400)
     ap.add_argument('--model', default='sol', help='sol (remembered sign-in, laptop) or a local Ollama tag served by our Ollama on the lab')
@@ -90,7 +92,8 @@ def main():
     out.mkdir(parents=True, exist_ok=False)
     scripted = [l.strip() for l in Path(args.requests_file).read_text(encoding='utf-8').splitlines() if l.strip() and not l.startswith('#')] if args.requests_file else None
     partition = Path(args.partition_file).read_text().strip()
-    layout0 = {'red_block': tuple(float(v) for v in args.block.split()), 'blue_block': tuple(float(v) for v in args.blue.split())}
+    layout0 = {'red_block': tuple(float(v) for v in args.block.split()), 'blue_block': tuple(float(v) for v in args.blue.split()),
+               'green_block': tuple(float(v) for v in args.green.split()), 'yellow_block': tuple(float(v) for v in args.yellow.split())}
     state = {'seed': args.random_seed}
     h = his_m.load()
     from rosa_reliability.ros_arm import ArmTransport, JOINTS

@@ -30,8 +30,8 @@ BASE = 'base_link'
 ARM_JOINTS = ('shoulder_pan_joint', 'shoulder_lift_joint', 'elbow_joint', 'wrist_1_joint', 'wrist_2_joint', 'wrist_3_joint')
 FINGERS = ('left_finger_joint', 'right_finger_joint')
 GRIPPER_OPEN, GRIPPER_CLOSED = 0.0, 0.034
-BLOCKS = ('red_block', 'blue_block')
-TRAY_DIMS = (0.30, 0.20, 0.01, 0.012, 0.03)   # floor x, y, thickness, wall thickness, wall height (v2: wider tray, matches sim/make_world.py)
+BLOCKS = ('red_block', 'blue_block', 'green_block', 'yellow_block')
+TRAY_DIMS = (0.40, 0.26, 0.01, 0.012, 0.03)   # floor x, y, thickness, wall thickness, wall height (v4: larger tray, matches sim/make_world.py)
 DOWN = (0.0, 1.0, 0.0, 0.0)            # xyzw: tool z pointing down (rotation of pi about y)
 
 

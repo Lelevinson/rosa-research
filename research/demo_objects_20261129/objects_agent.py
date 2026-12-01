@@ -14,17 +14,19 @@ from pydantic import BaseModel, ConfigDict, StrictStr
 import objects_skills as sk
 
 OBJECT_RULES = ('For objects on the table use get_object_pose to read where an object is (position in the robot base frame, ground truth from the simulator), '
-                'pick to pick one up and place to put the held object on a target. The objects are red_block and blue_block (same size) and the only target is the tray; the tray has room for two blocks. '
-                'The gripper holds one block at a time. To move both blocks, do one block completely (pick, then place) before the next. '
+                'pick to pick one up and place to put the held object on a target. The objects are red_block, blue_block, green_block and yellow_block (same size) and the tray. '
+                'Targets for place: tray (room for four blocks), table (a free spot on the table outside the tray), or on_<block> to stack the held block on top of another block, e.g. on_blue_block (stacks are at most three blocks high). '
+                'The gripper holds one block at a time. To move several blocks, do one block completely (pick, then place) before the next. '
+                'A block with another block on top cannot be picked: move the top block first. Build stacks from the bottom up. '
                 'If a request is outside these skills or names an object or target that does not exist, say so with final_answer and do not move the arm. '
                 'Before moving an object, read its pose with get_object_pose; if the request is already satisfied (for example the red block already rests on the tray), say so with final_answer and do not move the arm. '
                 'For questions that compare objects (closer, farther, left, right), read each pose with get_object_pose and compute the answer from the positions (distance = straight-line distance in the table plane x, y). '
                 'If pick or place refuses or fails, report that; do not repeat it.')
-GET_DESC = ('Read where an object is: returns its position (metres) and yaw in the robot base frame. Ground truth from the simulator, read-only. Names: red_block, blue_block, tray.')
+GET_DESC = ('Read where an object is: returns its position (metres) and yaw in the robot base frame. Ground truth from the simulator, read-only. Names: red_block, blue_block, green_block, yellow_block, tray. The result also says what a block rests on (table, tray, on_<block>) and which block is on top of it.')
 PICK_DESC = ('Pick up one object with the gripper (bounded routine: read pose, move above, descend, close, lift, verify). Refuses without moving if it cannot start. '
-             'Use at most twice per task (once per block). Names: red_block, blue_block.')
+             'Use at most four times per task (once per block). Names: red_block, blue_block, green_block, yellow_block.')
 PLACE_DESC = ('Place the held object on a target (bounded routine: check held, move above, lower, open, retreat, verify it rests there). Refuses without moving if nothing is held. '
-              'Use at most twice per task (once per block). Arguments: object red_block or blue_block, target tray.')
+              'Use at most four times per task (once per block). Arguments: object (red_block, blue_block, green_block or yellow_block) and target: tray, table, or on_<block> to stack on another block.')
 
 
 class GetArgs(BaseModel):
@@ -44,7 +46,7 @@ class PlaceArgs(BaseModel):
 
 
 class ObjectTools:
-    def __init__(self, skills, log, request_of=None, max_pick=2, max_place=2):
+    def __init__(self, skills, log, request_of=None, max_pick=4, max_place=4):
         self.skills, self.log, self.request_of = skills, log, request_of
         self.counts = {'pick': 0, 'place': 0}
         self.limits = {'pick': max_pick, 'place': max_place}

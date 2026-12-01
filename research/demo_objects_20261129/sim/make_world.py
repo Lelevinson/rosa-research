@@ -6,15 +6,16 @@ import math
 from pathlib import Path
 
 BLOCK_SIZE = 0.045            # 4.5 cm cube
-TRAY = dict(floor=(0.30, 0.20, 0.01), wall=0.012, wall_h=0.03)   # v2: wider tray (was 0.24 x 0.18) so two blocks fit side by side
-COLORS = {'red_block': '0.85 0.05 0.05 1', 'blue_block': '0.05 0.15 0.90 1'}
+TRAY = dict(floor=(0.40, 0.26, 0.01), wall=0.012, wall_h=0.03)   # v4: larger tray (v2 0.30 x 0.20) so four blocks fit
+COLORS = {'red_block': '0.85 0.05 0.05 1', 'blue_block': '0.05 0.15 0.90 1', 'green_block': '0.10 0.70 0.15 1', 'yellow_block': '0.95 0.85 0.05 1'}
 
 
-def block(name, x, y, yaw):
+def block(name, x, y, yaw, z=None):
     s = BLOCK_SIZE
+    z = s / 2 if z is None else z
     return f"""
     <model name="{name}">
-      <pose>{x} {y} {s / 2} 0 0 {yaw}</pose>
+      <pose>{x} {y} {z} 0 0 {yaw}</pose>
       <link name="block_link">
         <inertial><mass>0.05</mass><inertia><ixx>0.00002</ixx><iyy>0.00002</iyy><izz>0.00002</izz><ixy>0</ixy><ixz>0</ixz><iyz>0</iyz></inertia></inertial>
         <collision name="c"><geometry><box><size>{s} {s} {s}</size></box></geometry>
@@ -46,7 +47,7 @@ def tray(x, y):
     </model>"""
 
 
-def world(red=(0.45, 0.10, 0.0), blue=(0.58, -0.08, 0.0), tray_xy=(0.45, -0.28)):
+def world(red=(0.42, 0.12, 0.0), blue=(0.60, 0.06, 0.0), tray_xy=(0.45, -0.28), green=(0.36, 0.28, 0.0), yellow=(0.62, 0.28, 0.0)):
     return f"""<?xml version="1.0"?>
 <!-- STUDY-LOCAL objects world. LABEL: object poses read from the simulator (ground truth); simulated gripper with grasp assist; demonstration only. -->
 <sdf version="1.9">
@@ -69,7 +70,7 @@ def world(red=(0.45, 0.10, 0.0), blue=(0.58, -0.08, 0.0), tray_xy=(0.45, -0.28))
         <collision name="c"><geometry><box><size>1.0 1.2 0.70</size></box></geometry></collision>
         <visual name="v"><geometry><box><size>1.0 1.2 0.70</size></box></geometry><material><ambient>0.6 0.45 0.3 1</ambient><diffuse>0.6 0.45 0.3 1</diffuse></material></visual>
       </link>
-    </model>{block('red_block', *red)}{block('blue_block', *blue)}{tray(*tray_xy)}
+    </model>{block('red_block', *red)}{block('blue_block', *blue)}{block('green_block', *green)}{block('yellow_block', *yellow)}{tray(*tray_xy)}
   </world>
 </sdf>
 """
@@ -78,9 +79,11 @@ def world(red=(0.45, 0.10, 0.0), blue=(0.58, -0.08, 0.0), tray_xy=(0.45, -0.28))
 if __name__ == '__main__':
     ap = argparse.ArgumentParser()
     ap.add_argument('out')
-    ap.add_argument('--block', nargs=3, type=float, default=[0.45, 0.10, 0.0], help='red block x y yaw')
-    ap.add_argument('--blue', nargs=3, type=float, default=[0.58, -0.08, 0.0], help='blue block x y yaw')
+    ap.add_argument('--block', nargs=3, type=float, default=[0.42, 0.12, 0.0], help='red block x y yaw')
+    ap.add_argument('--blue', nargs=3, type=float, default=[0.60, 0.06, 0.0], help='blue block x y yaw')
+    ap.add_argument('--green', nargs=3, type=float, default=[0.36, 0.28, 0.0], help='green block x y yaw')
+    ap.add_argument('--yellow', nargs=3, type=float, default=[0.62, 0.28, 0.0], help='yellow block x y yaw')
     ap.add_argument('--tray', nargs=2, type=float, default=[0.45, -0.28])
     a = ap.parse_args()
-    Path(a.out).write_text(world(tuple(a.block), tuple(a.blue), tuple(a.tray)), encoding='utf-8')
+    Path(a.out).write_text(world(tuple(a.block), tuple(a.blue), tuple(a.tray), tuple(a.green), tuple(a.yellow)), encoding='utf-8')
     print(a.out)

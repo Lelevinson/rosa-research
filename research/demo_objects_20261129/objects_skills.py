@@ -20,8 +20,12 @@ CARRY_Z = 0.20
 TRAY_FLOOR_TOP = 0.01
 REACH_X = (0.28, 0.72)             # reachable table region (base_link frame, metres)
 REACH_Y = (-0.42, 0.42)
-TRAY_HALF = (0.14, 0.08)           # block must come to rest inside these tray half-extents (v2: wider tray)
-TRAY_SLOTS = ((-0.065, 0.0), (0.065, 0.0))   # v2: two resting slots in the tray (offset from the tray centre); a placed block takes the first free slot
+TRAY_HALF = (0.19, 0.12)           # block must come to rest inside these tray half-extents (v4: larger tray)
+TRAY_SLOTS = ((-0.09, -0.055), (0.09, -0.055), (-0.09, 0.055), (0.09, 0.055))   # v4: four resting slots in the tray (offset from the tray centre); a placed block takes the first free slot
+TABLE_SPOTS = ((0.34, -0.05), (0.45, -0.05), (0.56, -0.05), (0.67, -0.05))   # v4: spots on the table outside the tray (target 'table'); the first one clear of every block is used
+SPOT_CLEARANCE = 0.09              # a table spot is free when no block is closer than this
+MAX_STACK_TOP_Z = 0.12             # v4: stack at most three blocks high (centre height of the top block)
+STACK_GAP = 0.006                  # v4: lower to this height above the resting level before releasing a block on another block
 BLOCKS = ol.BLOCKS
 
 
@@ -97,8 +101,12 @@ class Skills:
         evidence = {'block_before': [round(x, 4) for x in b[:3]]}
         if holding:
             return result(False, 'precondition', 'the gripper is already holding %s' % holding, **evidence)
-        if b[2] > 0.06 and not (b[2] < TRAY_FLOOR_TOP + BLOCK_HALF + 0.02):
+        levels = [base + k * BLOCK_SIZE for base in (BLOCK_HALF, TRAY_FLOOR_TOP + BLOCK_HALF) for k in range(3)]
+        if not any(abs(b[2] - z) < 0.012 for z in levels):
             return result(False, 'precondition', 'the block is not resting on a surface (z=%.3f)' % b[2], **evidence)
+        top = self.block_above(name)
+        if top:
+            return result(False, 'precondition', '%s rests on top of %s; move %s first' % (top, name, top), **evidence)
         if not (REACH_X[0] <= b[0] <= REACH_X[1] and REACH_Y[0] <= b[1] <= REACH_Y[1]):
             return result(False, 'precondition', 'the block is outside the reachable region (x %.2f, y %.2f)' % (b[0], b[1]), **evidence)
         tilt = abs(b[3]) + abs(b[4])
@@ -153,52 +161,103 @@ class Skills:
                 return sx, sy
         return None
 
+    def parse_target(self, target):
+        """'tray', 'table', or 'on_<block>' (also 'on <block>' and a bare block name = on top of that block). Returns (kind, block_or_None)."""
+        t = str(target).strip().lower().replace(' ', '_')
+        if t in ('tray', 'table'):
+            return t, None
+        if t.startswith('on_'):
+            t = t[3:]
+        if t in BLOCKS:
+            return 'stack', t
+        return None, None
+
     def place(self, name='red_block', target='tray'):
         arm = self.arm
         if name not in BLOCKS:
             return result(False, 'precondition', 'unknown object %s (objects: %s)' % (name, ', '.join(BLOCKS)))
-        if target != 'tray':
-            return result(False, 'precondition', 'unknown target %s (only the tray exists)' % target)
+        kind, base = self.parse_target(target)
+        if kind is None:
+            return result(False, 'precondition', 'unknown target %s (targets: tray, table, or on_<block> to stack, e.g. on_blue_block)' % target)
+        if kind == 'stack' and base == name:
+            return result(False, 'precondition', 'a block cannot be stacked on itself')
         try:
             b = self.block_pose(name)
             tray = arm.truth.pose('tray')
             held = self.is_held(name)
         except Exception as error:
             return result(False, 'read_pose', 'ground truth unavailable: %s' % error)
-        evidence = {'block_before': [round(x, 4) for x in b[:3]], 'tray': [round(x, 4) for x in tray[:3]]}
+        evidence = {'block_before': [round(x, 4) for x in b[:3]], 'target': str(target)}
         if not held:
             return result(False, 'precondition', 'the gripper is not holding %s' % name, **evidence)
         tx, ty = tray[0], tray[1]
-        if not (REACH_X[0] <= tx <= REACH_X[1] and REACH_Y[0] <= ty <= REACH_Y[1]):
-            return self.fail_safe('precondition', 'the tray is outside the reachable region', name=name, **evidence)
-        slot = self.free_slot(name, tray)
-        if slot is None:
-            return result(False, 'precondition', 'there is no free space left in the tray (the block stays in the gripper)', **evidence)
-        sx, sy = slot
-        evidence['slot'] = [round(sx, 4), round(sy, 4)]
+        rest_z, lower_gap, drop_base = TRAY_FLOOR_TOP + BLOCK_HALF, 0.003, None
+        if kind == 'tray':
+            evidence['tray'] = [round(x, 4) for x in tray[:3]]
+            if not (REACH_X[0] <= tx <= REACH_X[1] and REACH_Y[0] <= ty <= REACH_Y[1]):
+                return self.fail_safe('precondition', 'the tray is outside the reachable region', name=name, **evidence)
+            spot = self.free_slot(name, tray)
+            if spot is None:
+                return result(False, 'precondition', 'there is no free space left in the tray (the block stays in the gripper)', **evidence)
+        elif kind == 'table':
+            rest_z = BLOCK_HALF
+            spot = self.free_table_spot(name)
+            if spot is None:
+                return result(False, 'precondition', 'there is no free spot left on the table outside the tray (the block stays in the gripper)', **evidence)
+        else:
+            try:
+                bp = self.block_pose(base)
+            except Exception as error:
+                return result(False, 'read_pose', 'ground truth unavailable: %s' % error)
+            evidence['base_block'] = [round(x, 4) for x in bp[:3]]
+            if self.is_held(base):
+                return result(False, 'precondition', '%s is in the gripper, it cannot be a base' % base, **evidence)
+            if self.block_above(base):
+                return result(False, 'precondition', '%s already has %s on top' % (base, self.block_above(base)), **evidence)
+            if bp[2] > MAX_STACK_TOP_Z - BLOCK_SIZE:
+                return result(False, 'precondition', 'the stack under %s is already three blocks high' % base, **evidence)
+            if abs(bp[3]) + abs(bp[4]) > 0.15:
+                return result(False, 'precondition', '%s is tilted (not resting flat)' % base, **evidence)
+            if not (REACH_X[0] <= bp[0] <= REACH_X[1] and REACH_Y[0] <= bp[1] <= REACH_Y[1]):
+                return result(False, 'precondition', '%s is outside the reachable region' % base, **evidence)
+            spot, rest_z, lower_gap, drop_base = (bp[0], bp[1]), bp[2] + BLOCK_SIZE, STACK_GAP, base
+        sx, sy = spot
+        evidence['spot'] = [round(sx, 4), round(sy, 4)]
+        high = kind == 'stack' and rest_z > 0.05
+        hover_z = CARRY_Z + (0.06 if high else 0.0)
         arm.sync_scene(self.scene_blocks(exclude=(name,)))
-        ok, d, yaw = self.move_above((sx, sy, CARRY_Z), self.grasp_yaw)
+        ok, d, yaw = self.move_above((sx, sy, hover_z), self.grasp_yaw)
         quat = ol.quat_down_yaw(yaw)
         if not ok:
-            return self.fail_safe('plan_above_target', 'MoveIt could not reach the pose above the tray (%s)' % d, name=name, **evidence)
-        rest_z = TRAY_FLOOR_TOP + BLOCK_HALF
-        ok, d = arm.move_straight((sx, sy, rest_z + TCP_TO_BLOCK_GRASP + 0.003), quat)
+            return self.fail_safe('plan_above_target', 'MoveIt could not reach the pose above the target (%s)' % d, name=name, **evidence)
+        if drop_base:
+            arm.remove_object(drop_base)      # the straight lowering stops a few millimetres above the base block (geometry known); keeps the collision check from tripping on contact distance
+        ok, d = arm.move_straight((sx, sy, rest_z + TCP_TO_BLOCK_GRASP + lower_gap), quat)
         if not ok:
             return self.fail_safe('lower', 'straight lowering failed (%s)' % d, name=name, **evidence)
         arm.detach_block(name)
         arm.set_gripper(ol.GRIPPER_OPEN, seconds=1.5)
         self.held = False
-        ok, d = arm.move_straight((sx, sy, CARRY_Z), quat)
+        ok, d = arm.move_straight((sx, sy, hover_z), quat)
         if not ok:
             return self.fail_safe('retreat', 'straight retreat failed (%s)' % d, name=name, **evidence)
         time.sleep(0.8)
         b2 = self.block_pose(name)
         evidence['block_after'] = [round(v, 4) for v in b2[:3]]
-        inside = abs(b2[0] - tx) < TRAY_HALF[0] and abs(b2[1] - ty) < TRAY_HALF[1]
-        resting = abs(b2[2] - rest_z) < 0.012 and abs(b2[3]) + abs(b2[4]) < 0.15
-        if not (inside and resting):
-            return result(False, 'verify', 'the block is not resting in the tray (inside=%s, resting=%s)' % (inside, resting), **evidence)
-        return result(True, 'done', '%s rests on the tray' % name, **evidence)
+        flat = abs(b2[3]) + abs(b2[4]) < 0.15
+        if kind == 'tray':
+            where_ok = abs(b2[0] - tx) < TRAY_HALF[0] and abs(b2[1] - ty) < TRAY_HALF[1]
+            label = 'rests on the tray'
+        elif kind == 'table':
+            where_ok = math.hypot(b2[0] - sx, b2[1] - sy) < 0.03
+            label = 'rests on the table outside the tray'
+        else:
+            where_ok = math.hypot(b2[0] - sx, b2[1] - sy) < 0.03
+            label = 'rests on top of %s' % base
+        resting = abs(b2[2] - rest_z) < 0.012 and flat
+        if not (where_ok and resting):
+            return result(False, 'verify', 'the block is not resting at the target (position ok=%s, resting=%s)' % (where_ok, resting), **evidence)
+        return result(True, 'done', '%s %s' % (name, label), **evidence)
 
     # ---------------------------------------------------------------- queries
     def where(self, name='red_block'):
@@ -207,14 +266,50 @@ class Skills:
         p = self.arm.truth.pose(name)
         extra = {}
         if name in BLOCKS:
-            held, on_tray = self.is_held(name), self.block_on_tray(name)
-            extra = {'held_by_gripper': held, 'resting_on': 'gripper' if held else 'tray' if on_tray else 'table'}
+            extra = {'held_by_gripper': self.is_held(name), 'resting_on': self.resting_on(name), 'block_on_top': self.block_above(name)}
         return result(True, 'done', '%s pose in the robot base frame (ground truth from the simulator)' % name, position=[round(v, 4) for v in p[:3]],
                       yaw_deg=round(math.degrees(ol.yaw_of(p[3:])), 1), **extra)
 
     def block_on_tray(self, name='red_block'):
+        """Inside the tray outline and resting (on the floor or stacked on blocks that rest there), not in the air."""
         b, tray = self.block_pose(name), self.arm.truth.pose('tray')
-        return abs(b[0] - tray[0]) < TRAY_HALF[0] and abs(b[1] - tray[1]) < TRAY_HALF[1] and b[2] < TRAY_FLOOR_TOP + BLOCK_HALF + 0.012
+        return abs(b[0] - tray[0]) < TRAY_HALF[0] and abs(b[1] - tray[1]) < TRAY_HALF[1] and b[2] < TRAY_FLOOR_TOP + BLOCK_HALF + 2 * BLOCK_SIZE + 0.012
+
+    def block_below(self, name):
+        """Name of the block this block rests on (ground truth: another block right under it), or None."""
+        b = self.block_pose(name)
+        for o in BLOCKS:
+            if o != name:
+                p = self.block_pose(o)
+                if abs(p[0] - b[0]) < 0.03 and abs(p[1] - b[1]) < 0.03 and abs((b[2] - p[2]) - BLOCK_SIZE) < 0.015:
+                    return o
+        return None
+
+    def block_above(self, name):
+        """Name of a block resting on top of this block, or None."""
+        b = self.block_pose(name)
+        for o in BLOCKS:
+            if o != name:
+                p = self.block_pose(o)
+                if abs(p[0] - b[0]) < 0.03 and abs(p[1] - b[1]) < 0.03 and p[2] - b[2] > 0.03:
+                    return o
+        return None
+
+    def resting_on(self, name):
+        if self.is_held(name):
+            return 'gripper'
+        below = self.block_below(name)
+        if below:
+            return 'on_' + below
+        return 'tray' if self.block_on_tray(name) else 'table'
+
+    def free_table_spot(self, name):
+        """First table spot (x, y) outside the tray with no other block within SPOT_CLEARANCE, or None."""
+        others = [self.block_pose(o) for o in BLOCKS if o != name]
+        for sx, sy in TABLE_SPOTS:
+            if all(math.hypot(p[0] - sx, p[1] - sy) > SPOT_CLEARANCE for p in others):
+                return sx, sy
+        return None
 
 
 # ---------------------------------------------------------------- world reset (test and demo helper, outside the agent)
@@ -229,20 +324,21 @@ def gz_set_pose(partition, name, xyz, yaw=0.0, world='objects_world'):
 
 
 HOME_JOINTS = (0.0, -1.57, 1.57, -1.57, -1.57, 0.0)
-DEFAULT_LAYOUT = {'red_block': (0.45, 0.10, 0.0), 'blue_block': (0.58, -0.08, 0.0)}
+DEFAULT_LAYOUT = {'red_block': (0.42, 0.12, 0.0), 'blue_block': (0.60, 0.06, 0.0), 'green_block': (0.36, 0.28, 0.0), 'yellow_block': (0.62, 0.28, 0.0)}
 UNREACHABLE_RED = (0.95, 0.0, 0.0)            # on the table but beyond the arm's reach (REACH_X max is 0.72)
-RANDOM_X, RANDOM_Y, MIN_GAP = (0.34, 0.64), (-0.05, 0.34), 0.11   # random start region (reachable, clear of the tray at y -0.28), min distance between blocks
+RANDOM_X, RANDOM_Y, MIN_GAP = (0.34, 0.64), (0.0, 0.36), 0.11   # random start region (reachable, clear of the larger tray at y -0.28), min distance between blocks (four blocks)
 
 
 def random_layout(seed):
-    """Fixed-seed random start: both blocks at reachable, non-overlapping table positions (clear of the tray and of each other), small random yaw."""
+    """Fixed-seed random start: all blocks at reachable, non-overlapping table positions (clear of the tray and of each other), small random yaw."""
     import random
     rng = random.Random(seed)
     tray = (0.45, -0.28)
     while True:
-        pts = [(rng.uniform(*RANDOM_X), rng.uniform(*RANDOM_Y), rng.uniform(-0.4, 0.4)) for _ in BLOCKS]
-        if math.hypot(pts[0][0] - pts[1][0], pts[0][1] - pts[1][1]) >= MIN_GAP and all(abs(p[0] - tray[0]) > 0.22 or abs(p[1] - tray[1]) > 0.2 for p in pts):
-            return {n: tuple(round(v, 3) for v in p) for n, p in zip(BLOCKS, pts)}
+        pts = [tuple(round(v, 3) for v in (rng.uniform(*RANDOM_X), rng.uniform(*RANDOM_Y), rng.uniform(-0.4, 0.4))) for _ in BLOCKS]
+        apart = all(math.hypot(p[0] - q[0], p[1] - q[1]) >= MIN_GAP for i, p in enumerate(pts) for q in pts[i + 1:])
+        if apart and all(abs(p[0] - tray[0]) > 0.24 or abs(p[1] - tray[1]) > 0.24 for p in pts):
+            return dict(zip(BLOCKS, pts))
 
 
 def reset_world(arm, layout, partition):
@@ -252,7 +348,8 @@ def reset_world(arm, layout, partition):
     from control_msgs.action import FollowJointTrajectory
     from trajectory_msgs.msg import JointTrajectoryPoint
     if not isinstance(layout, dict):
-        layout = {'red_block': tuple(layout), 'blue_block': DEFAULT_LAYOUT['blue_block']}
+        layout = {'red_block': tuple(layout)}
+    layout = {**DEFAULT_LAYOUT, **layout}
     arm.detach_block()
     time.sleep(0.2)
     arm.set_gripper(ol.GRIPPER_OPEN)

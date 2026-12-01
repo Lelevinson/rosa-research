@@ -67,7 +67,7 @@
       <parameters>$(arg simulation_controllers)</parameters>
       <ros><namespace>$(arg ros_namespace)</namespace></ros>
     </plugin>
-    <!-- GRASP ASSIST (disclosed) - attaches the red block to the wrist_3_link (the gripper is lumped into it by the fixed-joint reduction) while commanded, via Gazebo DetachableJoint. -->
+    <!-- GRASP ASSIST (disclosed) - attaches one block (red, blue, green or yellow) to the wrist_3_link (the gripper is lumped into it by the fixed-joint reduction) while commanded, via Gazebo DetachableJoint. -->
     <plugin filename="gz-sim-detachable-joint-system" name="gz::sim::systems::DetachableJoint">
       <parent_link>wrist_3_link</parent_link>
       <child_model>red_block</child_model>
@@ -83,6 +83,22 @@
       <attach_topic>/objects/blue_block/attach</attach_topic>
       <detach_topic>/objects/blue_block/detach</detach_topic>
       <output_topic>/objects/blue_block/attached</output_topic>
+    </plugin>
+    <plugin filename="gz-sim-detachable-joint-system" name="gz::sim::systems::DetachableJoint">
+      <parent_link>wrist_3_link</parent_link>
+      <child_model>green_block</child_model>
+      <child_link>block_link</child_link>
+      <attach_topic>/objects/green_block/attach</attach_topic>
+      <detach_topic>/objects/green_block/detach</detach_topic>
+      <output_topic>/objects/green_block/attached</output_topic>
+    </plugin>
+    <plugin filename="gz-sim-detachable-joint-system" name="gz::sim::systems::DetachableJoint">
+      <parent_link>wrist_3_link</parent_link>
+      <child_model>yellow_block</child_model>
+      <child_link>block_link</child_link>
+      <attach_topic>/objects/yellow_block/attach</attach_topic>
+      <detach_topic>/objects/yellow_block/detach</detach_topic>
+      <output_topic>/objects/yellow_block/attached</output_topic>
     </plugin>
   </gazebo>
 

@@ -113,11 +113,93 @@ class TwoBlockTests(unittest.TestCase):
     def test_random_layout_is_fixed_by_seed_reachable_and_apart(self):
         self.assertEqual(sk.random_layout(7), sk.random_layout(7)); self.assertNotEqual(sk.random_layout(7), sk.random_layout(8))
         for seed in range(200):
-            lay = sk.random_layout(seed); r, b = lay['red_block'], lay['blue_block']
-            self.assertGreaterEqual(math.hypot(r[0] - b[0], r[1] - b[1]), sk.MIN_GAP)
-            for p in (r, b):
+            lay = sk.random_layout(seed); pts = list(lay.values()); self.assertEqual(len(pts), 4)
+            for i, p in enumerate(pts):
+                for q in pts[i + 1:]:
+                    self.assertGreaterEqual(math.hypot(p[0] - q[0], p[1] - q[1]), sk.MIN_GAP)
                 self.assertTrue(sk.REACH_X[0] <= p[0] <= sk.REACH_X[1] and sk.REACH_Y[0] <= p[1] <= sk.REACH_Y[1])
-                self.assertTrue(abs(p[0] - 0.45) > 0.22 or abs(p[1] + 0.28) > 0.2)
+                self.assertTrue(abs(p[0] - 0.45) > 0.24 or abs(p[1] + 0.28) > 0.24)
+
+
+class V4Tests(unittest.TestCase):
+    """v4: four blocks, larger tray (four slots), place targets tray / table / on_<block> (stacking)."""
+    def move(self, s, name, target):
+        self.assertTrue(s.pick(name)['ok'], name)
+        out = s.place(name, target); self.assertTrue(out['ok'], out); return out
+
+    def test_four_blocks_take_four_different_tray_slots(self):
+        arm = FakeObjectsArm(); s = sk.Skills(arm)
+        for name in sk.BLOCKS:
+            self.move(s, name, 'tray')
+        pts = [arm.blocks[n] for n in sk.BLOCKS]
+        self.assertTrue(all(s.block_on_tray(n) for n in sk.BLOCKS))
+        for i, p in enumerate(pts):
+            for q in pts[i + 1:]:
+                self.assertGreater(math.hypot(p[0] - q[0], p[1] - q[1]), 0.07)
+
+    def test_stack_red_on_blue(self):
+        arm = FakeObjectsArm(); s = sk.Skills(arm)
+        self.move(s, 'red_block', 'on_blue_block')
+        r, b = arm.blocks['red_block'], arm.blocks['blue_block']
+        self.assertAlmostEqual(r[2] - b[2], 0.045, places=3); self.assertLess(math.hypot(r[0] - b[0], r[1] - b[1]), 0.03)
+        self.assertEqual(s.where('red_block')['evidence']['resting_on'], 'on_blue_block')
+        self.assertEqual(s.where('blue_block')['evidence']['block_on_top'], 'red_block')
+
+    def test_stack_target_forms(self):
+        for form in ('on_blue_block', 'on blue_block', 'blue_block', 'On_Blue_Block'):
+            arm = FakeObjectsArm(); s = sk.Skills(arm)
+            self.move(s, 'red_block', form)
+            self.assertEqual(s.resting_on('red_block'), 'on_blue_block', form)
+
+    def test_tower_of_three_and_no_fourth_level(self):
+        arm = FakeObjectsArm(); s = sk.Skills(arm)
+        self.move(s, 'green_block', 'on_blue_block'); self.move(s, 'red_block', 'on_green_block')
+        z = [arm.blocks[n][2] for n in ('blue_block', 'green_block', 'red_block')]
+        self.assertAlmostEqual(z[2] - z[0], 0.09, places=3)
+        self.assertTrue(s.pick('yellow_block')['ok'])
+        n = len(arm.moves); out = s.place('yellow_block', 'on_red_block')
+        self.assertFalse(out['ok']); self.assertEqual(out['step'], 'precondition'); self.assertEqual(len(arm.moves), n)
+
+    def test_cannot_pick_a_block_that_has_another_on_top(self):
+        arm = FakeObjectsArm(); s = sk.Skills(arm)
+        self.move(s, 'red_block', 'on_blue_block'); n = len(arm.moves)
+        out = s.pick('blue_block'); self.assertFalse(out['ok']); self.assertEqual(out['step'], 'precondition'); self.assertIn('red_block', out['detail']); self.assertEqual(len(arm.moves), n)
+
+    def test_can_pick_the_top_block_of_a_stack(self):
+        arm = FakeObjectsArm(); s = sk.Skills(arm)
+        self.move(s, 'red_block', 'on_blue_block')
+        self.assertTrue(s.pick('red_block')['ok']); self.assertEqual(s.held_block(), 'red_block')
+
+    def test_cannot_stack_on_itself_or_on_a_block_that_has_one_on_top(self):
+        arm = FakeObjectsArm(); s = sk.Skills(arm); s.pick('red_block'); n = len(arm.moves)
+        self.assertIn('itself', s.place('red_block', 'on_red_block')['detail'])
+        self.assertTrue(s.place('red_block', 'on_blue_block')['ok'])
+        self.assertTrue(s.pick('green_block')['ok'])
+        out = s.place('green_block', 'on_blue_block'); self.assertFalse(out['ok']); self.assertIn('already has', out['detail'])
+
+    def test_place_on_the_table_outside_the_tray(self):
+        arm = FakeObjectsArm(); s = sk.Skills(arm)
+        self.move(s, 'red_block', 'table')
+        r = arm.blocks['red_block']; self.assertFalse(s.block_on_tray('red_block')); self.assertEqual(s.resting_on('red_block'), 'table')
+        self.assertAlmostEqual(r[2], 0.0225, places=3); self.assertEqual((round(r[0], 2), round(r[1], 2)), sk.TABLE_SPOTS[0])
+
+    def test_table_spots_do_not_collide_with_blocks(self):
+        arm = FakeObjectsArm(); s = sk.Skills(arm)
+        self.move(s, 'red_block', 'table'); self.move(s, 'blue_block', 'table')
+        a, b = arm.blocks['red_block'], arm.blocks['blue_block']
+        self.assertGreater(math.hypot(a[0] - b[0], a[1] - b[1]), sk.SPOT_CLEARANCE)
+
+    def test_unknown_target_lists_the_valid_ones(self):
+        arm = FakeObjectsArm(); s = sk.Skills(arm); s.pick('red_block')
+        out = s.place('red_block', 'shelf'); self.assertFalse(out['ok']); self.assertIn('tray, table', out['detail'])
+
+    def test_unknown_color_is_refused_without_moving(self):
+        arm = FakeObjectsArm(); out = sk.Skills(arm).pick('purple_block')
+        self.assertFalse(out['ok']); self.assertEqual(arm.moves, [])
+
+    def test_unreachable_stack_base_is_refused(self):
+        arm = FakeObjectsArm(blue=(0.95, 0.0, 0.0225)); s = sk.Skills(arm); s.pick('red_block')
+        out = s.place('red_block', 'on_blue_block'); self.assertFalse(out['ok']); self.assertIn('outside the reachable', out['detail'])
 
 
 class ToolTests(unittest.TestCase):
@@ -129,8 +211,10 @@ class ToolTests(unittest.TestCase):
         t, *_ = self.tools()
         self.assertEqual([x.name for x in t.tools()], ['get_object_pose', 'pick', 'place'])
 
-    def test_second_pick_is_refused_by_the_limit(self):
-        t, arm, log = self.tools(); t.pick('red_block'); t.pick('blue_block')
+    def test_fifth_pick_is_refused_by_the_limit(self):
+        t, arm, log = self.tools()
+        for name in ('red_block', 'blue_block', 'green_block', 'yellow_block'):
+            t.pick(name)
         out = json.loads(t.pick('red_block')); self.assertEqual(out['code'], 'pick_limit_reached')
 
     def test_one_object_tool_per_response(self):
