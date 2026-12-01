@@ -73,11 +73,15 @@ class GroundTruth:
 
     def all(self, timeout=15):
         env = {**os.environ, 'GZ_PARTITION': self.partition}
-        result = subprocess.run(['gz', 'topic', '-e', '-t', '/world/%s/pose/info' % self.world, '-n', '1'], capture_output=True, text=True, timeout=timeout, env=env)
-        poses = parse_gz_poses(result.stdout)
-        if not poses:
-            raise RuntimeError('ground_truth_unavailable')
-        return poses
+        for attempt in range(3):       # v4: one read timed out after 15 s while the laptop was busy (Qwen rehearsal, 2026-12-02) and ended the session; the read is infrastructure, so it may be repeated (at most three times)
+            try:
+                result = subprocess.run(['gz', 'topic', '-e', '-t', '/world/%s/pose/info' % self.world, '-n', '1'], capture_output=True, text=True, timeout=timeout, env=env)
+            except subprocess.TimeoutExpired:
+                continue
+            poses = parse_gz_poses(result.stdout)
+            if poses:
+                return poses
+        raise RuntimeError('ground_truth_unavailable')
 
     def pose(self, name):
         poses = self.all()

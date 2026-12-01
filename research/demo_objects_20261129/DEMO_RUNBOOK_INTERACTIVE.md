@@ -101,3 +101,28 @@ Same labels as v2. Only if you want a LOCAL model instead of Sol (Sol is the saf
 3. Start the demo: `EXTRA_ARGS="--model bonsai-2:4b --num-ctx 65536 --gpu-guard" ./run_objects_demo.sh show_01` (best model of the rehearsal; qwen3.5:9b is the runner-up). Same prompts as v2.
 4. Afterwards stop the Ollama tmux session on the lab and the tunnel; the GPU should show about 362 MiB (desktop daemon only).
 Fallback videos: `DEMO_BACKUP_objects_v3_bonsai_both_blocks_visual.mp4` (local bonsai-2:4b), `DEMO_BACKUP_objects_v2_both_blocks_visual.mp4` (Sol).
+
+---
+
+# v4: four blocks, larger tray, stacking (branch member/martin-objects-v4) - demonstration only, not evaluated
+Labels as before: object poses read from the simulator (ground truth); simulated gripper with grasp assist; demonstration only, not evaluated, not for the paper. v3 stays the tested default; v4 is optional.
+Start (Windows, no Git Bash needed): `python C:\Proj\robotics\introtorobotics\demo.py --version v4` (menu: sol / bonsai / qwen), or `demo.bat --version v4`. Without `--version v4` it starts v3.
+What is new:
+- Four blocks: red_block, blue_block, green_block, yellow_block (same size). Larger tray with four slots.
+- `place(object, target)` targets: `tray`, `table` (a free spot on the table outside the tray), `on_<block>` (stack on another block, at most three high).
+- A block with another block on top cannot be picked (refused, the arm does not move). The pick limit is four per request.
+- Same commands: reset, random <seed>, fixed, unreachable, quit.
+Prompts to try (see `STATUS_V4.md` / the report for which ones worked with which model):
+- Stack the red block on top of the blue block.
+- Build a tower with the blue block at the bottom, the green block in the middle and the red block on top.
+- Put the red block outside the tray, on the table.
+- Put all four blocks on the tray.
+- Put the block that is farthest from the tray on the tray.
+- Put the yellow block on the tray first, then the green block.
+- Put the red block on the tray and the blue block on top of the green block.
+- Which block is closest to the tray? Put it on the tray and tell me where it ended up.
+- Put the blue block on the tray, then stack the green block on top of the red block outside the tray.
+- Pick up the purple block. (refused: no such block)
+- Put the red block on top of itself. (refused)
+Notes: each pick or place takes about 15 s, so a four-block request takes 2 to 3 minutes. MoveIt sometimes finds no plan for a reachable goal; each move gets up to four goals and `pick` one fallback via the home pose, then the tool reports the failure and the arm does not retry again (say so if it happens). Check: `python m_v4_scripted.py` (no model; `run_v4_scripted.sh <name>` in WSL) passed 13/13 plus 4/4 repeats of the four-blocks-on-the-tray case.
+

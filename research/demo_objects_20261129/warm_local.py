@@ -18,7 +18,7 @@ tags = [m['name'] for m in call('/api/tags', timeout=20)['models']]
 if model not in tags:
     print('MODEL NOT FOUND in our Ollama:', model, 'available:', tags)
     sys.exit(2)
-call('/api/generate', {'model': model, 'prompt': '', 'keep_alive': '45m', 'options': {'num_ctx': ctx}, 'stream': False})
+call('/api/generate', {'model': model, 'prompt': '', 'keep_alive': '5m', 'options': {'num_ctx': ctx}, 'stream': False})
 for m in call('/api/ps', timeout=20)['models']:
     if m['name'] == model:
         pct = round(100.0 * m.get('size_vram', 0) / max(m['size'], 1))
