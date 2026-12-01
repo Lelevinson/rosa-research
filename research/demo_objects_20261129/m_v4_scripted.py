@@ -26,8 +26,9 @@ CASES = {
     'stack_in_tray': (dflt, [('red_block', 'tray'), ('blue_block', 'on_red_block')], {'red_block': 'tray', 'blue_block': 'on_red_block'}),
     'unstack_to_tray': (dflt, [('red_block', 'on_blue_block'), ('red_block', 'tray')], {'red_block': 'tray'}),
     'random_stack_seed5': (sk.random_layout(5), [('yellow_block', 'on_green_block')], {'yellow_block': 'on_green_block'}),
-    'random_four_tray_seed6': (sk.random_layout(6), [(n, 'tray') for n in sk.BLOCKS], {n: 'tray' for n in sk.BLOCKS}),
 }
+for _seed in (6, 7, 8):
+    CASES['random_four_tray_seed%d' % _seed] = (sk.random_layout(_seed), [(n, 'tray') for n in sk.BLOCKS], {n: 'tray' for n in sk.BLOCKS})
 
 
 def write():

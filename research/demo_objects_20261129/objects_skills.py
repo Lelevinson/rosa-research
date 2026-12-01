@@ -326,7 +326,7 @@ def gz_set_pose(partition, name, xyz, yaw=0.0, world='objects_world'):
 HOME_JOINTS = (0.0, -1.57, 1.57, -1.57, -1.57, 0.0)
 DEFAULT_LAYOUT = {'red_block': (0.42, 0.12, 0.0), 'blue_block': (0.60, 0.06, 0.0), 'green_block': (0.36, 0.28, 0.0), 'yellow_block': (0.62, 0.28, 0.0)}
 UNREACHABLE_RED = (0.95, 0.0, 0.0)            # on the table but beyond the arm's reach (REACH_X max is 0.72)
-RANDOM_X, RANDOM_Y, MIN_GAP = (0.34, 0.64), (0.0, 0.36), 0.11   # random start region (reachable, clear of the larger tray at y -0.28), min distance between blocks (four blocks)
+RANDOM_X, RANDOM_Y, MIN_GAP = (0.34, 0.62), (0.0, 0.31), 0.11   # random start region (reachable, clear of the larger tray at y -0.28), min distance between blocks (four blocks)
 
 
 def random_layout(seed):
