@@ -11,7 +11,7 @@ import json, subprocess, sys
 tree = set(sys.argv[1].split())
 apps = subprocess.run(['nvidia-smi', '--query-compute-apps=pid,process_name,used_memory', '--format=csv,noheader,nounits'], capture_output=True, text=True).stdout.strip().splitlines()
 mem = subprocess.run(['nvidia-smi', '--query-gpu=memory.used', '--format=csv,noheader,nounits'], capture_output=True, text=True).stdout.strip()
-ignore = ('gnome-remote-desktop', 'Xorg', 'gnome-shell', 'Xwayland')
+ignore = ('gnome-remote-desktop', 'rustdesk', 'Xorg', 'gnome-shell', 'Xwayland')
 foreign = []
 for line in apps:
     pid, name, used = [x.strip() for x in line.split(',')]
