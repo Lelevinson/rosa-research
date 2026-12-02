@@ -1,0 +1,35 @@
+================================================================
+  ROSA interactive demo with objects
+  merged method (Levinson M + Martin bounded macro) + object tools, Sol; ground-truth poses; simulated gripper with grasp assist; demonstration only, not evaluated
+================================================================
+World reset: ok {'set_pose': True, 'home_ok': True, 'layout': {'red_block': [0.45, 0.1, 0.0], 'blue_block': [0.58, -0.08, 0.0]}, 'blocks': {'red_block': [0.45, 0.1, 0.0225], 'blue_block': [0.58, -0.08, 0.0225]}}
+Type a request, or: reset | random <seed> | fixed | unreachable | quit
+
+request> Put the blue block on the tray
+   [gpu-guard] {'foreign': [{'pid': '3485465', 'name': '/media/naeem/d1/marvel proj/runtime/lib/ollama/llama-server', 'mib': '4684'}], 'gpu_mem_used_mib': '5300', 'our_ollama_pids': []} - waiting 15 minutes
+================================================================
+REQUEST 1: Put the blue block on the tray
+================================================================
+
+-- model call 1 ...
+Session closed (the simulation keeps running; stop it with stop_sim.sh).
+Traceback (most recent call last):
+  File "/mnt/c/Proj/robotics/introtorobotics/wt-objects3/research/demo_objects_20261129/interactive_demo_objects.py", line 227, in <module>
+    main()
+  File "/mnt/c/Proj/robotics/introtorobotics/wt-objects3/research/demo_objects_20261129/interactive_demo_objects.py", line 183, in main
+    poses = arm_obj.truth.all()
+            ^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Proj/robotics/introtorobotics/wt-objects3/research/demo_objects_20261129/objects_lib.py", line 75, in all
+    result = subprocess.run(['gz', 'topic', '-e', '-t', '/world/%s/pose/info' % self.world, '-n', '1'], capture_output=True, text=True, timeout=timeout, env=env)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 550, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 1209, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 2116, in _communicate
+    self._check_timeout(endtime, orig_timeout, stdout, stderr)
+  File "/usr/lib/python3.12/subprocess.py", line 1253, in _check_timeout
+    raise TimeoutExpired(
+subprocess.TimeoutExpired: Command '['gz', 'topic', '-e', '-t', '/world/objects_world/pose/info', '-n', '1']' timed out after 15 seconds

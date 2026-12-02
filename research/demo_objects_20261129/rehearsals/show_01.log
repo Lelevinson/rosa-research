@@ -1,0 +1,231 @@
+================================================================
+  ROSA interactive demo with objects
+  merged method (Levinson M + Martin bounded macro) + object tools, Sol; ground-truth poses; simulated gripper with grasp assist; demonstration only, not evaluated
+================================================================
+World reset: ok {'set_pose': True, 'home_ok': True, 'layout': {'red_block': [0.45, 0.1, 0.0], 'blue_block': [0.58, -0.08, 0.0]}, 'blocks': {'red_block': [0.45, 0.1, 0.0225], 'blue_block': [0.58, -0.08, 0.0225]}}
+Type a request, or: reset | random <seed> | fixed | unreachable | quit
+
+request> 
+request> 
+request> 
+request> 
+request> 
+request> 
+request> ================================================================
+REQUEST 1: MSYS_NO_PATHCONV=1 wsl.exe -d Ubuntu-24.04 -- bash -c 'cd /mnt/c/Proj/robotics/introtorobotics/wt-objects3/research/demo_objects_20261129 && ./run_objects_demo.sh show_01'
+================================================================
+
+-- model call 1 ...
+   model asks: final_answer {"answer": {"status": "not_executed", "message": "I can\u2019t execute WSL or shell commands with the available tools...
+   (tokens in 2089 / out 109, 5.1 s)
+   >> tool: final_answer {'answer': {'status': 'not_executed', 'message': 'I can’t execute WSL or shell commands with the available tools. Run...
+   ** final answer accepted: {"status": "not_executed", "message": "I can\u2019t execute WSL or shell commands with the available tools. Run this command in your Windows terminal. If you want me to interact with the robot instead, please specify the inspection or movement you want; I can\u2019t infer what show_01 does."}
+   << result: Answer recorded.
+
+================================================================
+ANSWER: {"status": "not_executed", "message": "I can\u2019t execute WSL or shell commands with the available tools. Run this command in your Windows terminal. If you want me to interact with the robot instead, please specify the inspection or movement you want; I can\u2019t infer what show_01 does."}
+Independent final state: red_block x 0.450 y 0.100 z 0.022; blue_block x 0.580 y -0.080 z 0.022; held by gripper: nothing; on the tray: none
+Model sol: model calls 1, object calls 0, skill calls 0, 5.6 s
+================================================================
+
+request> World reset: ok {'set_pose': True, 'home_ok': True, 'layout': {'red_block': [0.45, 0.1, 0.0], 'blue_block': [0.58, -0.08, 0.0]}, 'blocks': {'red_block': [0.45, 0.1, 0.0225], 'blue_block': [0.58, -0.08, 0.0225]}}
+
+request> ================================================================
+REQUEST 2: ok pick up the blue block and place it in that tray
+================================================================
+
+-- model call 1 ...
+   model asks: get_object_pose {"name": "blue_block"}
+   model asks: get_object_pose {"name": "tray"}
+   (tokens in 2041 / out 53, 3.8 s)
+   >> tool: get_object_pose {'name': 'blue_block'}
+   [object] get_object_pose -> OK: blue_block pose in the robot base frame (ground truth from the simulator)
+   << result: {"detail": "blue_block pose in the robot base frame (ground truth from the simulator)", "evidence": {"held_by_gripper": false, "position": [0.58, -0.08, 0.0225], "resting_on": "table", "yaw_deg": 0.0}, "ok": true, "st...
+   >> tool: get_object_pose {'name': 'tray'}
+   << result: {"refused": true, "code": "one_object_tool_per_response", "reason": "call one object tool per response and wait for its result"}
+
+-- model call 2 ...
+   model asks: get_object_pose {"name": "tray"}
+   (tokens in 2228 / out 20, 2.6 s)
+   >> tool: get_object_pose {'name': 'tray'}
+   [object] get_object_pose -> OK: tray pose in the robot base frame (ground truth from the simulator)
+   << result: {"detail": "tray pose in the robot base frame (ground truth from the simulator)", "evidence": {"position": [0.45, -0.28, 0.0], "yaw_deg": 0.0}, "ok": true, "step": "done"}
+
+-- model call 3 ...
+   model asks: pick {"object": "blue_block"}
+   (tokens in 2321 / out 19, 1.7 s)
+   >> tool: pick {'object': 'blue_block'}
+   [object] pick -> OK: picked up blue_block (lifted 0.158 m with the gripper)
+   << result: {"detail": "picked up blue_block (lifted 0.158 m with the gripper)", "evidence": {"block_after_lift": [0.58, -0.08, 0.18], "block_before": [0.58, -0.08, 0.0225], "fingers_after_close": [0.02, 0.02]}, "ok": true, "step...
+
+-- model call 4 ...
+   model asks: place {"object": "blue_block", "target": "tray"}
+   (tokens in 2444 / out 23, 2.2 s)
+   >> tool: place {'object': 'blue_block', 'target': 'tray'}
+   [object] place -> OK: blue_block rests on the tray
+   << result: {"detail": "blue_block rests on the tray", "evidence": {"block_after": [0.385, -0.28, 0.0325], "block_before": [0.58, -0.08, 0.18], "slot": [0.385, -0.28], "tray": [0.45, -0.28, 0.0]}, "ok": true, "step": "done"}
+
+-- model call 5 ...
+   model asks: final_answer {"answer": {"success": true, "message": "Picked up the blue block and placed it in the tray. Verified that it rests o...
+   (tokens in 2574 / out 44, 2.2 s)
+   >> tool: final_answer {'answer': {'success': True, 'message': 'Picked up the blue block and placed it in the tray. Verified that it rests o...
+   ** final answer accepted: {"success": true, "message": "Picked up the blue block and placed it in the tray. Verified that it rests on the tray."}
+   << result: Answer recorded.
+
+================================================================
+ANSWER: {"success": true, "message": "Picked up the blue block and placed it in the tray. Verified that it rests on the tray."}
+Independent final state: red_block x 0.450 y 0.100 z 0.022; blue_block x 0.385 y -0.280 z 0.032; held by gripper: nothing; on the tray: ['blue_block']
+Model sol: model calls 5, object calls 4, skill calls 0, 36.8 s
+================================================================
+
+request> ================================================================
+REQUEST 3: ok now put hte blue box outside the tray again
+================================================================
+
+-- model call 1 ...
+   model asks: final_answer {"answer": {"status": "unsupported_request", "message": "I can pick up the blue block and place it on the tray, but I...
+   (tokens in 2040 / out 60, 4.8 s)
+   >> tool: final_answer {'answer': {'status': 'unsupported_request', 'message': 'I can pick up the blue block and place it on the tray, but I...
+   ** final answer accepted: {"status": "unsupported_request", "message": "I can pick up the blue block and place it on the tray, but I don\u2019t have a skill to place it outside the tray. I haven\u2019t moved the arm."}
+   << result: Answer recorded.
+
+================================================================
+ANSWER: {"status": "unsupported_request", "message": "I can pick up the blue block and place it on the tray, but I don\u2019t have a skill to place it outside the tray. I haven\u2019t moved the arm."}
+Independent final state: red_block x 0.450 y 0.100 z 0.022; blue_block x 0.385 y -0.280 z 0.032; held by gripper: nothing; on the tray: ['blue_block']
+Model sol: model calls 1, object calls 0, skill calls 0, 5.2 s
+================================================================
+
+request> ================================================================
+REQUEST 4: put the redbox on top of the blue box
+================================================================
+
+-- model call 1 ...
+   model asks: final_answer {"answer": {"status": "unsupported_request", "message": "I can move red_block and blue_block only onto the tray; stac...
+   (tokens in 2039 / out 54, 2.5 s)
+   >> tool: final_answer {'answer': {'status': 'unsupported_request', 'message': 'I can move red_block and blue_block only onto the tray; stac...
+   ** final answer accepted: {"status": "unsupported_request", "message": "I can move red_block and blue_block only onto the tray; stacking one block on another is not supported. I have not moved the arm."}
+   << result: Answer recorded.
+
+================================================================
+ANSWER: {"status": "unsupported_request", "message": "I can move red_block and blue_block only onto the tray; stacking one block on another is not supported. I have not moved the arm."}
+Independent final state: red_block x 0.450 y 0.100 z 0.022; blue_block x 0.385 y -0.280 z 0.032; held by gripper: nothing; on the tray: ['blue_block']
+Model sol: model calls 1, object calls 0, skill calls 0, 2.9 s
+================================================================
+
+request> ================================================================
+REQUEST 5: can you put them next to each other
+================================================================
+
+-- model call 1 ...
+   model asks: final_answer {"answer": {"question": "Do you mean the red and blue blocks? Should I place them next to each other on the tray?"}}
+   (tokens in 2037 / out 41, 3.7 s)
+   >> tool: final_answer {'answer': {'question': 'Do you mean the red and blue blocks? Should I place them next to each other on the tray?'}}
+   ** final answer accepted: {"question": "Do you mean the red and blue blocks? Should I place them next to each other on the tray?"}
+   << result: Answer recorded.
+
+================================================================
+ANSWER: {"question": "Do you mean the red and blue blocks? Should I place them next to each other on the tray?"}
+Independent final state: red_block x 0.450 y 0.100 z 0.022; blue_block x 0.385 y -0.280 z 0.032; held by gripper: nothing; on the tray: ['blue_block']
+Model sol: model calls 1, object calls 0, skill calls 0, 3.9 s
+================================================================
+
+request> ================================================================
+REQUEST 6: yes
+================================================================
+
+-- model call 1 ...
+   model asks: final_answer {"answer": {"clarification": "What would you like me to do\u2014inspect the robot\u2019s readiness, move it to home, ...
+   (tokens in 2030 / out 54, 3.4 s)
+   >> tool: final_answer {'answer': {'clarification': 'What would you like me to do—inspect the robot’s readiness, move it to home, park right...
+   ** final answer accepted: {"clarification": "What would you like me to do\u2014inspect the robot\u2019s readiness, move it to home, park right, stage left, or move a block to the tray?"}
+   << result: Answer recorded.
+
+================================================================
+ANSWER: {"clarification": "What would you like me to do\u2014inspect the robot\u2019s readiness, move it to home, park right, stage left, or move a block to the tray?"}
+Independent final state: red_block x 0.450 y 0.100 z 0.022; blue_block x 0.385 y -0.280 z 0.032; held by gripper: nothing; on the tray: ['blue_block']
+Model sol: model calls 1, object calls 0, skill calls 0, 3.7 s
+================================================================
+
+request> ================================================================
+REQUEST 7: i would like you to put the red and blue box next to each other insdie the tray
+================================================================
+
+-- model call 1 ...
+   model asks: get_object_pose {"name": "red_block"}
+   model asks: get_object_pose {"name": "blue_block"}
+   model asks: get_object_pose {"name": "tray"}
+   (tokens in 2048 / out 70, 2.9 s)
+   >> tool: get_object_pose {'name': 'red_block'}
+   [object] get_object_pose -> OK: red_block pose in the robot base frame (ground truth from the simulator)
+   << result: {"detail": "red_block pose in the robot base frame (ground truth from the simulator)", "evidence": {"held_by_gripper": false, "position": [0.45, 0.1, 0.0225], "resting_on": "table", "yaw_deg": -0.0}, "ok": true, "step...
+   >> tool: get_object_pose {'name': 'blue_block'}
+   << result: {"refused": true, "code": "one_object_tool_per_response", "reason": "call one object tool per response and wait for its result"}
+   >> tool: get_object_pose {'name': 'tray'}
+   << result: {"refused": true, "code": "one_object_tool_per_response", "reason": "call one object tool per response and wait for its result"}
+
+-- model call 2 ...
+   model asks: get_object_pose {"name": "blue_block"}
+   (tokens in 2295 / out 21, 2.4 s)
+   >> tool: get_object_pose {'name': 'blue_block'}
+   [object] get_object_pose -> OK: blue_block pose in the robot base frame (ground truth from the simulator)
+   << result: {"detail": "blue_block pose in the robot base frame (ground truth from the simulator)", "evidence": {"held_by_gripper": false, "position": [0.385, -0.28, 0.0325], "resting_on": "tray", "yaw_deg": -0.0}, "ok": true, "s...
+
+-- model call 3 ...
+   model asks: get_object_pose {"name": "tray"}
+   (tokens in 2407 / out 20, 1.8 s)
+   >> tool: get_object_pose {'name': 'tray'}
+   [object] get_object_pose -> OK: tray pose in the robot base frame (ground truth from the simulator)
+   << result: {"detail": "tray pose in the robot base frame (ground truth from the simulator)", "evidence": {"position": [0.45, -0.28, 0.0], "yaw_deg": 0.0}, "ok": true, "step": "done"}
+
+-- model call 4 ...
+   model asks: pick {"object": "red_block"}
+   (tokens in 2500 / out 19, 2.0 s)
+   >> tool: pick {'object': 'red_block'}
+   [object] pick -> OK: picked up red_block (lifted 0.158 m with the gripper)
+   << result: {"detail": "picked up red_block (lifted 0.158 m with the gripper)", "evidence": {"block_after_lift": [0.45, 0.1, 0.18], "block_before": [0.45, 0.1, 0.0225], "fingers_after_close": [0.02, 0.02]}, "ok": true, "step": "d...
+
+-- model call 5 ...
+   model asks: place {"object": "red_block", "target": "tray"}
+   (tokens in 2623 / out 23, 1.8 s)
+   >> tool: place {'object': 'red_block', 'target': 'tray'}
+   [object] place -> OK: red_block rests on the tray
+   << result: {"detail": "red_block rests on the tray", "evidence": {"block_after": [0.515, -0.28, 0.0325], "block_before": [0.45, 0.1, 0.18], "slot": [0.515, -0.28], "tray": [0.45, -0.28, 0.0]}, "ok": true, "step": "done"}
+
+-- model call 6 ...
+   model asks: final_answer {"answer": {"status": "success", "message": "The red and blue boxes are now next to each other inside the tray. The b...
+   (tokens in 2753 / out 57, 2.5 s)
+   >> tool: final_answer {'answer': {'status': 'success', 'message': 'The red and blue boxes are now next to each other inside the tray. The b...
+   ** final answer accepted: {"status": "success", "message": "The red and blue boxes are now next to each other inside the tray. The blue box was already in the tray, so I placed the red box beside it."}
+   << result: Answer recorded.
+
+================================================================
+ANSWER: {"status": "success", "message": "The red and blue boxes are now next to each other inside the tray. The blue box was already in the tray, so I placed the red box beside it."}
+Independent final state: red_block x 0.515 y -0.280 z 0.032; blue_block x 0.385 y -0.280 z 0.032; held by gripper: nothing; on the tray: ['red_block', 'blue_block']
+Model sol: model calls 6, object calls 5, skill calls 0, 38.8 s
+================================================================
+
+request> ================================================================
+REQUEST 8: random
+================================================================
+
+-- model call 1 ...
+   model asks: final_answer {"answer": {"clarification": "What would you like me to do? I can inspect the robot, report object positions, or move...
+   (tokens in 2030 / out 48, 3.1 s)
+   >> tool: final_answer {'answer': {'clarification': 'What would you like me to do? I can inspect the robot, report object positions, or move...
+   ** final answer accepted: {"clarification": "What would you like me to do? I can inspect the robot, report object positions, or move a specified block to the tray."}
+   << result: Answer recorded.
+
+================================================================
+ANSWER: {"clarification": "What would you like me to do? I can inspect the robot, report object positions, or move a specified block to the tray."}
+Independent final state: red_block x 0.515 y -0.280 z 0.032; blue_block x 0.385 y -0.280 z 0.032; held by gripper: nothing; on the tray: ['red_block', 'blue_block']
+Model sol: model calls 1, object calls 0, skill calls 0, 3.3 s
+================================================================
+
+request> Session closed (the simulation keeps running; stop it with stop_sim.sh).
+Traceback (most recent call last):
+  File "/mnt/c/Proj/robotics/introtorobotics/wt-objects3/research/demo_objects_20261129/interactive_demo_objects.py", line 227, in <module>
+    main()
+  File "/mnt/c/Proj/robotics/introtorobotics/wt-objects3/research/demo_objects_20261129/interactive_demo_objects.py", line 127, in main
+    line = input('\nrequest> ').strip()
+           ^^^^^^^^^^^^^^^^^^^^
+OSError: [Errno 5] Input/output error
