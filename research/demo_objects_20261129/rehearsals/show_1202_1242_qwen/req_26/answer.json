@@ -1,0 +1,84 @@
+{
+ "n": 26,
+ "request": "stack the blue cube on top of the total stack",
+ "status": "COMPLETE",
+ "answer": "{\"blue_block_status\": \"held_by_gripper\", \"current_stack\": [\"red_block\", \"green_block\", \"yellow_block\"], \"reason\": \"The stack under yellow_block (red->green->yellow) is already three blocks high, which is the maximum allowed. The blue block cannot be placed on top of this stack because stacks are limited to at most three blocks high.\", \"status\": \"cannot_complete\"}",
+ "error": null,
+ "model_calls": 8,
+ "object_calls": [
+  [
+   "get_object_pose",
+   true
+  ],
+  [
+   "get_object_pose",
+   true
+  ],
+  [
+   "get_object_pose",
+   true
+  ],
+  [
+   "get_object_pose",
+   true
+  ],
+  [
+   "pick",
+   true
+  ],
+  [
+   "place",
+   false
+  ],
+  [
+   "get_object_pose",
+   true
+  ]
+ ],
+ "run_skill_calls": 0,
+ "seconds": 38.1,
+ "final_state": {
+  "blocks_xyz": {
+   "red_block": [
+    0.54,
+    -0.335,
+    0.032
+   ],
+   "blue_block": [
+    0.36,
+    -0.335,
+    0.18
+   ],
+   "green_block": [
+    0.54,
+    -0.335,
+    0.077
+   ],
+   "yellow_block": [
+    0.54,
+    -0.335,
+    0.122
+   ]
+  },
+  "tray_xyz": [
+   0.45,
+   -0.28,
+   0.0
+  ],
+  "held": "blue_block",
+  "on_tray": {
+   "red_block": true,
+   "blue_block": false,
+   "green_block": true,
+   "yellow_block": true
+  },
+  "joints": {
+   "shoulder_pan_joint": 2.667,
+   "shoulder_lift_joint": -1.633,
+   "elbow_joint": -1.992,
+   "wrist_1_joint": -1.088,
+   "wrist_2_joint": -4.712,
+   "wrist_3_joint": 1.096
+  }
+ }
+}

@@ -1,0 +1,80 @@
+{
+ "n": 15,
+ "request": "put the blu eblock in the tray and then after you are done, stack the red block on top of it",
+ "status": "COMPLETE",
+ "answer": "{\"status\": \"Task completed successfully: blue_block placed in tray, red_block stacked on top of blue_block\"}",
+ "error": null,
+ "model_calls": 8,
+ "object_calls": [
+  [
+   "get_object_pose",
+   true
+  ],
+  [
+   "get_object_pose",
+   true
+  ],
+  [
+   "pick",
+   true
+  ],
+  [
+   "place",
+   true
+  ],
+  [
+   "pick",
+   true
+  ],
+  [
+   "place",
+   true
+  ]
+ ],
+ "run_skill_calls": 0,
+ "seconds": 68.2,
+ "final_state": {
+  "blocks_xyz": {
+   "red_block": [
+    0.36,
+    -0.335,
+    0.077
+   ],
+   "blue_block": [
+    0.36,
+    -0.335,
+    0.032
+   ],
+   "green_block": [
+    0.36,
+    0.28,
+    0.022
+   ],
+   "yellow_block": [
+    0.62,
+    0.28,
+    0.022
+   ]
+  },
+  "tray_xyz": [
+   0.45,
+   -0.28,
+   0.0
+  ],
+  "held": null,
+  "on_tray": {
+   "red_block": true,
+   "blue_block": true,
+   "green_block": false,
+   "yellow_block": false
+  },
+  "joints": {
+   "shoulder_pan_joint": -1.024,
+   "shoulder_lift_joint": -1.509,
+   "elbow_joint": 1.992,
+   "wrist_1_joint": -2.054,
+   "wrist_2_joint": -1.571,
+   "wrist_3_joint": 0.547
+  }
+ }
+}

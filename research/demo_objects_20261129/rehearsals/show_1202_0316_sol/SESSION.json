@@ -1,0 +1,247 @@
+{
+ "label": "merged method (Levinson M + Martin bounded macro) + object tools, Sol; ground-truth poses; simulated gripper with grasp assist; demonstration only, not evaluated",
+ "started": "2026-12-02T03:17:15+0800",
+ "model": "sol",
+ "endpoint": null,
+ "settings": null,
+ "his_commit": "e233cf51389885d0aaffa5453687f57437551764",
+ "requests": [
+  {
+   "n": 1,
+   "request": "Stack the red block on top of the blue block.",
+   "status": "COMPLETE",
+   "answer": "{\"success\": true, \"message\": \"The red block is now stacked on top of the blue block.\"}",
+   "error": null,
+   "model_calls": 5,
+   "object_calls": [
+    [
+     "get_object_pose",
+     true
+    ],
+    [
+     "get_object_pose",
+     true
+    ],
+    [
+     "pick",
+     true
+    ],
+    [
+     "place",
+     true
+    ]
+   ],
+   "run_skill_calls": 0,
+   "seconds": 38.1,
+   "final_state": {
+    "blocks_xyz": {
+     "red_block": [
+      0.6,
+      0.06,
+      0.067
+     ],
+     "blue_block": [
+      0.6,
+      0.06,
+      0.022
+     ],
+     "green_block": [
+      0.36,
+      0.28,
+      0.022
+     ],
+     "yellow_block": [
+      0.62,
+      0.28,
+      0.022
+     ]
+    },
+    "tray_xyz": [
+     0.45,
+     -0.28,
+     0.0
+    ],
+    "held": null,
+    "on_tray": {
+     "red_block": false,
+     "blue_block": false,
+     "green_block": false,
+     "yellow_block": false
+    },
+    "joints": {
+     "shoulder_pan_joint": -0.123,
+     "shoulder_lift_joint": -1.257,
+     "elbow_joint": 1.683,
+     "wrist_1_joint": -1.997,
+     "wrist_2_joint": -1.571,
+     "wrist_3_joint": 1.448
+    }
+   }
+  },
+  {
+   "n": 2,
+   "request": "Put the red block outside the tray, on the table.",
+   "status": "COMPLETE",
+   "answer": "{\"status\": \"already_satisfied\", \"message\": \"The red block is already on the table outside the tray. No movement was needed.\"}",
+   "error": null,
+   "model_calls": 2,
+   "object_calls": [
+    [
+     "get_object_pose",
+     true
+    ]
+   ],
+   "run_skill_calls": 0,
+   "seconds": 5.6,
+   "final_state": {
+    "blocks_xyz": {
+     "red_block": [
+      0.42,
+      0.12,
+      0.022
+     ],
+     "blue_block": [
+      0.6,
+      0.06,
+      0.022
+     ],
+     "green_block": [
+      0.36,
+      0.28,
+      0.022
+     ],
+     "yellow_block": [
+      0.62,
+      0.28,
+      0.022
+     ]
+    },
+    "tray_xyz": [
+     0.45,
+     -0.28,
+     0.0
+    ],
+    "held": null,
+    "on_tray": {
+     "red_block": false,
+     "blue_block": false,
+     "green_block": false,
+     "yellow_block": false
+    },
+    "joints": {
+     "shoulder_pan_joint": -0.0,
+     "shoulder_lift_joint": -1.57,
+     "elbow_joint": 1.57,
+     "wrist_1_joint": -1.57,
+     "wrist_2_joint": -1.57,
+     "wrist_3_joint": -0.0
+    }
+   }
+  },
+  {
+   "n": 3,
+   "request": "Put all four blocks on the tray.",
+   "status": "COMPLETE",
+   "answer": "{\"status\": \"success\", \"message\": \"All four blocks\\u2014red, blue, green, and yellow\\u2014are verified resting on the tray.\"}",
+   "error": null,
+   "model_calls": 13,
+   "object_calls": [
+    [
+     "get_object_pose",
+     true
+    ],
+    [
+     "pick",
+     true
+    ],
+    [
+     "place",
+     true
+    ],
+    [
+     "get_object_pose",
+     true
+    ],
+    [
+     "pick",
+     true
+    ],
+    [
+     "place",
+     true
+    ],
+    [
+     "get_object_pose",
+     true
+    ],
+    [
+     "pick",
+     true
+    ],
+    [
+     "place",
+     true
+    ],
+    [
+     "get_object_pose",
+     true
+    ],
+    [
+     "pick",
+     true
+    ],
+    [
+     "place",
+     true
+    ]
+   ],
+   "run_skill_calls": 0,
+   "seconds": 138.8,
+   "final_state": {
+    "blocks_xyz": {
+     "red_block": [
+      0.36,
+      -0.335,
+      0.032
+     ],
+     "blue_block": [
+      0.54,
+      -0.335,
+      0.032
+     ],
+     "green_block": [
+      0.36,
+      -0.225,
+      0.032
+     ],
+     "yellow_block": [
+      0.54,
+      -0.225,
+      0.032
+     ]
+    },
+    "tray_xyz": [
+     0.45,
+     -0.28,
+     0.0
+    ],
+    "held": null,
+    "on_tray": {
+     "red_block": true,
+     "blue_block": true,
+     "green_block": true,
+     "yellow_block": true
+    },
+    "joints": {
+     "shoulder_pan_joint": -0.625,
+     "shoulder_lift_joint": -1.297,
+     "elbow_joint": 1.737,
+     "wrist_1_joint": -2.011,
+     "wrist_2_joint": -1.571,
+     "wrist_3_joint": -5.337
+    }
+   }
+  }
+ ],
+ "ended": "2026-12-02T03:21:27+0800"
+}

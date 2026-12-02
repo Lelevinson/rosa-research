@@ -1,0 +1,66 @@
+[
+ {
+  "case": "random_four_tray_seed6",
+  "layout": {
+   "red_block": [
+    0.356,
+    0.152,
+    0.197
+   ],
+   "blue_block": [
+    0.459,
+    0.353,
+    -0.204
+   ],
+   "green_block": [
+    0.634,
+    0.321,
+    0.136
+   ],
+   "yellow_block": [
+    0.607,
+    0.161,
+    0.265
+   ]
+  },
+  "reset_ok": true,
+  "steps": [
+   [
+    "pick",
+    "red_block",
+    true,
+    "done",
+    "picked up red_block (lifted 0.158 m with the gripper)"
+   ],
+   [
+    "place",
+    "red_block",
+    "tray",
+    true,
+    "done",
+    "red_block rests on the tray"
+   ],
+   [
+    "pick",
+    "blue_block",
+    false,
+    "descend",
+    "straight descent failed (cartesian_fraction=0.08 error_code=1)"
+   ]
+  ],
+  "seconds": 39.9,
+  "final": {
+   "red_block": "tray",
+   "blue_block": "table",
+   "green_block": "table",
+   "yellow_block": "table"
+  },
+  "expected": {
+   "red_block": "tray",
+   "blue_block": "tray",
+   "green_block": "tray",
+   "yellow_block": "tray"
+  },
+  "success": false
+ }
+]

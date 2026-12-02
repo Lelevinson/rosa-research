@@ -1,0 +1,899 @@
+[INFO] [launch]: All log files can be found below /home/martin/.ros/log/2026-12-02-01-43-55-163829-LAPTOP-COO4RPDB-3914
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [robot_state_publisher-1]: process started with pid [3967]
+[INFO] [spawner-2]: process started with pid [3968]
+[INFO] [spawner-3]: process started with pid [3969]
+[INFO] [create-4]: process started with pid [3970]
+[INFO] [gazebo-5]: process started with pid [3971]
+[INFO] [parameter_bridge-6]: process started with pid [3972]
+[robot_state_publisher-1] [INFO] [1796147035.580504874] [robot_state_publisher]: Robot initialized
+[create-4] [INFO] [1796147035.586328260] [ros_gz_sim]: Requesting list of world names.
+[parameter_bridge-6] [INFO] [1796147035.602037778] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/clock (gz.msgs.Clock) -> /clock (rosgraph_msgs/msg/Clock)] (Lazy 0)
+[spawner-2] [INFO] [1796147035.822622763] [spawner_joint_state_broadcaster]: waiting for service /controller_manager/list_controllers to become available...
+[gazebo-5] [1;32m[Msg] [0m[1;32mGazebo Sim Server v[0m[1;32m8.15.0[0m[1;32m[0m
+[gazebo-5] [1;32m[Msg] [0m[1;32mLoading SDF world file[[0m[1;32m/mnt/c/Proj/robotics/introtorobotics/wt-objects4/research/demo_objects_20261129/runs/v4_scripted_rel/world.sdf[0m[1;32m].[0m
+[gazebo-5] [1;32m[Msg] [0m[1;32mServing entity system service on [[0m[1;32m/[0m[1;32mentity/system/add[0m[1;32m][0m[1;32m[0m
+[gazebo-5] [1;36m[Dbg] [Physics.cc:1004] [0m[1;36mLoaded [[0m[1;36mgz::physics::dartsim::Plugin[0m[1;36m] from library [[0m[1;36m/opt/ros/jazzy/opt/gz_physics_vendor/lib/gz-physics-7/engine-plugins/libgz-physics-dartsim-plugin.so[0m[1;36m][0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [SystemManager.cc:80] [0m[1;36mLoaded system [[0m[1;36mgz::sim::systems::Physics[0m[1;36m] for entity [[0m[1;36m1[0m[1;36m][0m[1;36m[0m
+[gazebo-5] [1;32m[Msg] [0m[1;32mCreate[0m[1;32m service on [[0m[1;32m/world/objects_world/create_multiple[0m[1;32m] (async)[0m[1;32m[0m
+[gazebo-5] [1;32m[Msg] [0m[1;32mCreate[0m[1;32m service on [[0m[1;32m/world/objects_world/create_multiple/blocking[0m[1;32m] (blocking)[0m[1;32m[0m
+[gazebo-5] [1;32m[Msg] [0m[1;32mRemove[0m[1;32m service on [[0m[1;32m/world/objects_world/remove[0m[1;32m] (async)[0m[1;32m[0m
+[gazebo-5] [1;32m[Msg] [0m[1;32mRemove[0m[1;32m service on [[0m[1;32m/world/objects_world/remove/blocking[0m[1;32m] (blocking)[0m[1;32m[0m
+[gazebo-5] [1;32m[Msg] [0m[1;32mPose[0m[1;32m service on [[0m[1;32m/world/objects_world/set_pose[0m[1;32m] (async)[0m[1;32m[0m
+[gazebo-5] [1;32m[Msg] [0m[1;32mPose[0m[1;32m service on [[0m[1;32m/world/objects_world/set_pose/blocking[0m[1;32m] (blocking)[0m[1;32m[0m
+[gazebo-5] [1;32m[Msg] [0m[1;32mPose[0m[1;32m service on [[0m[1;32m/world/objects_world/set_pose_vector[0m[1;32m] (async)[0m[1;32m[0m
+[gazebo-5] [1;32m[Msg] [0m[1;32mPose[0m[1;32m service on [[0m[1;32m/world/objects_world/set_pose_vector/blocking[0m[1;32m] (blocking)[0m[1;32m[0m
+[gazebo-5] [1;32m[Msg] [0m[1;32mLight configuration[0m[1;32m service on [[0m[1;32m/world/objects_world/light_config[0m[1;32m] (async)[0m[1;32m[0m
+[gazebo-5] [1;32m[Msg] [0m[1;32mLight configuration[0m[1;32m service on [[0m[1;32m/world/objects_world/light_config/blocking[0m[1;32m] (blocking)[0m[1;32m[0m
+[gazebo-5] [1;32m[Msg] [0m[1;32mPhysics[0m[1;32m service on [[0m[1;32m/world/objects_world/set_physics[0m[1;32m] (async)[0m[1;32m[0m
+[gazebo-5] [1;32m[Msg] [0m[1;32mPhysics[0m[1;32m service on [[0m[1;32m/world/objects_world/set_physics/blocking[0m[1;32m] (blocking)[0m[1;32m[0m
+[gazebo-5] [1;32m[Msg] [0m[1;32mSphericalCoordinates[0m[1;32m service on [[0m[1;32m/world/objects_world/set_spherical_coordinates[0m[1;32m] (async)[0m[1;32m[0m
+[gazebo-5] [1;32m[Msg] [0m[1;32mSphericalCoordinates[0m[1;32m service on [[0m[1;32m/world/objects_world/set_spherical_coordinates/blocking[0m[1;32m] (blocking)[0m[1;32m[0m
+[gazebo-5] [1;32m[Msg] [0m[1;32mEnable collision[0m[1;32m service on [[0m[1;32m/world/objects_world/enable_collision[0m[1;32m] (async)[0m[1;32m[0m
+[gazebo-5] [1;32m[Msg] [0m[1;32mEnable collision[0m[1;32m service on [[0m[1;32m/world/objects_world/enable_collision/blocking[0m[1;32m] (blocking)[0m[1;32m[0m
+[gazebo-5] [1;32m[Msg] [0m[1;32mDisable collision[0m[1;32m service on [[0m[1;32m/world/objects_world/disable_collision[0m[1;32m] (async)[0m[1;32m[0m
+[gazebo-5] [1;32m[Msg] [0m[1;32mDisable collision[0m[1;32m service on [[0m[1;32m/world/objects_world/disable_collision/blocking[0m[1;32m] (blocking)[0m[1;32m[0m
+[gazebo-5] [1;32m[Msg] [0m[1;32mMaterial[0m[1;32m service on [[0m[1;32m/world/objects_world/visual_config[0m[1;32m] (async)[0m[1;32m[0m
+[gazebo-5] [1;32m[Msg] [0m[1;32mMaterial[0m[1;32m service on [[0m[1;32m/world/objects_world/visual_config/blocking[0m[1;32m] (blocking)[0m[1;32m[0m
+[gazebo-5] [1;32m[Msg] [0m[1;32mMaterial[0m[1;32m service on [[0m[1;32m/world/objects_world/wheel_slip[0m[1;32m] (async)[0m[1;32m[0m
+[gazebo-5] [1;32m[Msg] [0m[1;32mMaterial[0m[1;32m service on [[0m[1;32m/world/objects_world/wheel_slip/blocking[0m[1;32m] (blocking)[0m[1;32m[0m
+[create-4] [INFO] [1796147036.036174518] [ros_gz_sim]: Entity creation successful.
+[INFO] [create-4]: process has finished cleanly [pid 3970]
+[gazebo-5] [INFO] [1796147037.818881233] [gz_ros_control]: [gz_ros2_control] Fixed joint ['base_joint'] (Entity='72') is skipped.
+[gazebo-5] [INFO] [1796147037.819491946] [gz_ros_control]: Loading controller_manager
+[gazebo-5] [INFO] [1796147037.831536240] [controller_manager]: Using ROS clock for triggering controller manager cycles.
+[gazebo-5] [WARN] [1796147037.831583558] [controller_manager]: The resource manager is not yet initialized, will wait for the robot description to initialize it..
+[gazebo-5] [INFO] [1796147037.836595772] [controller_manager]: Subscribing to '/robot_description' topic for robot description.
+[gazebo-5] [WARN] [1796147037.836649294] [gz_ros_control]: Waiting RM to load and initialize hardware...
+[gazebo-5] [INFO] [1796147038.269457864] [controller_manager]: Received robot description from topic.
+[gazebo-5] [INFO] [1796147038.269529547] [controller_manager]: Enforcing command limits is disabled. Command limits from URDF will be ignored.
+[gazebo-5] [INFO] [1796147038.272631422] [gz_ros_control]: The position_proportional_gain has been set to: 0.1
+[gazebo-5] [INFO] [1796147038.272683705] [gz_ros_control]: Loading joint: shoulder_pan_joint
+[gazebo-5] [INFO] [1796147038.272707694] [gz_ros_control]: 	State:
+[gazebo-5] [INFO] [1796147038.272714208] [gz_ros_control]: 		 position
+[gazebo-5] [INFO] [1796147038.272729940] [gz_ros_control]: 			 found initial value: 0.000000
+[gazebo-5] [INFO] [1796147038.272736798] [gz_ros_control]: 		 velocity
+[gazebo-5] [INFO] [1796147038.272742280] [gz_ros_control]: 			 found initial value: 0.000000
+[gazebo-5] [INFO] [1796147038.272744471] [gz_ros_control]: 		 effort
+[gazebo-5] [INFO] [1796147038.272746823] [gz_ros_control]: 			 found initial value: 0.000000
+[gazebo-5] [INFO] [1796147038.272749052] [gz_ros_control]: 	Command:
+[gazebo-5] [INFO] [1796147038.272750866] [gz_ros_control]: 		 position
+[gazebo-5] [INFO] [1796147038.272757446] [gz_ros_control]: 		 velocity
+[gazebo-5] [INFO] [1796147038.272761959] [gz_ros_control]: 		 effort
+[gazebo-5] [INFO] [1796147038.272768170] [gz_ros_control]: Loading joint: shoulder_lift_joint
+[gazebo-5] [INFO] [1796147038.272770394] [gz_ros_control]: 	State:
+[gazebo-5] [INFO] [1796147038.272772468] [gz_ros_control]: 		 position
+[gazebo-5] [INFO] [1796147038.272774324] [gz_ros_control]: 			 found initial value: -1.570000
+[gazebo-5] [INFO] [1796147038.272776442] [gz_ros_control]: 		 velocity
+[gazebo-5] [INFO] [1796147038.272778491] [gz_ros_control]: 			 found initial value: 0.000000
+[gazebo-5] [INFO] [1796147038.272780266] [gz_ros_control]: 		 effort
+[gazebo-5] [INFO] [1796147038.272781866] [gz_ros_control]: 			 found initial value: 0.000000
+[gazebo-5] [INFO] [1796147038.272783634] [gz_ros_control]: 	Command:
+[gazebo-5] [INFO] [1796147038.272785092] [gz_ros_control]: 		 position
+[gazebo-5] [INFO] [1796147038.272787983] [gz_ros_control]: 		 velocity
+[gazebo-5] [INFO] [1796147038.272790336] [gz_ros_control]: 		 effort
+[gazebo-5] [INFO] [1796147038.272795129] [gz_ros_control]: Loading joint: elbow_joint
+[gazebo-5] [INFO] [1796147038.272797169] [gz_ros_control]: 	State:
+[gazebo-5] [INFO] [1796147038.272798741] [gz_ros_control]: 		 position
+[gazebo-5] [INFO] [1796147038.272800387] [gz_ros_control]: 			 found initial value: 1.570000
+[gazebo-5] [INFO] [1796147038.272802136] [gz_ros_control]: 		 velocity
+[gazebo-5] [INFO] [1796147038.272803639] [gz_ros_control]: 			 found initial value: 0.000000
+[gazebo-5] [INFO] [1796147038.272805406] [gz_ros_control]: 		 effort
+[gazebo-5] [INFO] [1796147038.272807597] [gz_ros_control]: 			 found initial value: 0.000000
+[gazebo-5] [INFO] [1796147038.272809488] [gz_ros_control]: 	Command:
+[gazebo-5] [INFO] [1796147038.272810980] [gz_ros_control]: 		 position
+[gazebo-5] [INFO] [1796147038.272813765] [gz_ros_control]: 		 velocity
+[gazebo-5] [INFO] [1796147038.272815807] [gz_ros_control]: 		 effort
+[gazebo-5] [INFO] [1796147038.272820967] [gz_ros_control]: Loading joint: wrist_1_joint
+[gazebo-5] [INFO] [1796147038.272825566] [gz_ros_control]: 	State:
+[gazebo-5] [INFO] [1796147038.272827210] [gz_ros_control]: 		 position
+[gazebo-5] [INFO] [1796147038.272828867] [gz_ros_control]: 			 found initial value: -1.570000
+[gazebo-5] [INFO] [1796147038.272831027] [gz_ros_control]: 		 velocity
+[gazebo-5] [INFO] [1796147038.272832630] [gz_ros_control]: 			 found initial value: 0.000000
+[gazebo-5] [INFO] [1796147038.272834427] [gz_ros_control]: 		 effort
+[gazebo-5] [INFO] [1796147038.272836128] [gz_ros_control]: 			 found initial value: 0.000000
+[gazebo-5] [INFO] [1796147038.272839240] [gz_ros_control]: 	Command:
+[gazebo-5] [INFO] [1796147038.272840873] [gz_ros_control]: 		 position
+[gazebo-5] [INFO] [1796147038.272843495] [gz_ros_control]: 		 velocity
+[gazebo-5] [INFO] [1796147038.272862616] [gz_ros_control]: 		 effort
+[gazebo-5] [INFO] [1796147038.272867505] [gz_ros_control]: Loading joint: wrist_2_joint
+[gazebo-5] [INFO] [1796147038.272869518] [gz_ros_control]: 	State:
+[gazebo-5] [INFO] [1796147038.272871108] [gz_ros_control]: 		 position
+[gazebo-5] [INFO] [1796147038.272872706] [gz_ros_control]: 			 found initial value: -1.570000
+[gazebo-5] [INFO] [1796147038.272874575] [gz_ros_control]: 		 velocity
+[gazebo-5] [INFO] [1796147038.272876107] [gz_ros_control]: 			 found initial value: 0.000000
+[gazebo-5] [INFO] [1796147038.272877947] [gz_ros_control]: 		 effort
+[gazebo-5] [INFO] [1796147038.272879479] [gz_ros_control]: 			 found initial value: 0.000000
+[gazebo-5] [INFO] [1796147038.272881315] [gz_ros_control]: 	Command:
+[gazebo-5] [INFO] [1796147038.272882852] [gz_ros_control]: 		 position
+[gazebo-5] [INFO] [1796147038.272885277] [gz_ros_control]: 		 velocity
+[gazebo-5] [INFO] [1796147038.272887392] [gz_ros_control]: 		 effort
+[gazebo-5] [INFO] [1796147038.272891317] [gz_ros_control]: Loading joint: wrist_3_joint
+[gazebo-5] [INFO] [1796147038.272893089] [gz_ros_control]: 	State:
+[gazebo-5] [INFO] [1796147038.272915444] [gz_ros_control]: 		 position
+[gazebo-5] [INFO] [1796147038.272919820] [gz_ros_control]: 			 found initial value: 0.000000
+[gazebo-5] [INFO] [1796147038.272923465] [gz_ros_control]: 		 velocity
+[gazebo-5] [INFO] [1796147038.272930311] [gz_ros_control]: 			 found initial value: 0.000000
+[gazebo-5] [INFO] [1796147038.272932417] [gz_ros_control]: 		 effort
+[gazebo-5] [INFO] [1796147038.272934030] [gz_ros_control]: 			 found initial value: 0.000000
+[gazebo-5] [INFO] [1796147038.272935829] [gz_ros_control]: 	Command:
+[gazebo-5] [INFO] [1796147038.272937291] [gz_ros_control]: 		 position
+[gazebo-5] [INFO] [1796147038.272940478] [gz_ros_control]: 		 velocity
+[gazebo-5] [INFO] [1796147038.272943650] [gz_ros_control]: 		 effort
+[gazebo-5] [INFO] [1796147038.272947849] [gz_ros_control]: Loading joint: left_finger_joint
+[gazebo-5] [INFO] [1796147038.272949996] [gz_ros_control]: 	State:
+[gazebo-5] [INFO] [1796147038.272951734] [gz_ros_control]: 		 position
+[gazebo-5] [INFO] [1796147038.272953233] [gz_ros_control]: 			 found initial value: 0.000000
+[gazebo-5] [INFO] [1796147038.272954986] [gz_ros_control]: 		 velocity
+[gazebo-5] [INFO] [1796147038.272956489] [gz_ros_control]: 			 found initial value: 0.000000
+[gazebo-5] [INFO] [1796147038.272959317] [gz_ros_control]: 	Command:
+[gazebo-5] [INFO] [1796147038.272960817] [gz_ros_control]: 		 position
+[gazebo-5] [INFO] [1796147038.272965288] [gz_ros_control]: Loading joint: right_finger_joint
+[gazebo-5] [INFO] [1796147038.272967092] [gz_ros_control]: 	State:
+[gazebo-5] [INFO] [1796147038.272968669] [gz_ros_control]: 		 position
+[gazebo-5] [INFO] [1796147038.272970176] [gz_ros_control]: 			 found initial value: 0.000000
+[gazebo-5] [INFO] [1796147038.272971870] [gz_ros_control]: 		 velocity
+[gazebo-5] [INFO] [1796147038.272973331] [gz_ros_control]: 			 found initial value: 0.000000
+[gazebo-5] [INFO] [1796147038.272975051] [gz_ros_control]: 	Command:
+[gazebo-5] [INFO] [1796147038.272976492] [gz_ros_control]: 		 position
+[gazebo-5] [INFO] [1796147038.273117398] [controller_manager]: Initialize hardware 'ur' 
+[gazebo-5] [WARN] [1796147038.273134746] [controller_manager.hardware_component.system.ur]: Executor is not available during hardware component initialization for 'ur'. Skipping node creation!
+[gazebo-5] [INFO] [1796147038.273185488] [controller_manager]: Successful initialization of hardware 'ur'
+[gazebo-5] [INFO] [1796147038.273417592] [controller_manager]: Activating component 'ur'.
+[gazebo-5] [INFO] [1796147038.273431835] [resource_manager]: 'configure' hardware 'ur' 
+[gazebo-5] [INFO] [1796147038.273435710] [gz_ros_control]: System Successfully configured!
+[gazebo-5] [INFO] [1796147038.273439510] [resource_manager]: Successful 'configure' of hardware 'ur'
+[gazebo-5] [INFO] [1796147038.273448314] [resource_manager]: 'activate' hardware 'ur' 
+[gazebo-5] [INFO] [1796147038.273457294] [resource_manager]: Successful 'activate' of hardware 'ur'
+[gazebo-5] [WARN] [1796147038.273500291] [controller_manager]: Component 'ur' does not have read or write statistics initialized, skipping registration.
+[gazebo-5] [INFO] [1796147038.273504860] [controller_manager]: Resource Manager has been successfully initialized. Starting Controller Manager services...
+[gazebo-5] [INFO] [1796147038.826953513] [controller_manager]: Loading controller : 'joint_state_broadcaster' of type 'joint_state_broadcaster/JointStateBroadcaster'
+[gazebo-5] [INFO] [1796147038.827061575] [controller_manager]: Loading controller 'joint_state_broadcaster'
+[gazebo-5] [INFO] [1796147038.830071662] [controller_manager]: Controller 'joint_state_broadcaster' node arguments: --ros-args --params-file /mnt/c/Proj/robotics/introtorobotics/wt-objects4/research/demo_objects_20261129/sim/controllers.yaml -p use_sim_time:=true --param use_sim_time:=true 
+[spawner-2] [INFO] [1796147038.859679787] [spawner_joint_state_broadcaster]: Loaded joint_state_broadcaster
+[gazebo-5] [INFO] [1796147038.860443334] [controller_manager]: Configuring controller: 'joint_state_broadcaster'
+[gazebo-5] [INFO] [1796147038.860552933] [joint_state_broadcaster]: 'joints' or 'interfaces' parameter is empty. All available state interfaces will be published
+[gazebo-5] [INFO] [1796147038.868241076] [controller_manager]: Activating controllers: [ joint_state_broadcaster ]
+[gazebo-5] [1;36m[Dbg] [SystemManager.cc:80] [0m[1;36mLoaded system [[0m[1;36mgz::sim::systems::UserCommands[0m[1;36m] for entity [[0m[1;36m1[0m[1;36m][0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [SystemManager.cc:80] [0m[1;36mLoaded system [[0m[1;36mgz::sim::systems::SceneBroadcaster[0m[1;36m] for entity [[0m[1;36m1[0m[1;36m][0m[1;36m[0m
+[gazebo-5] [1;32m[Msg] [0m[1;32mLoaded level [[0m[1;32mdefault[0m[1;32m][0m[1;32m[0m
+[gazebo-5] [1;32m[Msg] [0m[1;32mServing world controls on [[0m[1;32m/world/objects_world[0m[1;32m/control], [[0m[1;32m/world/objects_world[0m[1;32m/control/state] and [[0m[1;32m/world/objects_world[0m[1;32m/playback/control][0m[1;32m[0m
+[gazebo-5] [1;32m[Msg] [0m[1;32mServing GUI information on [[0m[1;32m/world/objects_world[0m[1;32m/[0m[1;32mgui/info[0m[1;32m][0m[1;32m[0m
+[gazebo-5] [1;32m[Msg] [0m[1;32mWorld [[0m[1;32mobjects_world[0m[1;32m] initialized with [[0m[1;32m1ms[0m[1;32m] physics profile.[0m[1;32m[0m
+[gazebo-5] [1;32m[Msg] [0m[1;32mServing world SDF generation service on [[0m[1;32m/world/objects_world[0m[1;32m/[0m[1;32mgenerate_world_sdf[0m[1;32m][0m[1;32m[0m
+[gazebo-5] [1;32m[Msg] [0m[1;32mServing world names on [[0m[1;32m/gazebo/worlds[0m[1;32m][0m[1;32m[0m
+[gazebo-5] [1;32m[Msg] [0m[1;32mResource path add service on [[0m[1;32m/gazebo/resource_paths/add[0m[1;32m].[0m[1;32m[0m
+[gazebo-5] [1;32m[Msg] [0m[1;32mResource path get service on [[0m[1;32m/gazebo/resource_paths/get[0m[1;32m].[0m[1;32m[0m
+[gazebo-5] [1;32m[Msg] [0m[1;32mResource path resolve service on [[0m[1;32m/gazebo/resource_paths/resolve[0m[1;32m].[0m[1;32m[0m
+[gazebo-5] [1;32m[Msg] [0m[1;32mResource paths published on [[0m[1;32m/gazebo/resource_paths[0m[1;32m].[0m[1;32m[0m
+[gazebo-5] [1;32m[Msg] [0m[1;32mServer control service on [[0m[1;32m/server_control[0m[1;32m].[0m[1;32m[0m
+[gazebo-5] [1;32m[Msg] [0m[1;32mFound no publishers on /stats, adding root stats topic[0m[1;32m[0m
+[gazebo-5] [1;32m[Msg] [0m[1;32mFound no publishers on /clock, adding root clock topic[0m[1;32m[0m
+[gazebo-5] [1;36m[Dbg] [SimulationRunner.cc:627] [0m[1;36mCreating PostUpdate worker threads: [0m[1;36m2[0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [SimulationRunner.cc:638] [0m[1;36mCreating postupdate worker thread ([0m[1;36m0[0m[1;36m)[0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [SystemManager.cc:80] [0m[1;36mLoaded system [[0m[1;36mgz_ros2_control::GazeboSimROS2ControlPlugin[0m[1;36m] for entity [[0m[1;36m42[0m[1;36m][0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:137] [0m[1;36mDetach topic is: [0m[1;36m/objects/red_block/detach[0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:143] [0m[1;36mDetachableJoint subscribing to messages on [0m[1;36m[[0m[1;36m/objects/red_block/detach[0m[1;36m][0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:160] [0m[1;36mAttach topic is: [0m[1;36m/objects/red_block/attach[0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:195] [0m[1;36mOutput topic is: [0m[1;36m/objects/red_block/attached[0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [SystemManager.cc:80] [0m[1;36mLoaded system [[0m[1;36mgz::sim::systems::DetachableJoint[0m[1;36m] for entity [[0m[1;36m42[0m[1;36m][0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:137] [0m[1;36mDetach topic is: [0m[1;36m/objects/blue_block/detach[0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:143] [0m[1;36mDetachableJoint subscribing to messages on [0m[1;36m[[0m[1;36m/objects/blue_block/detach[0m[1;36m][0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:160] [0m[1;36mAttach topic is: [0m[1;36m/objects/blue_block/attach[0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:195] [0m[1;36mOutput topic is: [0m[1;36m/objects/blue_block/attached[0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [SystemManager.cc:80] [0m[1;36mLoaded system [[0m[1;36mgz::sim::systems::DetachableJoint[0m[1;36m] for entity [[0m[1;36m42[0m[1;36m][0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:137] [0m[1;36mDetach topic is: [0m[1;36m/objects/green_block/detach[0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:143] [0m[1;36mDetachableJoint subscribing to messages on [0m[1;36m[[0m[1;36m/objects/green_block/detach[0m[1;36m][0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:160] [0m[1;36mAttach topic is: [0m[1;36m/objects/green_block/attach[0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:195] [0m[1;36mOutput topic is: [0m[1;36m/objects/green_block/attached[0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [SystemManager.cc:80] [0m[1;36mLoaded system [[0m[1;36mgz::sim::systems::DetachableJoint[0m[1;36m] for entity [[0m[1;36m42[0m[1;36m][0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:137] [0m[1;36mDetach topic is: [0m[1;36m/objects/yellow_block/detach[0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:143] [0m[1;36mDetachableJoint subscribing to messages on [0m[1;36m[[0m[1;36m/objects/yellow_block/detach[0m[1;36m][0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:160] [0m[1;36mAttach topic is: [0m[1;36m/objects/yellow_block/attach[0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:195] [0m[1;36mOutput topic is: [0m[1;36m/objects/yellow_block/attached[0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [SystemManager.cc:80] [0m[1;36mLoaded system [[0m[1;36mgz::sim::systems::DetachableJoint[0m[1;36m] for entity [[0m[1;36m42[0m[1;36m][0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [UserCommands.cc:1093] [0m[1;36mCreated entity [[0m[1;36m42[0m[1;36m] named [[0m[1;36mur[0m[1;36m][0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [SDFFeatures.cc:333] [0m[1;36mMesh construction from an SDF has not been implemented yet for [0m[1;36mdartsim. Use AttachMeshShapeFeature to use mesh shapes.[0m
+[gazebo-5] [1;36m[Dbg] [SDFFeatures.cc:865] [0m[1;36mThe geometry element of collision [[0m[1;36mbase_link_inertia_collision[0m[1;36m] [0m[1;36mcouldn't be created[0m
+[gazebo-5] [1;36m[Dbg] [SDFFeatures.cc:333] [0m[1;36mMesh construction from an SDF has not been implemented yet for [0m[1;36mdartsim. Use AttachMeshShapeFeature to use mesh shapes.[0m
+[gazebo-5] [1;36m[Dbg] [SDFFeatures.cc:865] [0m[1;36mThe geometry element of collision [[0m[1;36mshoulder_link_collision[0m[1;36m] [0m[1;36mcouldn't be created[0m
+[gazebo-5] [1;36m[Dbg] [SDFFeatures.cc:333] [0m[1;36mMesh construction from an SDF has not been implemented yet for [0m[1;36mdartsim. Use AttachMeshShapeFeature to use mesh shapes.[0m
+[gazebo-5] [1;36m[Dbg] [SDFFeatures.cc:865] [0m[1;36mThe geometry element of collision [[0m[1;36mupper_arm_link_collision[0m[1;36m] [0m[1;36mcouldn't be created[0m
+[gazebo-5] [1;36m[Dbg] [SDFFeatures.cc:333] [0m[1;36mMesh construction from an SDF has not been implemented yet for [0m[1;36mdartsim. Use AttachMeshShapeFeature to use mesh shapes.[0m
+[gazebo-5] [1;36m[Dbg] [SDFFeatures.cc:865] [0m[1;36mThe geometry element of collision [[0m[1;36mforearm_link_collision[0m[1;36m] [0m[1;36mcouldn't be created[0m
+[gazebo-5] [1;36m[Dbg] [SDFFeatures.cc:333] [0m[1;36mMesh construction from an SDF has not been implemented yet for [0m[1;36mdartsim. Use AttachMeshShapeFeature to use mesh shapes.[0m
+[gazebo-5] [1;36m[Dbg] [SDFFeatures.cc:865] [0m[1;36mThe geometry element of collision [[0m[1;36mwrist_1_link_collision[0m[1;36m] [0m[1;36mcouldn't be created[0m
+[gazebo-5] [1;36m[Dbg] [SDFFeatures.cc:333] [0m[1;36mMesh construction from an SDF has not been implemented yet for [0m[1;36mdartsim. Use AttachMeshShapeFeature to use mesh shapes.[0m
+[gazebo-5] [1;36m[Dbg] [SDFFeatures.cc:865] [0m[1;36mThe geometry element of collision [[0m[1;36mwrist_2_link_collision[0m[1;36m] [0m[1;36mcouldn't be created[0m
+[gazebo-5] [1;36m[Dbg] [SDFFeatures.cc:333] [0m[1;36mMesh construction from an SDF has not been implemented yet for [0m[1;36mdartsim. Use AttachMeshShapeFeature to use mesh shapes.[0m
+[gazebo-5] [1;36m[Dbg] [SDFFeatures.cc:865] [0m[1;36mThe geometry element of collision [[0m[1;36mwrist_3_link_collision[0m[1;36m] [0m[1;36mcouldn't be created[0m
+[gazebo-5] [1;36m[Dbg] [SimulationFeatures.cc:90] [0m[1;36mSimulation timestep set to: [0m[1;36m0.002[0m[1;36m[0m
+[gazebo-5] [1;32m[Msg] [0m[1;32mServing scene information on [[0m[1;32m/world/objects_world[0m[1;32m/[0m[1;32mscene/info[0m[1;32m][0m[1;32m[0m
+[gazebo-5] [1;32m[Msg] [0m[1;32mServing graph information on [[0m[1;32m/world/objects_world[0m[1;32m/[0m[1;32mscene/graph[0m[1;32m][0m[1;32m[0m
+[gazebo-5] [INFO] [1796147039.857200573] [controller_manager]: Successfully switched controllers!
+[spawner-2] [INFO] [1796147039.859134555] [spawner_joint_state_broadcaster]: Configured and activated joint_state_broadcaster
+[spawner-3] [INFO] [1796147039.946321457] [spawner_joint_trajectory_controller]: waiting for service /controller_manager/list_controllers to become available...
+[INFO] [spawner-2]: process has finished cleanly [pid 3968]
+[gazebo-5] [INFO] [1796147040.198361989] [controller_manager]: Loading controller : 'joint_trajectory_controller' of type 'joint_trajectory_controller/JointTrajectoryController'
+[gazebo-5] [INFO] [1796147040.198405435] [controller_manager]: Loading controller 'joint_trajectory_controller'
+[gazebo-5] [INFO] [1796147040.201474258] [controller_manager]: Controller 'joint_trajectory_controller' node arguments: --ros-args --params-file /mnt/c/Proj/robotics/introtorobotics/wt-objects4/research/demo_objects_20261129/sim/controllers.yaml -p use_sim_time:=true --param use_sim_time:=true 
+[spawner-3] [INFO] [1796147040.220906217] [spawner_joint_trajectory_controller]: Loaded joint_trajectory_controller
+[gazebo-5] [INFO] [1796147040.221682833] [controller_manager]: Configuring controller: 'joint_trajectory_controller'
+[gazebo-5] [INFO] [1796147040.222008038] [joint_trajectory_controller]: No specific joint names are used for command interfaces. Using 'joints' parameter.
+[gazebo-5] [INFO] [1796147040.222064621] [joint_trajectory_controller]: Command interfaces are [position] and state interfaces are [position velocity].
+[gazebo-5] [INFO] [1796147040.222089558] [joint_trajectory_controller]: Using 'splines' interpolation method.
+[gazebo-5] [INFO] [1796147040.224081733] [joint_trajectory_controller]: Action status changes will be monitored at 20.00 Hz.
+[gazebo-5] [INFO] [1796147040.228838015] [joint_trajectory_controller]: Setting initial scaling factor to 1.000000
+[gazebo-5] [INFO] [1796147040.228864140] [joint_trajectory_controller]: No scaling interface set. This controller will not read speed scaling from the hardware.
+[gazebo-5] [INFO] [1796147040.230986866] [controller_manager]: Activating controllers: [ joint_trajectory_controller ]
+[gazebo-5] [INFO] [1796147040.232113865] [controller_manager]: Successfully switched controllers!
+[spawner-3] [INFO] [1796147040.234831095] [spawner_joint_trajectory_controller]: Configured and activated joint_trajectory_controller
+[INFO] [spawner-3]: process has finished cleanly [pid 3969]
+[gazebo-5] [1;32m[Msg] [0m[1;32mServing full state on [[0m[1;32m/world/objects_world[0m[1;32m/[0m[1;32mstate[0m[1;32m][0m[1;32m[0m
+[gazebo-5] [1;32m[Msg] [0m[1;32mServing full state (async) on [[0m[1;32m/world/objects_world[0m[1;32m/[0m[1;32mstate_async[0m[1;32m][0m[1;32m[0m
+[gazebo-5] [1;32m[Msg] [0m[1;32mPublishing scene information on [[0m[1;32m/world/objects_world/scene/info[0m[1;32m][0m[1;32m[0m
+[gazebo-5] [1;32m[Msg] [0m[1;32mPublishing entity deletions on [[0m[1;32m/world/objects_world/scene/deletion[0m[1;32m][0m[1;32m[0m
+[gazebo-5] [1;32m[Msg] [0m[1;32mPublishing state changes on [[0m[1;32m/world/objects_world/state[0m[1;32m][0m[1;32m[0m
+[gazebo-5] [1;32m[Msg] [0m[1;32mPublishing pose messages on [[0m[1;32m/world/objects_world[0m[1;32m/[0m[1;32mpose/info[0m[1;32m][0m[1;32m[0m
+[gazebo-5] [1;32m[Msg] [0m[1;32mPublishing dynamic pose messages on [[0m[1;32m/world/objects_world[0m[1;32m/[0m[1;32mdynamic_pose/info[0m[1;32m][0m[1;32m[0m
+[gazebo-5] [1;36m[Dbg] [SimulationRunner.cc:654] [0m[1;36mExiting postupdate worker thread ([0m[1;36m0[0m[1;36m)[0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [SimulationRunner.cc:627] [0m[1;36mCreating PostUpdate worker threads: [0m[1;36m3[0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [SimulationRunner.cc:638] [0m[1;36mCreating postupdate worker thread ([0m[1;36m0[0m[1;36m)[0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [SimulationRunner.cc:638] [0m[1;36mCreating postupdate worker thread ([0m[1;36m1[0m[1;36m)[0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:343] [0m[1;36mAttaching entity: [0m[1;36m81[0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:343] [0m[1;36mAttaching entity: [0m[1;36m82[0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:343] [0m[1;36mAttaching entity: [0m[1;36m83[0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:343] [0m[1;36mAttaching entity: [0m[1;36m84[0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [Physics.cc:2044] [0m[1;36mCreating detachable joint [[0m[1;36m81[0m[1;36m][0m[1;36m[0m
+[gazebo-5] [1;32mMsg[0m [NameManager::issueNewName] (Skeleton::Joint | ur) The name [fixed] is a duplicate, so it has been renamed to [fixed(1)]
+[gazebo-5] [1;32mMsg[0m [NameManager::issueNewName] (Skeleton::N4dart8dynamics9ShapeNodeE | ur) The name [block_link:c] is a duplicate, so it has been renamed to [block_link:c(1)]
+[gazebo-5] [1;36m[Dbg] [Physics.cc:2044] [0m[1;36mCreating detachable joint [[0m[1;36m82[0m[1;36m][0m[1;36m[0m
+[gazebo-5] [1;32mMsg[0m [NameManager::issueNewName] (Skeleton::Joint | ur) The name [fixed] is a duplicate, so it has been renamed to [fixed(2)]
+[gazebo-5] [1;32mMsg[0m [NameManager::issueNewName] (Skeleton::N4dart8dynamics9ShapeNodeE | ur) The name [block_link:c] is a duplicate, so it has been renamed to [block_link:c(2)]
+[gazebo-5] [1;36m[Dbg] [Physics.cc:2044] [0m[1;36mCreating detachable joint [[0m[1;36m83[0m[1;36m][0m[1;36m[0m
+[gazebo-5] [1;32mMsg[0m [NameManager::issueNewName] (Skeleton::Joint | ur) The name [fixed] is a duplicate, so it has been renamed to [fixed(3)]
+[gazebo-5] [1;32mMsg[0m [NameManager::issueNewName] (Skeleton::N4dart8dynamics9ShapeNodeE | ur) The name [block_link:c] is a duplicate, so it has been renamed to [block_link:c(3)]
+[gazebo-5] [1;36m[Dbg] [Physics.cc:2044] [0m[1;36mCreating detachable joint [[0m[1;36m84[0m[1;36m][0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:360] [0m[1;36mRemoving entity: [0m[1;36m81[0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [Physics.cc:2199] [0m[1;36mDetaching joint [[0m[1;36m81[0m[1;36m][0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:360] [0m[1;36mRemoving entity: [0m[1;36m82[0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [Physics.cc:2199] [0m[1;36mDetaching joint [[0m[1;36m82[0m[1;36m][0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:360] [0m[1;36mRemoving entity: [0m[1;36m83[0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [Physics.cc:2199] [0m[1;36mDetaching joint [[0m[1;36m83[0m[1;36m][0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:360] [0m[1;36mRemoving entity: [0m[1;36m84[0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [Physics.cc:2199] [0m[1;36mDetaching joint [[0m[1;36m84[0m[1;36m][0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:389] [0m[1;36mAlready detached[0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:389] [0m[1;36mAlready detached[0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:389] [0m[1;36mAlready detached[0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:389] [0m[1;36mAlready detached[0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:389] [0m[1;36mAlready detached[0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:389] [0m[1;36mAlready detached[0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:389] [0m[1;36mAlready detached[0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:389] [0m[1;36mAlready detached[0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:389] [0m[1;36mAlready detached[0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:389] [0m[1;36mAlready detached[0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:389] [0m[1;36mAlready detached[0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:389] [0m[1;36mAlready detached[0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:389] [0m[1;36mAlready detached[0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:389] [0m[1;36mAlready detached[0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:389] [0m[1;36mAlready detached[0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:389] [0m[1;36mAlready detached[0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:389] [0m[1;36mAlready detached[0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:389] [0m[1;36mAlready detached[0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:389] [0m[1;36mAlready detached[0m[1;36m[0m
+[gazebo-5] [INFO] [1796147077.462359726] [controller_manager]: Loading controller : 'gripper_controller' of type 'joint_trajectory_controller/JointTrajectoryController'
+[gazebo-5] [INFO] [1796147077.462479641] [controller_manager]: Loading controller 'gripper_controller'
+[gazebo-5] [INFO] [1796147077.462785710] [controller_manager]: Controller 'gripper_controller' node arguments: --ros-args --params-file /mnt/c/Proj/robotics/introtorobotics/wt-objects4/research/demo_objects_20261129/sim/controllers.yaml -p use_sim_time:=true --param use_sim_time:=true 
+[gazebo-5] [INFO] [1796147077.484405488] [controller_manager]: Configuring controller: 'gripper_controller'
+[gazebo-5] [INFO] [1796147077.484548382] [gripper_controller]: No specific joint names are used for command interfaces. Using 'joints' parameter.
+[gazebo-5] [INFO] [1796147077.484590732] [gripper_controller]: Command interfaces are [position] and state interfaces are [position velocity].
+[gazebo-5] [INFO] [1796147077.484598203] [gripper_controller]: Using 'splines' interpolation method.
+[gazebo-5] [INFO] [1796147077.485753819] [gripper_controller]: Action status changes will be monitored at 20.00 Hz.
+[gazebo-5] [INFO] [1796147077.489386039] [gripper_controller]: Setting initial scaling factor to 1.000000
+[gazebo-5] [INFO] [1796147077.489413691] [gripper_controller]: No scaling interface set. This controller will not read speed scaling from the hardware.
+[gazebo-5] [INFO] [1796147077.491438672] [controller_manager]: Activating controllers: [ gripper_controller ]
+[gazebo-5] [INFO] [1796147077.492510825] [controller_manager]: Successfully switched controllers!
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:389] [0m[1;36mAlready detached[0m[1;36m[0m
+[gazebo-5] [INFO] [1796147090.311309493] [gripper_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147090.311403266] [gripper_controller]: Accepted new action goal
+[gazebo-5] [INFO] [1796147091.811796368] [gripper_controller]: Goal reached, success!
+[gazebo-5] [INFO] [1796147092.113030760] [joint_trajectory_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147092.113136907] [joint_trajectory_controller]: Accepted new action goal
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:389] [0m[1;36mAlready detached[0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:389] [0m[1;36mAlready detached[0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:389] [0m[1;36mAlready detached[0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:389] [0m[1;36mAlready detached[0m[1;36m[0m
+[gazebo-5] [INFO] [1796147098.111810519] [joint_trajectory_controller]: Goal reached, success!
+[gazebo-5] [INFO] [1796147101.367758175] [gripper_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147101.367792158] [gripper_controller]: Accepted new action goal
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:389] [0m[1;36mAlready detached[0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:389] [0m[1;36mAlready detached[0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:389] [0m[1;36mAlready detached[0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:389] [0m[1;36mAlready detached[0m[1;36m[0m
+[gazebo-5] [INFO] [1796147102.869329736] [gripper_controller]: Goal reached, success!
+[gazebo-5] [INFO] [1796147103.337940868] [joint_trajectory_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147103.337984481] [joint_trajectory_controller]: Accepted new action goal
+[gazebo-5] [INFO] [1796147105.587213846] [joint_trajectory_controller]: Goal reached, success!
+[gazebo-5] [INFO] [1796147105.602358169] [joint_trajectory_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147105.602390422] [joint_trajectory_controller]: Accepted new action goal
+[gazebo-5] [INFO] [1796147108.435236671] [joint_trajectory_controller]: Goal reached, success!
+[gazebo-5] [INFO] [1796147108.453334045] [gripper_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147108.453369459] [gripper_controller]: Accepted new action goal
+[gazebo-5] [INFO] [1796147110.451336639] [gripper_controller]: Goal reached, success!
+[gazebo-5] [INFO] [1796147111.160419123] [joint_trajectory_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147111.160451878] [joint_trajectory_controller]: Accepted new action goal
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:343] [0m[1;36mAttaching entity: [0m[1;36m85[0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [Physics.cc:2044] [0m[1;36mCreating detachable joint [[0m[1;36m85[0m[1;36m][0m[1;36m[0m
+[gazebo-5] [INFO] [1796147114.329277912] [joint_trajectory_controller]: Goal reached, success!
+[gazebo-5] [INFO] [1796147115.682762346] [joint_trajectory_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147115.682790523] [joint_trajectory_controller]: Accepted new action goal
+[gazebo-5] [INFO] [1796147117.373247103] [joint_trajectory_controller]: Goal reached, success!
+[gazebo-5] [INFO] [1796147117.396581018] [joint_trajectory_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147117.396610715] [joint_trajectory_controller]: Accepted new action goal
+[gazebo-5] [INFO] [1796147122.367644964] [joint_trajectory_controller]: Goal reached, success!
+[gazebo-5] [INFO] [1796147122.402001235] [gripper_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147122.402055733] [gripper_controller]: Accepted new action goal
+[gazebo-5] [INFO] [1796147123.903602169] [gripper_controller]: Goal reached, success!
+[gazebo-5] [INFO] [1796147124.256595549] [joint_trajectory_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147124.256625294] [joint_trajectory_controller]: Accepted new action goal
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:360] [0m[1;36mRemoving entity: [0m[1;36m85[0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [Physics.cc:2199] [0m[1;36mDetaching joint [[0m[1;36m85[0m[1;36m][0m[1;36m[0m
+[gazebo-5] [INFO] [1796147127.089631476] [joint_trajectory_controller]: Goal reached, success!
+[gazebo-5] [INFO] [1796147128.638002645] [gripper_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147128.638034676] [gripper_controller]: Accepted new action goal
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:389] [0m[1;36mAlready detached[0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:389] [0m[1;36mAlready detached[0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:389] [0m[1;36mAlready detached[0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:389] [0m[1;36mAlready detached[0m[1;36m[0m
+[gazebo-5] [INFO] [1796147130.139602298] [gripper_controller]: Goal reached, success!
+[gazebo-5] [INFO] [1796147130.586174033] [joint_trajectory_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147130.586204866] [joint_trajectory_controller]: Accepted new action goal
+[gazebo-5] [INFO] [1796147132.167598153] [joint_trajectory_controller]: Goal reached, success!
+[gazebo-5] [INFO] [1796147132.199770726] [joint_trajectory_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147132.199799252] [joint_trajectory_controller]: Accepted new action goal
+[gazebo-5] [INFO] [1796147134.701627792] [joint_trajectory_controller]: Goal reached, success!
+[gazebo-5] [INFO] [1796147134.750639206] [gripper_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147134.750681568] [gripper_controller]: Accepted new action goal
+[gazebo-5] [INFO] [1796147136.747732263] [gripper_controller]: Goal reached, success!
+[gazebo-5] [INFO] [1796147137.456819929] [joint_trajectory_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147137.456851180] [joint_trajectory_controller]: Accepted new action goal
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:343] [0m[1;36mAttaching entity: [0m[1;36m86[0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [Physics.cc:2044] [0m[1;36mCreating detachable joint [[0m[1;36m86[0m[1;36m][0m[1;36m[0m
+[gazebo-5] [INFO] [1796147140.121603072] [joint_trajectory_controller]: Goal reached, success!
+[gazebo-5] [INFO] [1796147141.783442888] [joint_trajectory_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147141.783473282] [joint_trajectory_controller]: Accepted new action goal
+[gazebo-5] [INFO] [1796147143.099615807] [joint_trajectory_controller]: Goal reached, success!
+[gazebo-5] [INFO] [1796147143.147022121] [joint_trajectory_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147143.147053689] [joint_trajectory_controller]: Accepted new action goal
+[gazebo-5] [INFO] [1796147145.479609942] [joint_trajectory_controller]: Goal reached, success!
+[gazebo-5] [INFO] [1796147145.497977747] [gripper_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147145.498035552] [gripper_controller]: Accepted new action goal
+[gazebo-5] [INFO] [1796147146.999684664] [gripper_controller]: Goal reached, success!
+[gazebo-5] [INFO] [1796147147.352476171] [joint_trajectory_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147147.352523398] [joint_trajectory_controller]: Accepted new action goal
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:360] [0m[1;36mRemoving entity: [0m[1;36m86[0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [Physics.cc:2199] [0m[1;36mDetaching joint [[0m[1;36m86[0m[1;36m][0m[1;36m[0m
+[gazebo-5] [INFO] [1796147149.849571652] [joint_trajectory_controller]: Goal reached, success!
+[gazebo-5] [INFO] [1796147151.390060785] [gripper_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147151.390096467] [gripper_controller]: Accepted new action goal
+[gazebo-5] [INFO] [1796147152.889594020] [gripper_controller]: Goal reached, success!
+[gazebo-5] [INFO] [1796147153.313290946] [joint_trajectory_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147153.313323357] [joint_trajectory_controller]: Accepted new action goal
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:389] [0m[1;36mAlready detached[0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:389] [0m[1;36mAlready detached[0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:389] [0m[1;36mAlready detached[0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:389] [0m[1;36mAlready detached[0m[1;36m[0m
+[gazebo-5] [INFO] [1796147155.131645131] [joint_trajectory_controller]: Goal reached, success!
+[gazebo-5] [INFO] [1796147155.177575544] [joint_trajectory_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147155.177623449] [joint_trajectory_controller]: Accepted new action goal
+[gazebo-5] [INFO] [1796147158.009610694] [joint_trajectory_controller]: Goal reached, success!
+[gazebo-5] [INFO] [1796147158.028322391] [gripper_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147158.028352739] [gripper_controller]: Accepted new action goal
+[gazebo-5] [INFO] [1796147160.027713670] [gripper_controller]: Goal reached, success!
+[gazebo-5] [INFO] [1796147160.735128917] [joint_trajectory_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147160.735161403] [joint_trajectory_controller]: Accepted new action goal
+[gazebo-5] [INFO] [1796147163.735608051] [joint_trajectory_controller]: Goal reached, success!
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:343] [0m[1;36mAttaching entity: [0m[1;36m87[0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [Physics.cc:2044] [0m[1;36mCreating detachable joint [[0m[1;36m87[0m[1;36m][0m[1;36m[0m
+[gazebo-5] [INFO] [1796147166.067363592] [joint_trajectory_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147166.067396289] [joint_trajectory_controller]: Accepted new action goal
+[gazebo-5] [INFO] [1796147168.025641038] [joint_trajectory_controller]: Goal reached, success!
+[gazebo-5] [INFO] [1796147168.081744876] [joint_trajectory_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147168.081774449] [joint_trajectory_controller]: Accepted new action goal
+[gazebo-5] [INFO] [1796147173.820521441] [joint_trajectory_controller]: Goal reached, success!
+[gazebo-5] [INFO] [1796147173.869620072] [gripper_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147173.869674939] [gripper_controller]: Accepted new action goal
+[gazebo-5] [INFO] [1796147175.368565847] [gripper_controller]: Goal reached, success!
+[gazebo-5] [INFO] [1796147175.674530987] [joint_trajectory_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147175.674560924] [joint_trajectory_controller]: Accepted new action goal
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:360] [0m[1;36mRemoving entity: [0m[1;36m87[0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [Physics.cc:2199] [0m[1;36mDetaching joint [[0m[1;36m87[0m[1;36m][0m[1;36m[0m
+[gazebo-5] [INFO] [1796147178.674526461] [joint_trajectory_controller]: Goal reached, success!
+[gazebo-5] [INFO] [1796147180.208965018] [gripper_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147180.208999720] [gripper_controller]: Accepted new action goal
+[gazebo-5] [INFO] [1796147181.708481969] [gripper_controller]: Goal reached, success!
+[gazebo-5] [INFO] [1796147182.123030942] [joint_trajectory_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147182.123061703] [joint_trajectory_controller]: Accepted new action goal
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:389] [0m[1;36mAlready detached[0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:389] [0m[1;36mAlready detached[0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:389] [0m[1;36mAlready detached[0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:389] [0m[1;36mAlready detached[0m[1;36m[0m
+[gazebo-5] [INFO] [1796147183.926573164] [joint_trajectory_controller]: Goal reached, success!
+[gazebo-5] [INFO] [1796147183.986483014] [joint_trajectory_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147183.986521606] [joint_trajectory_controller]: Accepted new action goal
+[gazebo-5] [INFO] [1796147186.318509131] [joint_trajectory_controller]: Goal reached, success!
+[gazebo-5] [INFO] [1796147186.337358477] [gripper_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147186.337391307] [gripper_controller]: Accepted new action goal
+[gazebo-5] [INFO] [1796147188.336601358] [gripper_controller]: Goal reached, success!
+[gazebo-5] [INFO] [1796147189.043361830] [joint_trajectory_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147189.043390841] [joint_trajectory_controller]: Accepted new action goal
+[gazebo-5] [INFO] [1796147191.542490428] [joint_trajectory_controller]: Goal reached, success!
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:343] [0m[1;36mAttaching entity: [0m[1;36m88[0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [Physics.cc:2044] [0m[1;36mCreating detachable joint [[0m[1;36m88[0m[1;36m][0m[1;36m[0m
+[gazebo-5] [INFO] [1796147194.272440934] [joint_trajectory_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147194.272469818] [joint_trajectory_controller]: Accepted new action goal
+[gazebo-5] [INFO] [1796147195.820531788] [joint_trajectory_controller]: Goal reached, success!
+[gazebo-5] [INFO] [1796147195.836766499] [joint_trajectory_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147195.836797550] [joint_trajectory_controller]: Accepted new action goal
+[gazebo-5] [INFO] [1796147198.504584176] [joint_trajectory_controller]: Goal reached, success!
+[gazebo-5] [INFO] [1796147198.537648050] [gripper_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147198.537692860] [gripper_controller]: Accepted new action goal
+[gazebo-5] [INFO] [1796147200.036580028] [gripper_controller]: Goal reached, success!
+[gazebo-5] [INFO] [1796147200.341628188] [joint_trajectory_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147200.341656839] [joint_trajectory_controller]: Accepted new action goal
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:360] [0m[1;36mRemoving entity: [0m[1;36m88[0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [Physics.cc:2199] [0m[1;36mDetaching joint [[0m[1;36m88[0m[1;36m][0m[1;36m[0m
+[gazebo-5] [INFO] [1796147202.840614799] [joint_trajectory_controller]: Goal reached, success!
+[gazebo-5] [INFO] [1796147208.728954721] [gripper_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147208.728993354] [gripper_controller]: Accepted new action goal
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:389] [0m[1;36mAlready detached[0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:389] [0m[1;36mAlready detached[0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:389] [0m[1;36mAlready detached[0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:389] [0m[1;36mAlready detached[0m[1;36m[0m
+[gazebo-5] [INFO] [1796147210.227466805] [gripper_controller]: Goal reached, success!
+[gazebo-5] [INFO] [1796147210.530062299] [joint_trajectory_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147210.530096132] [joint_trajectory_controller]: Accepted new action goal
+[gazebo-5] [INFO] [1796147216.529515642] [joint_trajectory_controller]: Goal reached, success!
+[gazebo-5] [INFO] [1796147219.756236817] [gripper_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147219.756269086] [gripper_controller]: Accepted new action goal
+[gazebo-5] [INFO] [1796147221.255764500] [gripper_controller]: Goal reached, success!
+[gazebo-5] [INFO] [1796147221.651178049] [joint_trajectory_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147221.651207727] [joint_trajectory_controller]: Accepted new action goal
+[gazebo-5] [INFO] [1796147223.879846572] [joint_trajectory_controller]: Goal reached, success!
+[gazebo-5] [INFO] [1796147223.914761724] [joint_trajectory_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147223.914791421] [joint_trajectory_controller]: Accepted new action goal
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:389] [0m[1;36mAlready detached[0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:389] [0m[1;36mAlready detached[0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:389] [0m[1;36mAlready detached[0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:389] [0m[1;36mAlready detached[0m[1;36m[0m
+[gazebo-5] [INFO] [1796147226.747782269] [joint_trajectory_controller]: Goal reached, success!
+[gazebo-5] [INFO] [1796147226.765750771] [gripper_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147226.765785228] [gripper_controller]: Accepted new action goal
+[gazebo-5] [INFO] [1796147228.763860085] [gripper_controller]: Goal reached, success!
+[gazebo-5] [INFO] [1796147229.471649546] [joint_trajectory_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147229.471680520] [joint_trajectory_controller]: Accepted new action goal
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:343] [0m[1;36mAttaching entity: [0m[1;36m89[0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [Physics.cc:2044] [0m[1;36mCreating detachable joint [[0m[1;36m89[0m[1;36m][0m[1;36m[0m
+[gazebo-5] [INFO] [1796147232.637835476] [joint_trajectory_controller]: Goal reached, success!
+[gazebo-5] [INFO] [1796147234.012291635] [joint_trajectory_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147234.012321593] [joint_trajectory_controller]: Accepted new action goal
+[gazebo-5] [INFO] [1796147235.701814071] [joint_trajectory_controller]: Goal reached, success!
+[gazebo-5] [INFO] [1796147235.726043172] [joint_trajectory_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147235.726064293] [joint_trajectory_controller]: Accepted new action goal
+[gazebo-5] [INFO] [1796147240.702309902] [joint_trajectory_controller]: Goal reached, success!
+[gazebo-5] [INFO] [1796147240.736080854] [gripper_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147240.736126517] [gripper_controller]: Accepted new action goal
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:360] [0m[1;36mRemoving entity: [0m[1;36m89[0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [Physics.cc:2199] [0m[1;36mDetaching joint [[0m[1;36m89[0m[1;36m][0m[1;36m[0m
+[gazebo-5] [INFO] [1796147242.234439005] [gripper_controller]: Goal reached, success!
+[gazebo-5] [INFO] [1796147242.543099535] [joint_trajectory_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147242.543131562] [joint_trajectory_controller]: Accepted new action goal
+[gazebo-5] [INFO] [1796147245.376280110] [joint_trajectory_controller]: Goal reached, success!
+[gazebo-5] [INFO] [1796147246.941051008] [gripper_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147246.941083966] [gripper_controller]: Accepted new action goal
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:389] [0m[1;36mAlready detached[0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:389] [0m[1;36mAlready detached[0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:389] [0m[1;36mAlready detached[0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:389] [0m[1;36mAlready detached[0m[1;36m[0m
+[gazebo-5] [INFO] [1796147248.440280693] [gripper_controller]: Goal reached, success!
+[gazebo-5] [INFO] [1796147248.845593753] [joint_trajectory_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147248.845632203] [joint_trajectory_controller]: Accepted new action goal
+[gazebo-5] [INFO] [1796147250.422298844] [joint_trajectory_controller]: Goal reached, success!
+[gazebo-5] [INFO] [1796147250.459196862] [joint_trajectory_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147250.459224740] [joint_trajectory_controller]: Accepted new action goal
+[gazebo-5] [INFO] [1796147252.792267862] [joint_trajectory_controller]: Goal reached, success!
+[gazebo-5] [INFO] [1796147252.810003910] [gripper_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147252.810035244] [gripper_controller]: Accepted new action goal
+[gazebo-5] [INFO] [1796147254.806357369] [gripper_controller]: Goal reached, success!
+[gazebo-5] [INFO] [1796147255.516580055] [joint_trajectory_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147255.516611214] [joint_trajectory_controller]: Accepted new action goal
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:343] [0m[1;36mAttaching entity: [0m[1;36m90[0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [Physics.cc:2044] [0m[1;36mCreating detachable joint [[0m[1;36m90[0m[1;36m][0m[1;36m[0m
+[gazebo-5] [INFO] [1796147258.186261805] [joint_trajectory_controller]: Goal reached, success!
+[gazebo-5] [INFO] [1796147259.871071414] [joint_trajectory_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147259.871100755] [joint_trajectory_controller]: Accepted new action goal
+[gazebo-5] [INFO] [1796147261.196283721] [joint_trajectory_controller]: Goal reached, success!
+[gazebo-5] [INFO] [1796147261.235203861] [joint_trajectory_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147261.235230983] [joint_trajectory_controller]: Accepted new action goal
+[gazebo-5] [INFO] [1796147263.736301735] [joint_trajectory_controller]: Goal reached, success!
+[gazebo-5] [INFO] [1796147263.786129764] [gripper_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147263.786164410] [gripper_controller]: Accepted new action goal
+[gazebo-5] [INFO] [1796147265.286258271] [gripper_controller]: Goal reached, success!
+[gazebo-5] [INFO] [1796147265.590402258] [joint_trajectory_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147265.590432543] [joint_trajectory_controller]: Accepted new action goal
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:360] [0m[1;36mRemoving entity: [0m[1;36m90[0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [Physics.cc:2199] [0m[1;36mDetaching joint [[0m[1;36m90[0m[1;36m][0m[1;36m[0m
+[gazebo-5] [INFO] [1796147268.090277062] [joint_trajectory_controller]: Goal reached, success!
+[gazebo-5] [INFO] [1796147269.656994835] [gripper_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147269.657041397] [gripper_controller]: Accepted new action goal
+[gazebo-5] [INFO] [1796147271.156323655] [gripper_controller]: Goal reached, success!
+[gazebo-5] [INFO] [1796147271.589523231] [joint_trajectory_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147271.589561788] [joint_trajectory_controller]: Accepted new action goal
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:389] [0m[1;36mAlready detached[0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:389] [0m[1;36mAlready detached[0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:389] [0m[1;36mAlready detached[0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:389] [0m[1;36mAlready detached[0m[1;36m[0m
+[gazebo-5] [INFO] [1796147275.614518970] [joint_trajectory_controller]: Goal reached, success!
+[gazebo-5] [INFO] [1796147275.648522821] [joint_trajectory_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147275.648584613] [joint_trajectory_controller]: Accepted new action goal
+[gazebo-5] [INFO] [1796147278.478489177] [joint_trajectory_controller]: Goal reached, success!
+[gazebo-5] [INFO] [1796147278.499354375] [gripper_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147278.499385030] [gripper_controller]: Accepted new action goal
+[gazebo-5] [INFO] [1796147280.496577370] [gripper_controller]: Goal reached, success!
+[gazebo-5] [INFO] [1796147281.205776770] [joint_trajectory_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147281.205806124] [joint_trajectory_controller]: Accepted new action goal
+[gazebo-5] [INFO] [1796147284.204560753] [joint_trajectory_controller]: Goal reached, success!
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:343] [0m[1;36mAttaching entity: [0m[1;36m91[0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [Physics.cc:2044] [0m[1;36mCreating detachable joint [[0m[1;36m91[0m[1;36m][0m[1;36m[0m
+[gazebo-5] [INFO] [1796147286.418987749] [joint_trajectory_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147286.419017298] [joint_trajectory_controller]: Accepted new action goal
+[gazebo-5] [INFO] [1796147288.366533025] [joint_trajectory_controller]: Goal reached, success!
+[gazebo-5] [INFO] [1796147288.383291727] [joint_trajectory_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147288.383342590] [joint_trajectory_controller]: Accepted new action goal
+[gazebo-5] [INFO] [1796147291.382550553] [joint_trajectory_controller]: Goal reached, success!
+[gazebo-5] [INFO] [1796147291.384861261] [gripper_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147291.384908730] [gripper_controller]: Accepted new action goal
+[gazebo-5] [INFO] [1796147292.884498277] [gripper_controller]: Goal reached, success!
+[gazebo-5] [INFO] [1796147293.190498619] [joint_trajectory_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147293.190528729] [joint_trajectory_controller]: Accepted new action goal
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:360] [0m[1;36mRemoving entity: [0m[1;36m91[0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [Physics.cc:2199] [0m[1;36mDetaching joint [[0m[1;36m91[0m[1;36m][0m[1;36m[0m
+[gazebo-5] [INFO] [1796147296.190508891] [joint_trajectory_controller]: Goal reached, success!
+[gazebo-5] [INFO] [1796147297.753341274] [gripper_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147297.753376292] [gripper_controller]: Accepted new action goal
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:389] [0m[1;36mAlready detached[0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:389] [0m[1;36mAlready detached[0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:389] [0m[1;36mAlready detached[0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:389] [0m[1;36mAlready detached[0m[1;36m[0m
+[gazebo-5] [INFO] [1796147299.252502300] [gripper_controller]: Goal reached, success!
+[gazebo-5] [INFO] [1796147299.669835671] [joint_trajectory_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147299.669879101] [joint_trajectory_controller]: Accepted new action goal
+[gazebo-5] [INFO] [1796147301.464523400] [joint_trajectory_controller]: Goal reached, success!
+[gazebo-5] [INFO] [1796147301.483347190] [joint_trajectory_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147301.483377217] [joint_trajectory_controller]: Accepted new action goal
+[gazebo-5] [INFO] [1796147303.482509409] [joint_trajectory_controller]: Goal reached, success!
+[gazebo-5] [INFO] [1796147303.484370703] [gripper_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147303.484399741] [gripper_controller]: Accepted new action goal
+[gazebo-5] [INFO] [1796147305.480592042] [gripper_controller]: Goal reached, success!
+[gazebo-5] [INFO] [1796147306.191122294] [joint_trajectory_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147306.191153473] [joint_trajectory_controller]: Accepted new action goal
+[gazebo-5] [INFO] [1796147310.920089676] [joint_trajectory_controller]: Goal reached, success!
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:343] [0m[1;36mAttaching entity: [0m[1;36m92[0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [Physics.cc:2044] [0m[1;36mCreating detachable joint [[0m[1;36m92[0m[1;36m][0m[1;36m[0m
+[gazebo-5] [INFO] [1796147313.658630248] [joint_trajectory_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147313.658660272] [joint_trajectory_controller]: Accepted new action goal
+[gazebo-5] [INFO] [1796147315.186077847] [joint_trajectory_controller]: Goal reached, success!
+[gazebo-5] [INFO] [1796147315.222333474] [joint_trajectory_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147315.222361954] [joint_trajectory_controller]: Accepted new action goal
+[gazebo-5] [INFO] [1796147317.890041269] [joint_trajectory_controller]: Goal reached, success!
+[gazebo-5] [INFO] [1796147317.923195230] [gripper_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147317.923271279] [gripper_controller]: Accepted new action goal
+[gazebo-5] [INFO] [1796147319.422046509] [gripper_controller]: Goal reached, success!
+[gazebo-5] [INFO] [1796147319.727552979] [joint_trajectory_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147319.727581470] [joint_trajectory_controller]: Accepted new action goal
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:360] [0m[1;36mRemoving entity: [0m[1;36m92[0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [Physics.cc:2199] [0m[1;36mDetaching joint [[0m[1;36m92[0m[1;36m][0m[1;36m[0m
+[gazebo-5] [INFO] [1796147322.226071627] [joint_trajectory_controller]: Goal reached, success!
+[gazebo-5] [INFO] [1796147325.437483336] [gripper_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147325.437518091] [gripper_controller]: Accepted new action goal
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:389] [0m[1;36mAlready detached[0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:389] [0m[1;36mAlready detached[0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:389] [0m[1;36mAlready detached[0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:389] [0m[1;36mAlready detached[0m[1;36m[0m
+[gazebo-5] [INFO] [1796147326.934057523] [gripper_controller]: Goal reached, success!
+[gazebo-5] [INFO] [1796147327.238598368] [joint_trajectory_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147327.238636088] [joint_trajectory_controller]: Accepted new action goal
+[gazebo-5] [INFO] [1796147333.238156452] [joint_trajectory_controller]: Goal reached, success!
+[gazebo-5] [INFO] [1796147336.542858403] [gripper_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147336.542893239] [gripper_controller]: Accepted new action goal
+[gazebo-5] [INFO] [1796147338.044008171] [gripper_controller]: Goal reached, success!
+[gazebo-5] [INFO] [1796147338.506651224] [joint_trajectory_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147338.506682835] [joint_trajectory_controller]: Accepted new action goal
+[gazebo-5] [INFO] [1796147340.762030949] [joint_trajectory_controller]: Goal reached, success!
+[gazebo-5] [INFO] [1796147340.820969145] [joint_trajectory_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147340.821020967] [joint_trajectory_controller]: Accepted new action goal
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:389] [0m[1;36mAlready detached[0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:389] [0m[1;36mAlready detached[0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:389] [0m[1;36mAlready detached[0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:389] [0m[1;36mAlready detached[0m[1;36m[0m
+[gazebo-5] [INFO] [1796147346.258923377] [joint_trajectory_controller]: Goal reached, success!
+[gazebo-5] [INFO] [1796147346.261009217] [gripper_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147346.261040099] [gripper_controller]: Accepted new action goal
+[gazebo-5] [INFO] [1796147348.258979466] [gripper_controller]: Goal reached, success!
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:343] [0m[1;36mAttaching entity: [0m[1;36m93[0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [Physics.cc:2044] [0m[1;36mCreating detachable joint [[0m[1;36m93[0m[1;36m][0m[1;36m[0m
+[gazebo-5] [INFO] [1796147348.967816571] [joint_trajectory_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147348.967865521] [joint_trajectory_controller]: Accepted new action goal
+[gazebo-5] [INFO] [1796147352.134906291] [joint_trajectory_controller]: Goal reached, success!
+[gazebo-5] [INFO] [1796147353.497371633] [joint_trajectory_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147353.497400501] [joint_trajectory_controller]: Accepted new action goal
+[gazebo-5] [INFO] [1796147355.206930746] [joint_trajectory_controller]: Goal reached, success!
+[gazebo-5] [INFO] [1796147355.261424707] [joint_trajectory_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147355.261455785] [joint_trajectory_controller]: Accepted new action goal
+[gazebo-5] [INFO] [1796147358.096950509] [joint_trajectory_controller]: Goal reached, success!
+[gazebo-5] [INFO] [1796147358.112236883] [gripper_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147358.112265608] [gripper_controller]: Accepted new action goal
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:360] [0m[1;36mRemoving entity: [0m[1;36m93[0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [Physics.cc:2199] [0m[1;36mDetaching joint [[0m[1;36m93[0m[1;36m][0m[1;36m[0m
+[gazebo-5] [INFO] [1796147359.610894042] [gripper_controller]: Goal reached, success!
+[gazebo-5] [INFO] [1796147359.916488126] [joint_trajectory_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147359.916518406] [joint_trajectory_controller]: Accepted new action goal
+[gazebo-5] [INFO] [1796147362.748922537] [joint_trajectory_controller]: Goal reached, success!
+[gazebo-5] [INFO] [1796147364.289611862] [gripper_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147364.289645803] [gripper_controller]: Accepted new action goal
+[gazebo-5] [INFO] [1796147365.788915454] [gripper_controller]: Goal reached, success!
+[gazebo-5] [INFO] [1796147366.193639844] [joint_trajectory_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147366.193670407] [joint_trajectory_controller]: Accepted new action goal
+[gazebo-5] [INFO] [1796147367.788943967] [joint_trajectory_controller]: Goal reached, success!
+[gazebo-5] [INFO] [1796147367.807203395] [joint_trajectory_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147367.807233621] [joint_trajectory_controller]: Accepted new action goal
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:389] [0m[1;36mAlready detached[0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:389] [0m[1;36mAlready detached[0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:389] [0m[1;36mAlready detached[0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:389] [0m[1;36mAlready detached[0m[1;36m[0m
+[gazebo-5] [INFO] [1796147370.306939916] [joint_trajectory_controller]: Goal reached, success!
+[gazebo-5] [INFO] [1796147370.308267904] [gripper_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147370.308299070] [gripper_controller]: Accepted new action goal
+[gazebo-5] [INFO] [1796147372.307136696] [gripper_controller]: Goal reached, success!
+[gazebo-5] [INFO] [1796147373.014837490] [joint_trajectory_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147373.014865401] [joint_trajectory_controller]: Accepted new action goal
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:343] [0m[1;36mAttaching entity: [0m[1;36m94[0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [Physics.cc:2044] [0m[1;36mCreating detachable joint [[0m[1;36m94[0m[1;36m][0m[1;36m[0m
+[gazebo-5] [INFO] [1796147375.682888859] [joint_trajectory_controller]: Goal reached, success!
+[gazebo-5] [INFO] [1796147379.805870273] [joint_trajectory_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147379.805911707] [joint_trajectory_controller]: Accepted new action goal
+[gazebo-5] [INFO] [1796147381.122312453] [joint_trajectory_controller]: Goal reached, success!
+[gazebo-5] [INFO] [1796147381.169323214] [joint_trajectory_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147381.169358770] [joint_trajectory_controller]: Accepted new action goal
+[gazebo-5] [INFO] [1796147383.668284232] [joint_trajectory_controller]: Goal reached, success!
+[gazebo-5] [INFO] [1796147383.670187181] [gripper_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147383.670223295] [gripper_controller]: Accepted new action goal
+[gazebo-5] [INFO] [1796147385.170436997] [gripper_controller]: Goal reached, success!
+[gazebo-5] [INFO] [1796147385.524490571] [joint_trajectory_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147385.524520279] [joint_trajectory_controller]: Accepted new action goal
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:360] [0m[1;36mRemoving entity: [0m[1;36m94[0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [Physics.cc:2199] [0m[1;36mDetaching joint [[0m[1;36m94[0m[1;36m][0m[1;36m[0m
+[gazebo-5] [INFO] [1796147388.024332678] [joint_trajectory_controller]: Goal reached, success!
+[gazebo-5] [INFO] [1796147389.554776559] [gripper_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147389.554808960] [gripper_controller]: Accepted new action goal
+[gazebo-5] [INFO] [1796147391.056265240] [gripper_controller]: Goal reached, success!
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:389] [0m[1;36mAlready detached[0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:389] [0m[1;36mAlready detached[0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:389] [0m[1;36mAlready detached[0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:389] [0m[1;36mAlready detached[0m[1;36m[0m
+[gazebo-5] [INFO] [1796147396.582915123] [joint_trajectory_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147396.582945810] [joint_trajectory_controller]: Accepted new action goal
+[gazebo-5] [INFO] [1796147404.804316790] [joint_trajectory_controller]: Goal reached, success!
+[gazebo-5] [INFO] [1796147404.846933881] [joint_trajectory_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147404.846962606] [joint_trajectory_controller]: Accepted new action goal
+[gazebo-5] [INFO] [1796147407.846334528] [joint_trajectory_controller]: Goal reached, success!
+[gazebo-5] [INFO] [1796147407.847680636] [gripper_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147407.847722373] [gripper_controller]: Accepted new action goal
+[gazebo-5] [INFO] [1796147409.846401674] [gripper_controller]: Goal reached, success!
+[gazebo-5] [INFO] [1796147412.580010892] [joint_trajectory_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147412.580045176] [joint_trajectory_controller]: Accepted new action goal
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:343] [0m[1;36mAttaching entity: [0m[1;36m95[0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [Physics.cc:2044] [0m[1;36mCreating detachable joint [[0m[1;36m95[0m[1;36m][0m[1;36m[0m
+[gazebo-5] [INFO] [1796147415.581576634] [joint_trajectory_controller]: Goal reached, success!
+[gazebo-5] [INFO] [1796147417.688222176] [joint_trajectory_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147417.688252736] [joint_trajectory_controller]: Accepted new action goal
+[gazebo-5] [INFO] [1796147419.607647902] [joint_trajectory_controller]: Goal reached, success!
+[gazebo-5] [INFO] [1796147419.652559379] [joint_trajectory_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147419.652587294] [joint_trajectory_controller]: Accepted new action goal
+[gazebo-5] [INFO] [1796147422.819642833] [joint_trajectory_controller]: Goal reached, success!
+[gazebo-5] [INFO] [1796147422.853332046] [gripper_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147422.853376734] [gripper_controller]: Accepted new action goal
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:360] [0m[1;36mRemoving entity: [0m[1;36m95[0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [Physics.cc:2199] [0m[1;36mDetaching joint [[0m[1;36m95[0m[1;36m][0m[1;36m[0m
+[gazebo-5] [INFO] [1796147424.353704691] [gripper_controller]: Goal reached, success!
+[gazebo-5] [INFO] [1796147424.708061443] [joint_trajectory_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147424.708090330] [joint_trajectory_controller]: Accepted new action goal
+[gazebo-5] [INFO] [1796147427.707680386] [joint_trajectory_controller]: Goal reached, success!
+[gazebo-5] [INFO] [1796147429.256134560] [gripper_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147429.256172021] [gripper_controller]: Accepted new action goal
+[gazebo-5] [INFO] [1796147430.755598657] [gripper_controller]: Goal reached, success!
+[gazebo-5] [INFO] [1796147431.152114064] [joint_trajectory_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147431.152142400] [joint_trajectory_controller]: Accepted new action goal
+[gazebo-5] [INFO] [1796147432.693613448] [joint_trajectory_controller]: Goal reached, success!
+[gazebo-5] [INFO] [1796147432.715895551] [joint_trajectory_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147432.715923528] [joint_trajectory_controller]: Accepted new action goal
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:389] [0m[1;36mAlready detached[0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:389] [0m[1;36mAlready detached[0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:389] [0m[1;36mAlready detached[0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:389] [0m[1;36mAlready detached[0m[1;36m[0m
+[gazebo-5] [INFO] [1796147435.049620998] [joint_trajectory_controller]: Goal reached, success!
+[gazebo-5] [INFO] [1796147435.066818651] [gripper_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147435.066856997] [gripper_controller]: Accepted new action goal
+[gazebo-5] [INFO] [1796147437.065661827] [gripper_controller]: Goal reached, success!
+[gazebo-5] [INFO] [1796147437.773352786] [joint_trajectory_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147437.773382909] [joint_trajectory_controller]: Accepted new action goal
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:343] [0m[1;36mAttaching entity: [0m[1;36m96[0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [Physics.cc:2044] [0m[1;36mCreating detachable joint [[0m[1;36m96[0m[1;36m][0m[1;36m[0m
+[gazebo-5] [INFO] [1796147440.271575347] [joint_trajectory_controller]: Goal reached, success!
+[gazebo-5] [INFO] [1796147442.887015772] [joint_trajectory_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147442.887046466] [joint_trajectory_controller]: Accepted new action goal
+[gazebo-5] [INFO] [1796147444.353615648] [joint_trajectory_controller]: Goal reached, success!
+[gazebo-5] [INFO] [1796147444.400852408] [joint_trajectory_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147444.400886129] [joint_trajectory_controller]: Accepted new action goal
+[gazebo-5] [INFO] [1796147448.914624414] [joint_trajectory_controller]: Goal reached, success!
+[gazebo-5] [INFO] [1796147448.918709249] [gripper_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147448.918736476] [gripper_controller]: Accepted new action goal
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:360] [0m[1;36mRemoving entity: [0m[1;36m96[0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [Physics.cc:2199] [0m[1;36mDetaching joint [[0m[1;36m96[0m[1;36m][0m[1;36m[0m
+[gazebo-5] [INFO] [1796147450.420651099] [gripper_controller]: Goal reached, success!
+[gazebo-5] [INFO] [1796147450.773870474] [joint_trajectory_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147450.773900397] [joint_trajectory_controller]: Accepted new action goal
+[gazebo-5] [INFO] [1796147453.272647473] [joint_trajectory_controller]: Goal reached, success!
+[gazebo-5] [INFO] [1796147456.478064567] [gripper_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147456.478099058] [gripper_controller]: Accepted new action goal
+[gazebo-5] [INFO] [1796147457.978620600] [gripper_controller]: Goal reached, success!
+[gazebo-5] [INFO] [1796147458.329108374] [joint_trajectory_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147458.329141564] [joint_trajectory_controller]: Accepted new action goal
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:389] [0m[1;36mAlready detached[0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:389] [0m[1;36mAlready detached[0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:389] [0m[1;36mAlready detached[0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:389] [0m[1;36mAlready detached[0m[1;36m[0m
+[gazebo-5] [INFO] [1796147464.328657800] [joint_trajectory_controller]: Goal reached, success!
+[gazebo-5] [INFO] [1796147467.576976681] [gripper_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147467.577011402] [gripper_controller]: Accepted new action goal
+[gazebo-5] [INFO] [1796147469.076572132] [gripper_controller]: Goal reached, success!
+[gazebo-5] [INFO] [1796147469.487882061] [joint_trajectory_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147469.487913482] [joint_trajectory_controller]: Accepted new action goal
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:389] [0m[1;36mAlready detached[0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:389] [0m[1;36mAlready detached[0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:389] [0m[1;36mAlready detached[0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:389] [0m[1;36mAlready detached[0m[1;36m[0m
+[gazebo-5] [INFO] [1796147471.744543447] [joint_trajectory_controller]: Goal reached, success!
+[gazebo-5] [INFO] [1796147471.801570597] [joint_trajectory_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147471.801603178] [joint_trajectory_controller]: Accepted new action goal
+[gazebo-5] [INFO] [1796147474.468542508] [joint_trajectory_controller]: Goal reached, success!
+[gazebo-5] [INFO] [1796147474.502544777] [gripper_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147474.502576459] [gripper_controller]: Accepted new action goal
+[gazebo-5] [INFO] [1796147476.502603873] [gripper_controller]: Goal reached, success!
+[gazebo-5] [INFO] [1796147477.209343985] [joint_trajectory_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147477.209373590] [joint_trajectory_controller]: Accepted new action goal
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:343] [0m[1;36mAttaching entity: [0m[1;36m97[0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [Physics.cc:2044] [0m[1;36mCreating detachable joint [[0m[1;36m97[0m[1;36m][0m[1;36m[0m
+[gazebo-5] [INFO] [1796147482.447490468] [joint_trajectory_controller]: Goal reached, success!
+[gazebo-5] [INFO] [1796147483.802603366] [joint_trajectory_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147483.802633237] [joint_trajectory_controller]: Accepted new action goal
+[gazebo-5] [INFO] [1796147485.519488324] [joint_trajectory_controller]: Goal reached, success!
+[gazebo-5] [INFO] [1796147485.567083782] [joint_trajectory_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147485.567115503] [joint_trajectory_controller]: Accepted new action goal
+[gazebo-5] [INFO] [1796147488.399465102] [joint_trajectory_controller]: Goal reached, success!
+[gazebo-5] [INFO] [1796147488.417963707] [gripper_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147488.418006291] [gripper_controller]: Accepted new action goal
+[gazebo-5] [INFO] [1796147489.919508522] [gripper_controller]: Goal reached, success!
+[gazebo-5] [INFO] [1796147490.273216754] [joint_trajectory_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147490.273248358] [joint_trajectory_controller]: Accepted new action goal
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:360] [0m[1;36mRemoving entity: [0m[1;36m97[0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [Physics.cc:2199] [0m[1;36mDetaching joint [[0m[1;36m97[0m[1;36m][0m[1;36m[0m
+[gazebo-5] [INFO] [1796147493.103481959] [joint_trajectory_controller]: Goal reached, success!
+[gazebo-5] [INFO] [1796147494.650079956] [gripper_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147494.650112822] [gripper_controller]: Accepted new action goal
+[gazebo-5] [INFO] [1796147496.149447096] [gripper_controller]: Goal reached, success!
+[gazebo-5] [INFO] [1796147496.543354280] [joint_trajectory_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147496.543382915] [joint_trajectory_controller]: Accepted new action goal
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:389] [0m[1;36mAlready detached[0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:389] [0m[1;36mAlready detached[0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:389] [0m[1;36mAlready detached[0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:389] [0m[1;36mAlready detached[0m[1;36m[0m
+[gazebo-5] [INFO] [1796147498.117467267] [joint_trajectory_controller]: Goal reached, success!
+[gazebo-5] [INFO] [1796147498.157253780] [joint_trajectory_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147498.157285440] [joint_trajectory_controller]: Accepted new action goal
+[gazebo-5] [INFO] [1796147500.487508412] [joint_trajectory_controller]: Goal reached, success!
+[gazebo-5] [INFO] [1796147500.508282726] [gripper_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147500.508314257] [gripper_controller]: Accepted new action goal
+[gazebo-5] [INFO] [1796147502.507616613] [gripper_controller]: Goal reached, success!
+[gazebo-5] [INFO] [1796147503.214584769] [joint_trajectory_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147503.214624440] [joint_trajectory_controller]: Accepted new action goal
+[gazebo-5] [INFO] [1796147505.881491327] [joint_trajectory_controller]: Goal reached, success!
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:343] [0m[1;36mAttaching entity: [0m[1;36m98[0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [Physics.cc:2044] [0m[1;36mCreating detachable joint [[0m[1;36m98[0m[1;36m][0m[1;36m[0m
+[gazebo-5] [INFO] [1796147507.649985992] [joint_trajectory_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147507.650014186] [joint_trajectory_controller]: Accepted new action goal
+[gazebo-5] [INFO] [1796147508.977455629] [joint_trajectory_controller]: Goal reached, success!
+[gazebo-5] [INFO] [1796147509.013693451] [joint_trajectory_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147509.013723163] [joint_trajectory_controller]: Accepted new action goal
+[gazebo-5] [INFO] [1796147511.515467810] [joint_trajectory_controller]: Goal reached, success!
+[gazebo-5] [INFO] [1796147511.564442649] [gripper_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147511.564477376] [gripper_controller]: Accepted new action goal
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:360] [0m[1;36mRemoving entity: [0m[1;36m98[0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [Physics.cc:2199] [0m[1;36mDetaching joint [[0m[1;36m98[0m[1;36m][0m[1;36m[0m
+[gazebo-5] [INFO] [1796147513.065461129] [gripper_controller]: Goal reached, success!
+[gazebo-5] [INFO] [1796147515.517168960] [joint_trajectory_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147515.517211599] [joint_trajectory_controller]: Accepted new action goal
+[gazebo-5] [INFO] [1796147518.017771314] [joint_trajectory_controller]: Goal reached, success!
+[gazebo-5] [INFO] [1796147519.608228917] [gripper_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147519.608268058] [gripper_controller]: Accepted new action goal
+[gazebo-5] [INFO] [1796147521.105696380] [gripper_controller]: Goal reached, success!
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:389] [0m[1;36mAlready detached[0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:389] [0m[1;36mAlready detached[0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:389] [0m[1;36mAlready detached[0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:389] [0m[1;36mAlready detached[0m[1;36m[0m
+[gazebo-5] [INFO] [1796147526.523050541] [joint_trajectory_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147526.523081173] [joint_trajectory_controller]: Accepted new action goal
+[gazebo-5] [INFO] [1796147534.807703461] [joint_trajectory_controller]: Goal reached, success!
+[gazebo-5] [INFO] [1796147534.837960652] [joint_trajectory_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147534.837989984] [joint_trajectory_controller]: Accepted new action goal
+[gazebo-5] [INFO] [1796147537.671739784] [joint_trajectory_controller]: Goal reached, success!
+[gazebo-5] [INFO] [1796147537.688905157] [gripper_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147537.688946582] [gripper_controller]: Accepted new action goal
+[gazebo-5] [INFO] [1796147539.687773015] [gripper_controller]: Goal reached, success!
+[gazebo-5] [INFO] [1796147540.395645332] [joint_trajectory_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147540.395675060] [joint_trajectory_controller]: Accepted new action goal
+[gazebo-5] [INFO] [1796147543.397730485] [joint_trajectory_controller]: Goal reached, success!
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:343] [0m[1;36mAttaching entity: [0m[1;36m99[0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [Physics.cc:2044] [0m[1;36mCreating detachable joint [[0m[1;36m99[0m[1;36m][0m[1;36m[0m
+[gazebo-5] [INFO] [1796147545.490492353] [joint_trajectory_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147545.490523041] [joint_trajectory_controller]: Accepted new action goal
+[gazebo-5] [INFO] [1796147547.397722520] [joint_trajectory_controller]: Goal reached, success!
+[gazebo-5] [INFO] [1796147547.454580829] [joint_trajectory_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147547.454610151] [joint_trajectory_controller]: Accepted new action goal
+[gazebo-5] [INFO] [1796147552.545573015] [joint_trajectory_controller]: Goal reached, success!
+[gazebo-5] [INFO] [1796147552.547214495] [gripper_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147552.547251854] [gripper_controller]: Accepted new action goal
+[gazebo-5] [INFO] [1796147554.045587593] [gripper_controller]: Goal reached, success!
+[gazebo-5] [INFO] [1796147554.351623479] [joint_trajectory_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147554.351653072] [joint_trajectory_controller]: Accepted new action goal
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:360] [0m[1;36mRemoving entity: [0m[1;36m99[0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [Physics.cc:2199] [0m[1;36mDetaching joint [[0m[1;36m99[0m[1;36m][0m[1;36m[0m
+[gazebo-5] [INFO] [1796147557.351547839] [joint_trajectory_controller]: Goal reached, success!
+[gazebo-5] [INFO] [1796147558.888265141] [gripper_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147558.888298488] [gripper_controller]: Accepted new action goal
+[gazebo-5] [INFO] [1796147560.389551779] [gripper_controller]: Goal reached, success!
+[gazebo-5] [INFO] [1796147560.838365635] [joint_trajectory_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147560.838394858] [joint_trajectory_controller]: Accepted new action goal
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:389] [0m[1;36mAlready detached[0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:389] [0m[1;36mAlready detached[0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:389] [0m[1;36mAlready detached[0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:389] [0m[1;36mAlready detached[0m[1;36m[0m
+[gazebo-5] [INFO] [1796147565.685593181] [joint_trajectory_controller]: Goal reached, success!
+[gazebo-5] [INFO] [1796147565.702413354] [joint_trajectory_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147565.702443323] [joint_trajectory_controller]: Accepted new action goal
+[gazebo-5] [INFO] [1796147568.035568527] [joint_trajectory_controller]: Goal reached, success!
+[gazebo-5] [INFO] [1796147568.053251925] [gripper_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147568.053283413] [gripper_controller]: Accepted new action goal
+[gazebo-5] [INFO] [1796147570.049677632] [gripper_controller]: Goal reached, success!
+[gazebo-5] [INFO] [1796147570.759538281] [joint_trajectory_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147570.759569824] [joint_trajectory_controller]: Accepted new action goal
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:343] [0m[1;36mAttaching entity: [0m[1;36m100[0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [Physics.cc:2044] [0m[1;36mCreating detachable joint [[0m[1;36m100[0m[1;36m][0m[1;36m[0m
+[gazebo-5] [INFO] [1796147573.259509937] [joint_trajectory_controller]: Goal reached, success!
+[gazebo-5] [INFO] [1796147575.978057064] [joint_trajectory_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147575.978088193] [joint_trajectory_controller]: Accepted new action goal
+[gazebo-5] [INFO] [1796147577.455574899] [joint_trajectory_controller]: Goal reached, success!
+[gazebo-5] [INFO] [1796147577.491886800] [joint_trajectory_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147577.491916065] [joint_trajectory_controller]: Accepted new action goal
+[gazebo-5] [INFO] [1796147580.161549487] [joint_trajectory_controller]: Goal reached, success!
+[gazebo-5] [INFO] [1796147580.192975704] [gripper_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147580.193022893] [gripper_controller]: Accepted new action goal
+[gazebo-5] [1;36m[Dbg] [DetachableJoint.cc:360] [0m[1;36mRemoving entity: [0m[1;36m100[0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [Physics.cc:2199] [0m[1;36mDetaching joint [[0m[1;36m100[0m[1;36m][0m[1;36m[0m
+[gazebo-5] [INFO] [1796147581.693520089] [gripper_controller]: Goal reached, success!
+[gazebo-5] [INFO] [1796147584.149908982] [joint_trajectory_controller]: Received new action goal
+[gazebo-5] [INFO] [1796147584.149938189] [joint_trajectory_controller]: Accepted new action goal
+[gazebo-5] [INFO] [1796147586.646484146] [joint_trajectory_controller]: Goal reached, success!
+[ERROR] [gazebo-5]: process has died [pid 3971, exit code -15, cmd 'ruby /opt/ros/jazzy/opt/gz_tools_vendor/bin/gz sim  -s -r -v 4 /mnt/c/Proj/robotics/introtorobotics/wt-objects4/research/demo_objects_20261129/runs/v4_scripted_rel/world.sdf --force-version 8'].
+[parameter_bridge-6] [INFO] [1796147594.852115596] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [parameter_bridge-6]: process has finished cleanly [pid 3972]

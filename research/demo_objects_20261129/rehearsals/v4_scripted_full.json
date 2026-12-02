@@ -1,0 +1,675 @@
+[
+ {
+  "case": "all_four_tray",
+  "layout": {
+   "red_block": [
+    0.42,
+    0.12,
+    0.0
+   ],
+   "blue_block": [
+    0.6,
+    0.06,
+    0.0
+   ],
+   "green_block": [
+    0.36,
+    0.28,
+    0.0
+   ],
+   "yellow_block": [
+    0.62,
+    0.28,
+    0.0
+   ]
+  },
+  "reset_ok": true,
+  "steps": [
+   [
+    "pick",
+    "red_block",
+    true,
+    "done",
+    "picked up red_block (lifted 0.158 m with the gripper)"
+   ],
+   [
+    "place",
+    "red_block",
+    "tray",
+    true,
+    "done",
+    "red_block rests on the tray"
+   ],
+   [
+    "pick",
+    "blue_block",
+    true,
+    "done",
+    "picked up blue_block (lifted 0.158 m with the gripper)"
+   ],
+   [
+    "place",
+    "blue_block",
+    "tray",
+    true,
+    "done",
+    "blue_block rests on the tray"
+   ],
+   [
+    "pick",
+    "green_block",
+    true,
+    "done",
+    "picked up green_block (lifted 0.158 m with the gripper)"
+   ],
+   [
+    "place",
+    "green_block",
+    "tray",
+    true,
+    "done",
+    "green_block rests on the tray"
+   ],
+   [
+    "pick",
+    "yellow_block",
+    true,
+    "done",
+    "picked up yellow_block (lifted 0.158 m with the gripper)"
+   ],
+   [
+    "place",
+    "yellow_block",
+    "tray",
+    true,
+    "done",
+    "yellow_block rests on the tray"
+   ]
+  ],
+  "seconds": 108.1,
+  "final": {
+   "red_block": "tray",
+   "blue_block": "tray",
+   "green_block": "tray",
+   "yellow_block": "tray"
+  },
+  "expected": {
+   "red_block": "tray",
+   "blue_block": "tray",
+   "green_block": "tray",
+   "yellow_block": "tray"
+  },
+  "success": true
+ },
+ {
+  "case": "stack_red_on_blue",
+  "layout": {
+   "red_block": [
+    0.42,
+    0.12,
+    0.0
+   ],
+   "blue_block": [
+    0.6,
+    0.06,
+    0.0
+   ],
+   "green_block": [
+    0.36,
+    0.28,
+    0.0
+   ],
+   "yellow_block": [
+    0.62,
+    0.28,
+    0.0
+   ]
+  },
+  "reset_ok": true,
+  "steps": [
+   [
+    "pick",
+    "red_block",
+    true,
+    "done",
+    "picked up red_block (lifted 0.158 m with the gripper)"
+   ],
+   [
+    "place",
+    "red_block",
+    "on_blue_block",
+    true,
+    "done",
+    "red_block rests on top of blue_block"
+   ]
+  ],
+  "seconds": 28.9,
+  "final": {
+   "red_block": "on_blue_block",
+   "blue_block": "table",
+   "green_block": "table",
+   "yellow_block": "table"
+  },
+  "expected": {
+   "red_block": "on_blue_block"
+  },
+  "success": true
+ },
+ {
+  "case": "tower_blue_green_red",
+  "layout": {
+   "red_block": [
+    0.42,
+    0.12,
+    0.0
+   ],
+   "blue_block": [
+    0.6,
+    0.06,
+    0.0
+   ],
+   "green_block": [
+    0.36,
+    0.28,
+    0.0
+   ],
+   "yellow_block": [
+    0.62,
+    0.28,
+    0.0
+   ]
+  },
+  "reset_ok": true,
+  "steps": [
+   [
+    "pick",
+    "green_block",
+    true,
+    "done",
+    "picked up green_block (lifted 0.158 m with the gripper)"
+   ],
+   [
+    "place",
+    "green_block",
+    "on_blue_block",
+    true,
+    "done",
+    "green_block rests on top of blue_block"
+   ],
+   [
+    "pick",
+    "red_block",
+    true,
+    "done",
+    "picked up red_block (lifted 0.158 m with the gripper)"
+   ],
+   [
+    "place",
+    "red_block",
+    "on_green_block",
+    true,
+    "done",
+    "red_block rests on top of green_block"
+   ]
+  ],
+  "seconds": 54.2,
+  "final": {
+   "red_block": "on_green_block",
+   "blue_block": "table",
+   "green_block": "on_blue_block",
+   "yellow_block": "table"
+  },
+  "expected": {
+   "green_block": "on_blue_block",
+   "red_block": "on_green_block"
+  },
+  "success": true
+ },
+ {
+  "case": "red_to_table",
+  "layout": {
+   "red_block": [
+    0.42,
+    0.12,
+    0.0
+   ],
+   "blue_block": [
+    0.6,
+    0.06,
+    0.0
+   ],
+   "green_block": [
+    0.36,
+    0.28,
+    0.0
+   ],
+   "yellow_block": [
+    0.62,
+    0.28,
+    0.0
+   ]
+  },
+  "reset_ok": true,
+  "steps": [
+   [
+    "pick",
+    "red_block",
+    true,
+    "done",
+    "picked up red_block (lifted 0.158 m with the gripper)"
+   ],
+   [
+    "place",
+    "red_block",
+    "table",
+    true,
+    "done",
+    "red_block rests on the table outside the tray"
+   ]
+  ],
+  "seconds": 30.2,
+  "final": {
+   "red_block": "table",
+   "blue_block": "table",
+   "green_block": "table",
+   "yellow_block": "table"
+  },
+  "expected": {
+   "red_block": "table"
+  },
+  "success": true
+ },
+ {
+  "case": "blue_tray_green_on_red_outside",
+  "layout": {
+   "red_block": [
+    0.42,
+    0.12,
+    0.0
+   ],
+   "blue_block": [
+    0.6,
+    0.06,
+    0.0
+   ],
+   "green_block": [
+    0.36,
+    0.28,
+    0.0
+   ],
+   "yellow_block": [
+    0.62,
+    0.28,
+    0.0
+   ]
+  },
+  "reset_ok": true,
+  "steps": [
+   [
+    "pick",
+    "blue_block",
+    true,
+    "done",
+    "picked up blue_block (lifted 0.158 m with the gripper)"
+   ],
+   [
+    "place",
+    "blue_block",
+    "tray",
+    true,
+    "done",
+    "blue_block rests on the tray"
+   ],
+   [
+    "pick",
+    "green_block",
+    true,
+    "done",
+    "picked up green_block (lifted 0.158 m with the gripper)"
+   ],
+   [
+    "place",
+    "green_block",
+    "on_red_block",
+    true,
+    "done",
+    "green_block rests on top of red_block"
+   ]
+  ],
+  "seconds": 63.0,
+  "final": {
+   "red_block": "table",
+   "blue_block": "tray",
+   "green_block": "on_red_block",
+   "yellow_block": "table"
+  },
+  "expected": {
+   "blue_block": "tray",
+   "green_block": "on_red_block"
+  },
+  "success": true
+ },
+ {
+  "case": "stack_in_tray",
+  "layout": {
+   "red_block": [
+    0.42,
+    0.12,
+    0.0
+   ],
+   "blue_block": [
+    0.6,
+    0.06,
+    0.0
+   ],
+   "green_block": [
+    0.36,
+    0.28,
+    0.0
+   ],
+   "yellow_block": [
+    0.62,
+    0.28,
+    0.0
+   ]
+  },
+  "reset_ok": true,
+  "steps": [
+   [
+    "pick",
+    "red_block",
+    true,
+    "done",
+    "picked up red_block (lifted 0.158 m with the gripper)"
+   ],
+   [
+    "place",
+    "red_block",
+    "tray",
+    true,
+    "done",
+    "red_block rests on the tray"
+   ],
+   [
+    "pick",
+    "blue_block",
+    true,
+    "done",
+    "picked up blue_block (lifted 0.158 m with the gripper)"
+   ],
+   [
+    "place",
+    "blue_block",
+    "on_red_block",
+    true,
+    "done",
+    "blue_block rests on top of red_block"
+   ]
+  ],
+  "seconds": 56.2,
+  "final": {
+   "red_block": "tray",
+   "blue_block": "on_red_block",
+   "green_block": "table",
+   "yellow_block": "table"
+  },
+  "expected": {
+   "red_block": "tray",
+   "blue_block": "on_red_block"
+  },
+  "success": true
+ },
+ {
+  "case": "unstack_to_tray",
+  "layout": {
+   "red_block": [
+    0.42,
+    0.12,
+    0.0
+   ],
+   "blue_block": [
+    0.6,
+    0.06,
+    0.0
+   ],
+   "green_block": [
+    0.36,
+    0.28,
+    0.0
+   ],
+   "yellow_block": [
+    0.62,
+    0.28,
+    0.0
+   ]
+  },
+  "reset_ok": true,
+  "steps": [
+   [
+    "pick",
+    "red_block",
+    true,
+    "done",
+    "picked up red_block (lifted 0.158 m with the gripper)"
+   ],
+   [
+    "place",
+    "red_block",
+    "on_blue_block",
+    true,
+    "done",
+    "red_block rests on top of blue_block"
+   ],
+   [
+    "pick",
+    "red_block",
+    true,
+    "done",
+    "picked up red_block (lifted 0.112 m with the gripper)"
+   ],
+   [
+    "place",
+    "red_block",
+    "tray",
+    true,
+    "done",
+    "red_block rests on the tray"
+   ]
+  ],
+  "seconds": 52.9,
+  "final": {
+   "red_block": "tray",
+   "blue_block": "table",
+   "green_block": "table",
+   "yellow_block": "table"
+  },
+  "expected": {
+   "red_block": "tray"
+  },
+  "success": true
+ },
+ {
+  "case": "random_stack_seed5",
+  "layout": {
+   "red_block": [
+    0.547,
+    0.359,
+    -0.271
+   ],
+   "blue_block": [
+    0.355,
+    0.355,
+    0.027
+   ],
+   "green_block": [
+    0.462,
+    0.085,
+    0.075
+   ],
+   "yellow_block": [
+    0.588,
+    0.164,
+    -0.063
+   ]
+  },
+  "reset_ok": true,
+  "steps": [
+   [
+    "pick",
+    "yellow_block",
+    true,
+    "done",
+    "picked up yellow_block (lifted 0.158 m with the gripper)"
+   ],
+   [
+    "place",
+    "yellow_block",
+    "on_green_block",
+    true,
+    "done",
+    "yellow_block rests on top of green_block"
+   ]
+  ],
+  "seconds": 29.6,
+  "final": {
+   "red_block": "table",
+   "blue_block": "table",
+   "green_block": "table",
+   "yellow_block": "on_green_block"
+  },
+  "expected": {
+   "yellow_block": "on_green_block"
+  },
+  "success": true
+ },
+ {
+  "case": "random_four_tray_seed6",
+  "layout": {
+   "red_block": [
+    0.356,
+    0.152,
+    0.197
+   ],
+   "blue_block": [
+    0.459,
+    0.353,
+    -0.204
+   ],
+   "green_block": [
+    0.634,
+    0.321,
+    0.136
+   ],
+   "yellow_block": [
+    0.607,
+    0.161,
+    0.265
+   ]
+  },
+  "reset_ok": true,
+  "steps": [
+   [
+    "pick",
+    "red_block",
+    true,
+    "done",
+    "picked up red_block (lifted 0.158 m with the gripper)"
+   ],
+   [
+    "place",
+    "red_block",
+    "tray",
+    true,
+    "done",
+    "red_block rests on the tray"
+   ],
+   [
+    "pick",
+    "blue_block",
+    true,
+    "done",
+    "picked up blue_block (lifted 0.158 m with the gripper)"
+   ],
+   [
+    "place",
+    "blue_block",
+    "tray",
+    true,
+    "done",
+    "blue_block rests on the tray"
+   ],
+   [
+    "pick",
+    "green_block",
+    true,
+    "done",
+    "picked up green_block (lifted 0.158 m with the gripper)"
+   ],
+   [
+    "place",
+    "green_block",
+    "tray",
+    true,
+    "done",
+    "green_block rests on the tray"
+   ],
+   [
+    "pick",
+    "yellow_block",
+    false,
+    "plan_pre_grasp",
+    "MoveIt could not reach the pre-grasp pose (error_code=99999; equivalent orientation (+180 "
+   ]
+  ],
+  "seconds": 116.4,
+  "final": {
+   "red_block": "tray",
+   "blue_block": "tray",
+   "green_block": "tray",
+   "yellow_block": "table"
+  },
+  "expected": {
+   "red_block": "tray",
+   "blue_block": "tray",
+   "green_block": "tray",
+   "yellow_block": "tray"
+  },
+  "success": false
+ },
+ {
+  "case": "refuse_pick_under_stack",
+  "stack_ok": true,
+  "pick": {
+   "ok": false,
+   "step": "precondition",
+   "detail": "red_block rests on top of blue_block; move red_block first",
+   "evidence": {
+    "block_before": [
+     0.6,
+     0.06,
+     0.0225
+    ]
+   }
+  },
+  "arm_moved": false,
+  "success": true
+ },
+ {
+  "case": "unreachable_red",
+  "reset_ok": true,
+  "pick": {
+   "ok": false,
+   "step": "precondition",
+   "detail": "the block is outside the reachable region (x 0.95, y 0.00)",
+   "evidence": {
+    "block_before": [
+     0.95,
+     0.0,
+     0.0225
+    ]
+   }
+  },
+  "arm_moved": false,
+  "success": true
+ }
+]

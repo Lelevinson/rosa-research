@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/mnt/c/Proj/robotics/introtorobotics/wt-objects4/research/demo_objects_20261129/interactive_demo_objects.py", line 230, in <module>
+    main()
+  File "/mnt/c/Proj/robotics/introtorobotics/wt-objects4/research/demo_objects_20261129/interactive_demo_objects.py", line 93, in main
+    scripted = [l.strip() for l in Path(args.requests_file).read_text(encoding='utf-8').splitlines() if l.strip() and not l.startswith('#')] if args.requests_file else None
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1029, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'm_cpu_check.txt'

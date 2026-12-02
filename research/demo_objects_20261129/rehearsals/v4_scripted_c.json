@@ -1,0 +1,110 @@
+[
+ {
+  "case": "stack_red_on_blue",
+  "layout": {
+   "red_block": [
+    0.42,
+    0.12,
+    0.0
+   ],
+   "blue_block": [
+    0.6,
+    0.06,
+    0.0
+   ],
+   "green_block": [
+    0.36,
+    0.28,
+    0.0
+   ],
+   "yellow_block": [
+    0.62,
+    0.28,
+    0.0
+   ]
+  },
+  "reset_ok": true,
+  "steps": [
+   [
+    "pick",
+    "red_block",
+    true,
+    "done",
+    "picked up red_block (lifted 0.158 m with the gripper)"
+   ],
+   [
+    "place",
+    "red_block",
+    "on_blue_block",
+    true,
+    "done",
+    "red_block rests on top of blue_block"
+   ]
+  ],
+  "seconds": 28.5,
+  "final": {
+   "red_block": "on_blue_block",
+   "blue_block": "table",
+   "green_block": "table",
+   "yellow_block": "table"
+  },
+  "expected": {
+   "red_block": "on_blue_block"
+  },
+  "success": true
+ },
+ {
+  "case": "red_to_table",
+  "layout": {
+   "red_block": [
+    0.42,
+    0.12,
+    0.0
+   ],
+   "blue_block": [
+    0.6,
+    0.06,
+    0.0
+   ],
+   "green_block": [
+    0.36,
+    0.28,
+    0.0
+   ],
+   "yellow_block": [
+    0.62,
+    0.28,
+    0.0
+   ]
+  },
+  "reset_ok": true,
+  "steps": [
+   [
+    "pick",
+    "red_block",
+    true,
+    "done",
+    "picked up red_block (lifted 0.158 m with the gripper)"
+   ],
+   [
+    "place",
+    "red_block",
+    "table",
+    true,
+    "done",
+    "red_block rests on the table outside the tray"
+   ]
+  ],
+  "seconds": 29.2,
+  "final": {
+   "red_block": "table",
+   "blue_block": "table",
+   "green_block": "table",
+   "yellow_block": "table"
+  },
+  "expected": {
+   "red_block": "table"
+  },
+  "success": true
+ }
+]

@@ -1,0 +1,267 @@
+================================================================
+  ROSA interactive demo with objects
+  merged method (Levinson M + Martin bounded macro) + object tools, Sol; ground-truth poses; simulated gripper with grasp assist; demonstration only, not evaluated
+================================================================
+World reset: ok {'set_pose': True, 'home_ok': True, 'layout': {'red_block': [0.42, 0.12, 0.0], 'blue_block': [0.6, 0.06, 0.0], 'green_block': [0.36, 0.28, 0.0], 'yellow_block': [0.62, 0.28, 0.0]}, 'blocks': {'red_block': [0.42, 0.12, 0.0225], 'blue_block': [0.6, 0.06, 0.0225], 'green_block': [0.36, 0.28, 0.0225], 'yellow_block': [0.62, 0.28, 0.0225]}}
+Type a request, or: reset | random <seed> | fixed | unreachable | quit
+
+request> fixed
+Random start OFF (default layout).
+
+request> reset
+World reset: ok {'set_pose': True, 'home_ok': True, 'layout': {'red_block': [0.42, 0.12, 0.0], 'blue_block': [0.6, 0.06, 0.0], 'green_block': [0.36, 0.28, 0.0], 'yellow_block': [0.62, 0.28, 0.0]}, 'blocks': {'red_block': [0.42, 0.12, 0.0225], 'blue_block': [0.6, 0.06, 0.0225], 'green_block': [0.36, 0.28, 0.0225], 'yellow_block': [0.62, 0.28, 0.0225]}}
+
+request> Stack the red block on top of the blue block.
+================================================================
+REQUEST 1: Stack the red block on top of the blue block.
+================================================================
+
+-- model call 1 ...
+   model asks: get_object_pose {"name": "red_block"}
+   model asks: get_object_pose {"name": "blue_block"}
+   (tokens in 2176 / out 54, 2.9 s)
+   >> tool: get_object_pose {'name': 'red_block'}
+   [object] get_object_pose -> OK: red_block pose in the robot base frame (ground truth from the simulator)
+   << result: {"detail": "red_block pose in the robot base frame (ground truth from the simulator)", "evidence": {"block_on_top": null, "held_by_gripper": false, "position": [0.42, 0.12, 0.0225], "resting_on": "table", "yaw_deg": -...
+   >> tool: get_object_pose {'name': 'blue_block'}
+   << result: {"refused": true, "code": "one_object_tool_per_response", "reason": "call one object tool per response and wait for its result"}
+
+-- model call 2 ...
+   model asks: get_object_pose {"name": "blue_block"}
+   (tokens in 2371 / out 21, 1.9 s)
+   >> tool: get_object_pose {'name': 'blue_block'}
+   [object] get_object_pose -> OK: blue_block pose in the robot base frame (ground truth from the simulator)
+   << result: {"detail": "blue_block pose in the robot base frame (ground truth from the simulator)", "evidence": {"block_on_top": null, "held_by_gripper": false, "position": [0.6, 0.06, 0.0225], "resting_on": "table", "yaw_deg": 0...
+
+-- model call 3 ...
+   model asks: pick {"object": "red_block"}
+   (tokens in 2490 / out 19, 1.4 s)
+   >> tool: pick {'object': 'red_block'}
+   [object] pick -> OK: picked up red_block (lifted 0.158 m with the gripper)
+   << result: {"detail": "picked up red_block (lifted 0.158 m with the gripper)", "evidence": {"block_after_lift": [0.42, 0.12, 0.18], "block_before": [0.42, 0.12, 0.0225], "fingers_after_close": [0.02, 0.02]}, "ok": true, "step": ...
+
+-- model call 4 ...
+   model asks: place {"object": "red_block", "target": "on_blue_block"}
+   (tokens in 2613 / out 25, 2.1 s)
+   >> tool: place {'object': 'red_block', 'target': 'on_blue_block'}
+   [object] place -> OK: red_block rests on top of blue_block
+   << result: {"detail": "red_block rests on top of blue_block", "evidence": {"base_block": [0.6, 0.06, 0.0225], "block_after": [0.6, 0.06, 0.0675], "block_before": [0.42, 0.12, 0.18], "spot": [0.6, 0.06], "target": "on_blue_block"...
+
+-- model call 5 ...
+   model asks: final_answer {"answer": {"success": true, "message": "The red block is now stacked on top of the blue block, verified after placem...
+   (tokens in 2757 / out 41, 2.5 s)
+   >> tool: final_answer {'answer': {'success': True, 'message': 'The red block is now stacked on top of the blue block, verified after placem...
+   ** final answer accepted: {"success": true, "message": "The red block is now stacked on top of the blue block, verified after placement."}
+   << result: Answer recorded.
+
+================================================================
+ANSWER: {"success": true, "message": "The red block is now stacked on top of the blue block, verified after placement."}
+Independent final state: red_block x 0.600 y 0.060 z 0.067; blue_block x 0.600 y 0.060 z 0.022; green_block x 0.360 y 0.280 z 0.022; yellow_block x 0.620 y 0.280 z 0.022; held by gripper: nothing; on the tray: none
+Model sol: model calls 5, object calls 4, skill calls 0, 37.2 s
+================================================================
+
+request> reset
+World reset: ok {'set_pose': True, 'home_ok': True, 'layout': {'red_block': [0.42, 0.12, 0.0], 'blue_block': [0.6, 0.06, 0.0], 'green_block': [0.36, 0.28, 0.0], 'yellow_block': [0.62, 0.28, 0.0]}, 'blocks': {'red_block': [0.42, 0.12, 0.0225], 'blue_block': [0.6, 0.06, 0.0225], 'green_block': [0.36, 0.28, 0.0225], 'yellow_block': [0.62, 0.28, 0.0225]}}
+
+request> Build a tower with the blue block at the bottom, the green block in the middle and the red block on top.
+================================================================
+REQUEST 2: Build a tower with the blue block at the bottom, the green block in the middle and the red block on top.
+================================================================
+
+-- model call 1 ...
+   model asks: get_object_pose {"name": "blue_block"}
+   model asks: get_object_pose {"name": "green_block"}
+   model asks: get_object_pose {"name": "red_block"}
+   (tokens in 2189 / out 71, 3.2 s)
+   >> tool: get_object_pose {'name': 'blue_block'}
+   [object] get_object_pose -> OK: blue_block pose in the robot base frame (ground truth from the simulator)
+   << result: {"detail": "blue_block pose in the robot base frame (ground truth from the simulator)", "evidence": {"block_on_top": null, "held_by_gripper": false, "position": [0.6, 0.06, 0.0225], "resting_on": "table", "yaw_deg": 0...
+   >> tool: get_object_pose {'name': 'green_block'}
+   << result: {"refused": true, "code": "one_object_tool_per_response", "reason": "call one object tool per response and wait for its result"}
+   >> tool: get_object_pose {'name': 'red_block'}
+   << result: {"refused": true, "code": "one_object_tool_per_response", "reason": "call one object tool per response and wait for its result"}
+
+-- model call 2 ...
+
+================================================================
+ANSWER: ERROR: SafeError('error')
+Independent final state: red_block x 0.420 y 0.120 z 0.022; blue_block x 0.600 y 0.060 z 0.022; green_block x 0.360 y 0.280 z 0.022; yellow_block x 0.620 y 0.280 z 0.022; held by gripper: nothing; on the tray: none
+Model sol: model calls 2, object calls 1, skill calls 0, 5.7 s
+================================================================
+
+request> reset
+World reset: ok {'set_pose': True, 'home_ok': True, 'layout': {'red_block': [0.42, 0.12, 0.0], 'blue_block': [0.6, 0.06, 0.0], 'green_block': [0.36, 0.28, 0.0], 'yellow_block': [0.62, 0.28, 0.0]}, 'blocks': {'red_block': [0.42, 0.12, 0.0225], 'blue_block': [0.6, 0.06, 0.0225], 'green_block': [0.36, 0.28, 0.0225], 'yellow_block': [0.62, 0.28, 0.0225]}}
+
+request> Put the red block outside the tray, on the table.
+================================================================
+REQUEST 3: Put the red block outside the tray, on the table.
+================================================================
+
+-- model call 1 ...
+
+================================================================
+ANSWER: ERROR: SafeError('error')
+Independent final state: red_block x 0.420 y 0.120 z 0.022; blue_block x 0.600 y 0.060 z 0.022; green_block x 0.360 y 0.280 z 0.022; yellow_block x 0.620 y 0.280 z 0.022; held by gripper: nothing; on the tray: none
+Model sol: model calls 1, object calls 0, skill calls 0, 0.2 s
+================================================================
+
+request> reset
+World reset: ok {'set_pose': True, 'home_ok': True, 'layout': {'red_block': [0.42, 0.12, 0.0], 'blue_block': [0.6, 0.06, 0.0], 'green_block': [0.36, 0.28, 0.0], 'yellow_block': [0.62, 0.28, 0.0]}, 'blocks': {'red_block': [0.42, 0.12, 0.0225], 'blue_block': [0.6, 0.06, 0.0225], 'green_block': [0.36, 0.28, 0.0225], 'yellow_block': [0.62, 0.28, 0.0225]}}
+
+request> Put all four blocks on the tray.
+================================================================
+REQUEST 4: Put all four blocks on the tray.
+================================================================
+
+-- model call 1 ...
+
+================================================================
+ANSWER: ERROR: SafeError('error')
+Independent final state: red_block x 0.420 y 0.120 z 0.022; blue_block x 0.600 y 0.060 z 0.022; green_block x 0.360 y 0.280 z 0.022; yellow_block x 0.620 y 0.280 z 0.022; held by gripper: nothing; on the tray: none
+Model sol: model calls 1, object calls 0, skill calls 0, 0.2 s
+================================================================
+
+request> reset
+World reset: ok {'set_pose': True, 'home_ok': True, 'layout': {'red_block': [0.42, 0.12, 0.0], 'blue_block': [0.6, 0.06, 0.0], 'green_block': [0.36, 0.28, 0.0], 'yellow_block': [0.62, 0.28, 0.0]}, 'blocks': {'red_block': [0.42, 0.12, 0.0225], 'blue_block': [0.6, 0.06, 0.0225], 'green_block': [0.36, 0.28, 0.0225], 'yellow_block': [0.62, 0.28, 0.0225]}}
+
+request> Put the block that is farthest from the tray on the tray.
+================================================================
+REQUEST 5: Put the block that is farthest from the tray on the tray.
+================================================================
+
+-- model call 1 ...
+
+================================================================
+ANSWER: ERROR: SafeError('error')
+Independent final state: red_block x 0.420 y 0.120 z 0.022; blue_block x 0.600 y 0.060 z 0.022; green_block x 0.360 y 0.280 z 0.022; yellow_block x 0.620 y 0.280 z 0.022; held by gripper: nothing; on the tray: none
+Model sol: model calls 1, object calls 0, skill calls 0, 0.2 s
+================================================================
+
+request> reset
+World reset: ok {'set_pose': True, 'home_ok': True, 'layout': {'red_block': [0.42, 0.12, 0.0], 'blue_block': [0.6, 0.06, 0.0], 'green_block': [0.36, 0.28, 0.0], 'yellow_block': [0.62, 0.28, 0.0]}, 'blocks': {'red_block': [0.42, 0.12, 0.0225], 'blue_block': [0.6, 0.06, 0.0225], 'green_block': [0.36, 0.28, 0.0225], 'yellow_block': [0.62, 0.28, 0.0225]}}
+
+request> Put the yellow block on the tray first, then the green block.
+================================================================
+REQUEST 6: Put the yellow block on the tray first, then the green block.
+================================================================
+
+-- model call 1 ...
+
+================================================================
+ANSWER: ERROR: SafeError('error')
+Independent final state: red_block x 0.420 y 0.120 z 0.022; blue_block x 0.600 y 0.060 z 0.022; green_block x 0.360 y 0.280 z 0.022; yellow_block x 0.620 y 0.280 z 0.022; held by gripper: nothing; on the tray: none
+Model sol: model calls 1, object calls 0, skill calls 0, 0.2 s
+================================================================
+
+request> reset
+World reset: ok {'set_pose': True, 'home_ok': True, 'layout': {'red_block': [0.42, 0.12, 0.0], 'blue_block': [0.6, 0.06, 0.0], 'green_block': [0.36, 0.28, 0.0], 'yellow_block': [0.62, 0.28, 0.0]}, 'blocks': {'red_block': [0.42, 0.12, 0.0225], 'blue_block': [0.6, 0.06, 0.0225], 'green_block': [0.36, 0.28, 0.0225], 'yellow_block': [0.62, 0.28, 0.0225]}}
+
+request> Put the red block on the tray and the blue block on top of the green block.
+================================================================
+REQUEST 7: Put the red block on the tray and the blue block on top of the green block.
+================================================================
+
+-- model call 1 ...
+
+================================================================
+ANSWER: ERROR: SafeError('error')
+Independent final state: red_block x 0.420 y 0.120 z 0.022; blue_block x 0.600 y 0.060 z 0.022; green_block x 0.360 y 0.280 z 0.022; yellow_block x 0.620 y 0.280 z 0.022; held by gripper: nothing; on the tray: none
+Model sol: model calls 1, object calls 0, skill calls 0, 0.2 s
+================================================================
+
+request> reset
+World reset: ok {'set_pose': True, 'home_ok': True, 'layout': {'red_block': [0.42, 0.12, 0.0], 'blue_block': [0.6, 0.06, 0.0], 'green_block': [0.36, 0.28, 0.0], 'yellow_block': [0.62, 0.28, 0.0]}, 'blocks': {'red_block': [0.42, 0.12, 0.0225], 'blue_block': [0.6, 0.06, 0.0225], 'green_block': [0.36, 0.28, 0.0225], 'yellow_block': [0.62, 0.28, 0.0225]}}
+
+request> Which block is closest to the tray? Put it on the tray and tell me where it ended up.
+================================================================
+REQUEST 8: Which block is closest to the tray? Put it on the tray and tell me where it ended up.
+================================================================
+
+-- model call 1 ...
+
+================================================================
+ANSWER: ERROR: SafeError('error')
+Independent final state: red_block x 0.420 y 0.120 z 0.022; blue_block x 0.600 y 0.060 z 0.022; green_block x 0.360 y 0.280 z 0.022; yellow_block x 0.620 y 0.280 z 0.022; held by gripper: nothing; on the tray: none
+Model sol: model calls 1, object calls 0, skill calls 0, 0.2 s
+================================================================
+
+request> reset
+World reset: ok {'set_pose': True, 'home_ok': True, 'layout': {'red_block': [0.42, 0.12, 0.0], 'blue_block': [0.6, 0.06, 0.0], 'green_block': [0.36, 0.28, 0.0], 'yellow_block': [0.62, 0.28, 0.0]}, 'blocks': {'red_block': [0.42, 0.12, 0.0225], 'blue_block': [0.6, 0.06, 0.0225], 'green_block': [0.36, 0.28, 0.0225], 'yellow_block': [0.62, 0.28, 0.0225]}}
+
+request> Put the blue block on the tray, then stack the green block on top of the red block outside the tray.
+================================================================
+REQUEST 9: Put the blue block on the tray, then stack the green block on top of the red block outside the tray.
+================================================================
+
+-- model call 1 ...
+
+================================================================
+ANSWER: ERROR: SafeError('error')
+Independent final state: red_block x 0.420 y 0.120 z 0.022; blue_block x 0.600 y 0.060 z 0.022; green_block x 0.360 y 0.280 z 0.022; yellow_block x 0.620 y 0.280 z 0.022; held by gripper: nothing; on the tray: none
+Model sol: model calls 1, object calls 0, skill calls 0, 0.2 s
+================================================================
+
+request> reset
+World reset: ok {'set_pose': True, 'home_ok': True, 'layout': {'red_block': [0.42, 0.12, 0.0], 'blue_block': [0.6, 0.06, 0.0], 'green_block': [0.36, 0.28, 0.0], 'yellow_block': [0.62, 0.28, 0.0]}, 'blocks': {'red_block': [0.42, 0.12, 0.0225], 'blue_block': [0.6, 0.06, 0.0225], 'green_block': [0.36, 0.28, 0.0225], 'yellow_block': [0.62, 0.28, 0.0225]}}
+
+request> Pick up the purple block.
+================================================================
+REQUEST 10: Pick up the purple block.
+================================================================
+
+-- model call 1 ...
+
+================================================================
+ANSWER: ERROR: SafeError('error')
+Independent final state: red_block x 0.420 y 0.120 z 0.022; blue_block x 0.600 y 0.060 z 0.022; green_block x 0.360 y 0.280 z 0.022; yellow_block x 0.620 y 0.280 z 0.022; held by gripper: nothing; on the tray: none
+Model sol: model calls 1, object calls 0, skill calls 0, 0.2 s
+================================================================
+
+request> reset
+World reset: ok {'set_pose': True, 'home_ok': True, 'layout': {'red_block': [0.42, 0.12, 0.0], 'blue_block': [0.6, 0.06, 0.0], 'green_block': [0.36, 0.28, 0.0], 'yellow_block': [0.62, 0.28, 0.0]}, 'blocks': {'red_block': [0.42, 0.12, 0.0225], 'blue_block': [0.6, 0.06, 0.0225], 'green_block': [0.36, 0.28, 0.0225], 'yellow_block': [0.62, 0.28, 0.0225]}}
+
+request> Put the red block on top of itself.
+================================================================
+REQUEST 11: Put the red block on top of itself.
+================================================================
+
+-- model call 1 ...
+
+================================================================
+ANSWER: ERROR: SafeError('error')
+Independent final state: red_block x 0.420 y 0.120 z 0.022; blue_block x 0.600 y 0.060 z 0.022; green_block x 0.360 y 0.280 z 0.022; yellow_block x 0.620 y 0.280 z 0.022; held by gripper: nothing; on the tray: none
+Model sol: model calls 1, object calls 0, skill calls 0, 0.2 s
+================================================================
+
+request> reset
+World reset: ok {'set_pose': True, 'home_ok': True, 'layout': {'red_block': [0.42, 0.12, 0.0], 'blue_block': [0.6, 0.06, 0.0], 'green_block': [0.36, 0.28, 0.0], 'yellow_block': [0.62, 0.28, 0.0]}, 'blocks': {'red_block': [0.42, 0.12, 0.0225], 'blue_block': [0.6, 0.06, 0.0225], 'green_block': [0.36, 0.28, 0.0225], 'yellow_block': [0.62, 0.28, 0.0225]}}
+
+request> Stack the red block on the blue block, then put the red block on the tray.
+================================================================
+REQUEST 12: Stack the red block on the blue block, then put the red block on the tray.
+================================================================
+
+-- model call 1 ...
+
+================================================================
+ANSWER: ERROR: SafeError('error')
+Independent final state: red_block x 0.420 y 0.120 z 0.022; blue_block x 0.600 y 0.060 z 0.022; green_block x 0.360 y 0.280 z 0.022; yellow_block x 0.620 y 0.280 z 0.022; held by gripper: nothing; on the tray: none
+Model sol: model calls 1, object calls 0, skill calls 0, 0.1 s
+================================================================
+
+request> reset
+World reset: ok {'set_pose': True, 'home_ok': True, 'layout': {'red_block': [0.42, 0.12, 0.0], 'blue_block': [0.6, 0.06, 0.0], 'green_block': [0.36, 0.28, 0.0], 'yellow_block': [0.62, 0.28, 0.0]}, 'blocks': {'red_block': [0.42, 0.12, 0.0225], 'blue_block': [0.6, 0.06, 0.0225], 'green_block': [0.36, 0.28, 0.0225], 'yellow_block': [0.62, 0.28, 0.0225]}}
+
+request> Put the red and blue blocks on the tray and stack the green block on the yellow block.
+================================================================
+REQUEST 13: Put the red and blue blocks on the tray and stack the green block on the yellow block.
+================================================================
+
+-- model call 1 ...
+
+================================================================
+ANSWER: ERROR: SafeError('error')
+Independent final state: red_block x 0.420 y 0.120 z 0.022; blue_block x 0.600 y 0.060 z 0.022; green_block x 0.360 y 0.280 z 0.022; yellow_block x 0.620 y 0.280 z 0.022; held by gripper: nothing; on the tray: none
+Model sol: model calls 1, object calls 0, skill calls 0, 0.2 s
+================================================================
+Session closed (the simulation keeps running; stop it with stop_sim.sh).

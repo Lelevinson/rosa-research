@@ -1,0 +1,88 @@
+{
+ "n": 17,
+ "request": "put the blue block into the tray. after you are done, put the red and yellow block on top of it",
+ "status": "COMPLETE",
+ "answer": "{\"description\": \"Successfully placed blue block in tray, then stacked red block on top of blue block, and finally stacked yellow block on top of red block. The final stack is: blue_block (in tray) \\u2192 red_block \\u2192 yellow_block\", \"status\": \"completed\"}",
+ "error": null,
+ "model_calls": 9,
+ "object_calls": [
+  [
+   "get_object_pose",
+   true
+  ],
+  [
+   "get_object_pose",
+   true
+  ],
+  [
+   "get_object_pose",
+   true
+  ],
+  [
+   "place",
+   true
+  ],
+  [
+   "pick",
+   true
+  ],
+  [
+   "place",
+   true
+  ],
+  [
+   "pick",
+   true
+  ],
+  [
+   "place",
+   true
+  ]
+ ],
+ "run_skill_calls": 0,
+ "seconds": 79.7,
+ "final_state": {
+  "blocks_xyz": {
+   "red_block": [
+    0.36,
+    -0.335,
+    0.077
+   ],
+   "blue_block": [
+    0.36,
+    -0.335,
+    0.032
+   ],
+   "green_block": [
+    0.36,
+    0.28,
+    0.022
+   ],
+   "yellow_block": [
+    0.36,
+    -0.335,
+    0.122
+   ]
+  },
+  "tray_xyz": [
+   0.45,
+   -0.28,
+   0.0
+  ],
+  "held": null,
+  "on_tray": {
+   "red_block": true,
+   "blue_block": true,
+   "green_block": false,
+   "yellow_block": true
+  },
+  "joints": {
+   "shoulder_pan_joint": -1.024,
+   "shoulder_lift_joint": -1.509,
+   "elbow_joint": 1.992,
+   "wrist_1_joint": -2.054,
+   "wrist_2_joint": -1.571,
+   "wrist_3_joint": 0.547
+  }
+ }
+}

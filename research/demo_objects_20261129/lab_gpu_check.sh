@@ -17,6 +17,8 @@ for line in apps:
     pid, name, used = [x.strip() for x in line.split(',')]
     if pid in tree or any(i in name for i in ignore):
         continue
+    if int(used) < 1024:   # small idle process (for example an idle model server of someone else): it cannot get in the way of a 7 GB model on a 16 GB GPU; we never touch it
+        continue
     foreign.append({'pid': pid, 'name': name, 'mib': used})
 print(json.dumps({'foreign': foreign, 'gpu_mem_used_mib': mem, 'our_ollama_pids': sorted(tree)[:3]}))
 PY

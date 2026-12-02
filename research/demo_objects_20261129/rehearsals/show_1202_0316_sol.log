@@ -1,0 +1,204 @@
+================================================================
+  ROSA interactive demo with objects
+  merged method (Levinson M + Martin bounded macro) + object tools, Sol; ground-truth poses; simulated gripper with grasp assist; demonstration only, not evaluated
+================================================================
+World reset: ok {'set_pose': True, 'home_ok': True, 'layout': {'red_block': [0.42, 0.12, 0.0], 'blue_block': [0.6, 0.06, 0.0], 'green_block': [0.36, 0.28, 0.0], 'yellow_block': [0.62, 0.28, 0.0]}, 'blocks': {'red_block': [0.42, 0.12, 0.0225], 'blue_block': [0.6, 0.06, 0.0225], 'green_block': [0.36, 0.28, 0.0225], 'yellow_block': [0.62, 0.28, 0.0225]}}
+Type a request, or: reset | random <seed> | fixed | unreachable | quit
+
+request> fixed
+Random start OFF (default layout).
+
+request> reset
+World reset: ok {'set_pose': True, 'home_ok': True, 'layout': {'red_block': [0.42, 0.12, 0.0], 'blue_block': [0.6, 0.06, 0.0], 'green_block': [0.36, 0.28, 0.0], 'yellow_block': [0.62, 0.28, 0.0]}, 'blocks': {'red_block': [0.42, 0.12, 0.0225], 'blue_block': [0.6, 0.06, 0.0225], 'green_block': [0.36, 0.28, 0.0225], 'yellow_block': [0.62, 0.28, 0.0225]}}
+
+request> Stack the red block on top of the blue block.
+================================================================
+REQUEST 1: Stack the red block on top of the blue block.
+================================================================
+
+-- model call 1 ...
+   model asks: get_object_pose {"name": "red_block"}
+   model asks: get_object_pose {"name": "blue_block"}
+   (tokens in 2176 / out 54, 3.1 s)
+   >> tool: get_object_pose {'name': 'red_block'}
+   [object] get_object_pose -> OK: red_block pose in the robot base frame (ground truth from the simulator)
+   << result: {"detail": "red_block pose in the robot base frame (ground truth from the simulator)", "evidence": {"block_on_top": null, "held_by_gripper": false, "position": [0.42, 0.12, 0.0225], "resting_on": "table", "yaw_deg": -...
+   >> tool: get_object_pose {'name': 'blue_block'}
+   << result: {"refused": true, "code": "one_object_tool_per_response", "reason": "call one object tool per response and wait for its result"}
+
+-- model call 2 ...
+   model asks: get_object_pose {"name": "blue_block"}
+   (tokens in 2371 / out 21, 1.8 s)
+   >> tool: get_object_pose {'name': 'blue_block'}
+   [object] get_object_pose -> OK: blue_block pose in the robot base frame (ground truth from the simulator)
+   << result: {"detail": "blue_block pose in the robot base frame (ground truth from the simulator)", "evidence": {"block_on_top": null, "held_by_gripper": false, "position": [0.6, 0.06, 0.0225], "resting_on": "table", "yaw_deg": 0...
+
+-- model call 3 ...
+   model asks: pick {"object": "red_block"}
+   (tokens in 2490 / out 19, 1.7 s)
+   >> tool: pick {'object': 'red_block'}
+   [object] pick -> OK: picked up red_block (lifted 0.158 m with the gripper)
+   << result: {"detail": "picked up red_block (lifted 0.158 m with the gripper)", "evidence": {"block_after_lift": [0.42, 0.12, 0.18], "block_before": [0.42, 0.12, 0.0225], "fingers_after_close": [0.02, 0.02]}, "ok": true, "step": ...
+
+-- model call 4 ...
+   model asks: place {"object": "red_block", "target": "on_blue_block"}
+   (tokens in 2613 / out 25, 2.7 s)
+   >> tool: place {'object': 'red_block', 'target': 'on_blue_block'}
+   [object] place -> OK: red_block rests on top of blue_block
+   << result: {"detail": "red_block rests on top of blue_block", "evidence": {"base_block": [0.6, 0.06, 0.0225], "block_after": [0.6, 0.06, 0.0675], "block_before": [0.42, 0.12, 0.18], "spot": [0.6, 0.06], "target": "on_blue_block"...
+
+-- model call 5 ...
+   model asks: final_answer {"answer": {"success": true, "message": "The red block is now stacked on top of the blue block."}}
+   (tokens in 2757 / out 37, 2.1 s)
+   >> tool: final_answer {'answer': {'success': True, 'message': 'The red block is now stacked on top of the blue block.'}}
+   ** final answer accepted: {"success": true, "message": "The red block is now stacked on top of the blue block."}
+   << result: Answer recorded.
+
+================================================================
+ANSWER: {"success": true, "message": "The red block is now stacked on top of the blue block."}
+Independent final state: red_block x 0.600 y 0.060 z 0.067; blue_block x 0.600 y 0.060 z 0.022; green_block x 0.360 y 0.280 z 0.022; yellow_block x 0.620 y 0.280 z 0.022; held by gripper: nothing; on the tray: none
+Model sol: model calls 5, object calls 4, skill calls 0, 38.1 s
+================================================================
+
+request> reset
+World reset: ok {'set_pose': True, 'home_ok': True, 'layout': {'red_block': [0.42, 0.12, 0.0], 'blue_block': [0.6, 0.06, 0.0], 'green_block': [0.36, 0.28, 0.0], 'yellow_block': [0.62, 0.28, 0.0]}, 'blocks': {'red_block': [0.42, 0.12, 0.0225], 'blue_block': [0.6, 0.06, 0.0225], 'green_block': [0.36, 0.28, 0.0225], 'yellow_block': [0.62, 0.28, 0.0225]}}
+
+request> Put the red block outside the tray, on the table.
+================================================================
+REQUEST 2: Put the red block outside the tray, on the table.
+================================================================
+
+-- model call 1 ...
+   model asks: get_object_pose {"name": "red_block"}
+   (tokens in 2177 / out 21, 2.1 s)
+   >> tool: get_object_pose {'name': 'red_block'}
+   [object] get_object_pose -> OK: red_block pose in the robot base frame (ground truth from the simulator)
+   << result: {"detail": "red_block pose in the robot base frame (ground truth from the simulator)", "evidence": {"block_on_top": null, "held_by_gripper": false, "position": [0.42, 0.12, 0.0225], "resting_on": "table", "yaw_deg": -...
+
+-- model call 2 ...
+   model asks: final_answer {"answer": {"status": "already_satisfied", "message": "The red block is already on the table outside the tray. No mov...
+   (tokens in 2296 / out 43, 2.2 s)
+   >> tool: final_answer {'answer': {'status': 'already_satisfied', 'message': 'The red block is already on the table outside the tray. No mov...
+   ** final answer accepted: {"status": "already_satisfied", "message": "The red block is already on the table outside the tray. No movement was needed."}
+   << result: Answer recorded.
+
+================================================================
+ANSWER: {"status": "already_satisfied", "message": "The red block is already on the table outside the tray. No movement was needed."}
+Independent final state: red_block x 0.420 y 0.120 z 0.022; blue_block x 0.600 y 0.060 z 0.022; green_block x 0.360 y 0.280 z 0.022; yellow_block x 0.620 y 0.280 z 0.022; held by gripper: nothing; on the tray: none
+Model sol: model calls 2, object calls 1, skill calls 0, 5.6 s
+================================================================
+
+request> reset
+World reset: ok {'set_pose': True, 'home_ok': True, 'layout': {'red_block': [0.42, 0.12, 0.0], 'blue_block': [0.6, 0.06, 0.0], 'green_block': [0.36, 0.28, 0.0], 'yellow_block': [0.62, 0.28, 0.0]}, 'blocks': {'red_block': [0.42, 0.12, 0.0225], 'blue_block': [0.6, 0.06, 0.0225], 'green_block': [0.36, 0.28, 0.0225], 'yellow_block': [0.62, 0.28, 0.0225]}}
+
+request> Put all four blocks on the tray.
+================================================================
+REQUEST 3: Put all four blocks on the tray.
+================================================================
+
+-- model call 1 ...
+   model asks: get_object_pose {"name": "red_block"}
+   model asks: get_object_pose {"name": "blue_block"}
+   model asks: get_object_pose {"name": "green_block"}
+   model asks: get_object_pose {"name": "yellow_block"}
+   (tokens in 2173 / out 88, 3.3 s)
+   >> tool: get_object_pose {'name': 'red_block'}
+   [object] get_object_pose -> OK: red_block pose in the robot base frame (ground truth from the simulator)
+   << result: {"detail": "red_block pose in the robot base frame (ground truth from the simulator)", "evidence": {"block_on_top": null, "held_by_gripper": false, "position": [0.42, 0.12, 0.0225], "resting_on": "table", "yaw_deg": -...
+   >> tool: get_object_pose {'name': 'blue_block'}
+   << result: {"refused": true, "code": "one_object_tool_per_response", "reason": "call one object tool per response and wait for its result"}
+   >> tool: get_object_pose {'name': 'green_block'}
+   << result: {"refused": true, "code": "one_object_tool_per_response", "reason": "call one object tool per response and wait for its result"}
+   >> tool: get_object_pose {'name': 'yellow_block'}
+   << result: {"refused": true, "code": "one_object_tool_per_response", "reason": "call one object tool per response and wait for its result"}
+
+-- model call 2 ...
+   model asks: pick {"object": "red_block"}
+   (tokens in 2488 / out 19, 1.7 s)
+   >> tool: pick {'object': 'red_block'}
+   [object] pick -> OK: picked up red_block (lifted 0.158 m with the gripper)
+   << result: {"detail": "picked up red_block (lifted 0.158 m with the gripper)", "evidence": {"block_after_lift": [0.42, 0.12, 0.18], "block_before": [0.42, 0.12, 0.0225], "fingers_after_close": [0.02, 0.02]}, "ok": true, "step": ...
+
+-- model call 3 ...
+   model asks: place {"object": "red_block", "target": "tray"}
+   (tokens in 2611 / out 23, 1.7 s)
+   >> tool: place {'object': 'red_block', 'target': 'tray'}
+   [object] place -> OK: red_block rests on the tray
+   << result: {"detail": "red_block rests on the tray", "evidence": {"block_after": [0.36, -0.335, 0.0325], "block_before": [0.42, 0.12, 0.18], "spot": [0.36, -0.335], "target": "tray", "tray": [0.45, -0.28, 0.0]}, "ok": true, "ste...
+
+-- model call 4 ...
+   model asks: get_object_pose {"name": "blue_block"}
+   (tokens in 2747 / out 21, 1.5 s)
+   >> tool: get_object_pose {'name': 'blue_block'}
+   [object] get_object_pose -> OK: blue_block pose in the robot base frame (ground truth from the simulator)
+   << result: {"detail": "blue_block pose in the robot base frame (ground truth from the simulator)", "evidence": {"block_on_top": null, "held_by_gripper": false, "position": [0.6, 0.06, 0.0225], "resting_on": "table", "yaw_deg": 0...
+
+-- model call 5 ...
+   model asks: pick {"object": "blue_block"}
+   (tokens in 2866 / out 19, 1.7 s)
+   >> tool: pick {'object': 'blue_block'}
+   [object] pick -> OK: picked up blue_block (lifted 0.158 m with the gripper)
+   << result: {"detail": "picked up blue_block (lifted 0.158 m with the gripper)", "evidence": {"block_after_lift": [0.6, 0.06, 0.18], "block_before": [0.6, 0.06, 0.0225], "fingers_after_close": [0.02, 0.02]}, "ok": true, "step": "...
+
+-- model call 6 ...
+   model asks: place {"object": "blue_block", "target": "tray"}
+   (tokens in 2989 / out 23, 1.8 s)
+   >> tool: place {'object': 'blue_block', 'target': 'tray'}
+   [object] place -> OK: blue_block rests on the tray
+   << result: {"detail": "blue_block rests on the tray", "evidence": {"block_after": [0.54, -0.335, 0.0325], "block_before": [0.6, 0.06, 0.18], "spot": [0.54, -0.335], "target": "tray", "tray": [0.45, -0.28, 0.0]}, "ok": true, "ste...
+
+-- model call 7 ...
+   model asks: get_object_pose {"name": "green_block"}
+   (tokens in 3125 / out 21, 2.4 s)
+   >> tool: get_object_pose {'name': 'green_block'}
+   [object] get_object_pose -> OK: green_block pose in the robot base frame (ground truth from the simulator)
+   << result: {"detail": "green_block pose in the robot base frame (ground truth from the simulator)", "evidence": {"block_on_top": null, "held_by_gripper": false, "position": [0.36, 0.28, 0.0225], "resting_on": "table", "yaw_deg":...
+
+-- model call 8 ...
+   model asks: pick {"object": "green_block"}
+   (tokens in 3244 / out 19, 1.7 s)
+   >> tool: pick {'object': 'green_block'}
+   [object] pick -> OK: picked up green_block (lifted 0.158 m with the gripper)
+   << result: {"detail": "picked up green_block (lifted 0.158 m with the gripper)", "evidence": {"block_after_lift": [0.36, 0.28, 0.18], "block_before": [0.36, 0.28, 0.0225], "fingers_after_close": [0.02, 0.02]}, "ok": true, "step"...
+
+-- model call 9 ...
+   model asks: place {"object": "green_block", "target": "tray"}
+   (tokens in 3367 / out 23, 1.9 s)
+   >> tool: place {'object': 'green_block', 'target': 'tray'}
+   [object] place -> OK: green_block rests on the tray
+   << result: {"detail": "green_block rests on the tray", "evidence": {"block_after": [0.36, -0.225, 0.0325], "block_before": [0.36, 0.28, 0.18], "spot": [0.36, -0.225], "target": "tray", "tray": [0.45, -0.28, 0.0]}, "ok": true, "s...
+
+-- model call 10 ...
+   model asks: get_object_pose {"name": "yellow_block"}
+   (tokens in 3503 / out 21, 1.9 s)
+   >> tool: get_object_pose {'name': 'yellow_block'}
+   [object] get_object_pose -> OK: yellow_block pose in the robot base frame (ground truth from the simulator)
+   << result: {"detail": "yellow_block pose in the robot base frame (ground truth from the simulator)", "evidence": {"block_on_top": null, "held_by_gripper": false, "position": [0.62, 0.28, 0.0225], "resting_on": "table", "yaw_deg"...
+
+-- model call 11 ...
+   model asks: pick {"object": "yellow_block"}
+   (tokens in 3622 / out 19, 1.8 s)
+   >> tool: pick {'object': 'yellow_block'}
+   [object] pick -> OK: picked up yellow_block (lifted 0.158 m with the gripper)
+   << result: {"detail": "picked up yellow_block (lifted 0.158 m with the gripper)", "evidence": {"block_after_lift": [0.62, 0.28, 0.18], "block_before": [0.62, 0.28, 0.0225], "fingers_after_close": [0.02, 0.02]}, "ok": true, "step...
+
+-- model call 12 ...
+   model asks: place {"object": "yellow_block", "target": "tray"}
+   (tokens in 3745 / out 23, 1.9 s)
+   >> tool: place {'object': 'yellow_block', 'target': 'tray'}
+   [object] place -> OK: yellow_block rests on the tray
+   << result: {"detail": "yellow_block rests on the tray", "evidence": {"block_after": [0.54, -0.225, 0.0325], "block_before": [0.62, 0.28, 0.18], "spot": [0.54, -0.225], "target": "tray", "tray": [0.45, -0.28, 0.0]}, "ok": true, "...
+
+-- model call 13 ...
+   model asks: final_answer {"answer": {"status": "success", "message": "All four blocks\u2014red, blue, green, and yellow\u2014are verified rest...
+   (tokens in 3881 / out 44, 2.4 s)
+   >> tool: final_answer {'answer': {'status': 'success', 'message': 'All four blocks—red, blue, green, and yellow—are verified resting on the...
+   ** final answer accepted: {"status": "success", "message": "All four blocks\u2014red, blue, green, and yellow\u2014are verified resting on the tray."}
+   << result: Answer recorded.
+
+================================================================
+ANSWER: {"status": "success", "message": "All four blocks\u2014red, blue, green, and yellow\u2014are verified resting on the tray."}
+Independent final state: red_block x 0.360 y -0.335 z 0.032; blue_block x 0.540 y -0.335 z 0.032; green_block x 0.360 y -0.225 z 0.032; yellow_block x 0.540 y -0.225 z 0.032; held by gripper: nothing; on the tray: ['red_block', 'blue_block', 'green_block', 'yellow_block']
+Model sol: model calls 13, object calls 12, skill calls 0, 138.8 s
+================================================================
+Session closed (the simulation keeps running; stop it with stop_sim.sh).

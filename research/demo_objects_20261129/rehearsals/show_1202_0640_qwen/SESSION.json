@@ -1,0 +1,123 @@
+{
+ "label": "merged method (Levinson M + Martin bounded macro) + object tools, Sol; ground-truth poses; simulated gripper with grasp assist; demonstration only, not evaluated",
+ "started": "2026-12-02T06:41:52+0800",
+ "model": "qwen3.5:9b",
+ "endpoint": "http://127.0.0.1:11439",
+ "settings": {
+  "num_ctx": 65536,
+  "num_predict": 4096,
+  "temperature": 0,
+  "seed": 42,
+  "use_mmap": true,
+  "reasoning": false,
+  "max_iterations": 40
+ },
+ "his_commit": "e233cf51389885d0aaffa5453687f57437551764",
+ "requests": [
+  {
+   "n": 1,
+   "request": "Build a tower with the blue block at the bottom, the green block in the middle and the red block on top.",
+   "status": "COMPLETE",
+   "answer": "{\"status\": \"success\", \"tower_configuration\": {\"bottom\": \"blue_block\", \"middle\": \"green_block\", \"top\": \"red_block\"}, \"verification\": \"Tower completed: blue_block on tray, green_block on blue_block, red_block on green_block\"}",
+   "error": null,
+   "model_calls": 13,
+   "object_calls": [
+    [
+     "get_object_pose",
+     true
+    ],
+    [
+     "get_object_pose",
+     true
+    ],
+    [
+     "get_object_pose",
+     true
+    ],
+    [
+     "pick",
+     true
+    ],
+    [
+     "place",
+     true
+    ],
+    [
+     "pick",
+     true
+    ],
+    [
+     "place",
+     true
+    ],
+    [
+     "pick",
+     true
+    ],
+    [
+     "place",
+     true
+    ],
+    [
+     "get_object_pose",
+     true
+    ],
+    [
+     "get_object_pose",
+     true
+    ],
+    [
+     "get_object_pose",
+     true
+    ]
+   ],
+   "run_skill_calls": 0,
+   "seconds": 141.3,
+   "final_state": {
+    "blocks_xyz": {
+     "red_block": [
+      0.36,
+      -0.335,
+      0.122
+     ],
+     "blue_block": [
+      0.36,
+      -0.335,
+      0.032
+     ],
+     "green_block": [
+      0.36,
+      -0.335,
+      0.077
+     ],
+     "yellow_block": [
+      0.62,
+      0.28,
+      0.022
+     ]
+    },
+    "tray_xyz": [
+     0.45,
+     -0.28,
+     0.0
+    ],
+    "held": null,
+    "on_tray": {
+     "red_block": true,
+     "blue_block": true,
+     "green_block": true,
+     "yellow_block": false
+    },
+    "joints": {
+     "shoulder_pan_joint": -3.617,
+     "shoulder_lift_joint": -2.07,
+     "elbow_joint": -1.413,
+     "wrist_1_joint": -4.372,
+     "wrist_2_joint": 4.712,
+     "wrist_3_joint": -2.046
+    }
+   }
+  }
+ ],
+ "ended": "2026-12-02T06:44:48+0800"
+}

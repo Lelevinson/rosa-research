@@ -1,0 +1,88 @@
+{
+ "n": 6,
+ "request": "Put the yellow block on the tray first, then the green block.",
+ "status": "COMPLETE",
+ "answer": "{\"green_block_on_tray\": true, \"status\": \"completed\", \"yellow_block_on_tray\": true}",
+ "error": null,
+ "model_calls": 9,
+ "object_calls": [
+  [
+   "get_object_pose",
+   true
+  ],
+  [
+   "get_object_pose",
+   true
+  ],
+  [
+   "pick",
+   true
+  ],
+  [
+   "place",
+   true
+  ],
+  [
+   "pick",
+   true
+  ],
+  [
+   "place",
+   true
+  ],
+  [
+   "get_object_pose",
+   true
+  ],
+  [
+   "get_object_pose",
+   true
+  ]
+ ],
+ "run_skill_calls": 0,
+ "seconds": 102.2,
+ "final_state": {
+  "blocks_xyz": {
+   "red_block": [
+    0.42,
+    0.12,
+    0.022
+   ],
+   "blue_block": [
+    0.6,
+    0.06,
+    0.022
+   ],
+   "green_block": [
+    0.54,
+    -0.335,
+    0.032
+   ],
+   "yellow_block": [
+    0.36,
+    -0.335,
+    0.032
+   ]
+  },
+  "tray_xyz": [
+   0.45,
+   -0.28,
+   0.0
+  ],
+  "held": null,
+  "on_tray": {
+   "red_block": false,
+   "blue_block": false,
+   "green_block": true,
+   "yellow_block": true
+  },
+  "joints": {
+   "shoulder_pan_joint": 2.798,
+   "shoulder_lift_joint": -1.957,
+   "elbow_joint": -1.582,
+   "wrist_1_joint": -1.174,
+   "wrist_2_joint": 1.571,
+   "wrist_3_joint": 1.227
+  }
+ }
+}

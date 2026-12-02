@@ -1,0 +1,92 @@
+{
+ "n": 7,
+ "request": "Put the red block on the tray and the blue block on top of the green block.",
+ "status": "COMPLETE",
+ "answer": "{\"actions\": [\"placed_red_block_on_tray\", \"placed_blue_block_on_green_block\"], \"status\": \"completed\"}",
+ "error": null,
+ "model_calls": 10,
+ "object_calls": [
+  [
+   "get_object_pose",
+   true
+  ],
+  [
+   "get_object_pose",
+   true
+  ],
+  [
+   "get_object_pose",
+   true
+  ],
+  [
+   "get_object_pose",
+   true
+  ],
+  [
+   "pick",
+   true
+  ],
+  [
+   "place",
+   true
+  ],
+  [
+   "get_object_pose",
+   true
+  ],
+  [
+   "pick",
+   true
+  ],
+  [
+   "place",
+   true
+  ]
+ ],
+ "run_skill_calls": 0,
+ "seconds": 61.4,
+ "final_state": {
+  "blocks_xyz": {
+   "red_block": [
+    0.36,
+    -0.335,
+    0.032
+   ],
+   "blue_block": [
+    0.36,
+    0.28,
+    0.067
+   ],
+   "green_block": [
+    0.36,
+    0.28,
+    0.022
+   ],
+   "yellow_block": [
+    0.62,
+    0.28,
+    0.022
+   ]
+  },
+  "tray_xyz": [
+   0.45,
+   -0.28,
+   0.0
+  ],
+  "held": null,
+  "on_tray": {
+   "red_block": true,
+   "blue_block": false,
+   "green_block": false,
+   "yellow_block": false
+  },
+  "joints": {
+   "shoulder_pan_joint": 0.364,
+   "shoulder_lift_joint": -1.596,
+   "elbow_joint": 2.08,
+   "wrist_1_joint": -2.056,
+   "wrist_2_joint": -1.571,
+   "wrist_3_joint": 1.935
+  }
+ }
+}
