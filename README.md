@@ -16,6 +16,15 @@ This is a student research project. It is **not affiliated with, or endorsed by,
 
 The branch [`rosa-lite`](https://github.com/Lelevinson/rosa-research/tree/rosa-lite) keeps the version that belongs to our report.
 
+## Demo videos
+
+| ROSA-Lite research demo | Robot arm demo |
+|---|---|
+| [![Watch the ROSA-Lite research demo](https://img.youtube.com/vi/hk1-FF1vwhE/hqdefault.jpg)](https://youtu.be/hk1-FF1vwhE) | [![Watch the robot arm demo](https://img.youtube.com/vi/OlloR9GDOB4/hqdefault.jpg)](https://youtu.be/OlloR9GDOB4) |
+| The same task and the same local model with ROSA-Lite, ROSA-tuned and original ROSA, step by step. | A domain-specific version by Marvel Aiken: a simulated robot arm picks up and stacks blocks. |
+
+Both videos are illustrations from simulation. They are not part of the measured results below.
+
 ## The four parts
 
 1. **Short tool menu.** The model sees 12 tools that only read, plus one finish tool, instead of ROSA's 47 tools.
