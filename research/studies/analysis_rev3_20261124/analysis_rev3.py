@@ -165,25 +165,44 @@ def validate(snapshot):
     return problems
 
 
-def validate_outcome_fields(snapshot, Q):
-    """Blocker 2 (Codex pre-look review). Only on the approved `analyze` path, because it compares outcome fields. For every finished cell, the fields the analysis consumes (supported flag,
-    ending class, tokens, request count) in the compact row must equal what the queue's own compaction rule gives for the accepted full row; duplicate full rows must agree with each other.
-    A mismatch blocks the comparison."""
+def with_identity(full):
+    """Legacy full rows (the two cells run before revision 1) carry no model or seed; the queue's own reconcile fills them from the cell id `pool|task|system|model|seed`, and so does this check."""
+    if "model" in full and "seed" in full:
+        return full
+    parts = full["cell_id"].split("|")
+    return dict(full, model=full.get("model", parts[3]), seed=full.get("seed", int(parts[4])))
+
+
+OUTCOME_FIELDS = ("supported", "ending", "input_tokens", "output_tokens", "requests", "exact", "supported_raw", "name_fix_changed")
+
+
+def validate_outcome_fields(snapshot, Q, compaction=None):
+    """Blocker 2 (Codex pre-look review). Only on the approved `analyze` path, because it compares outcome fields. For every finished cell, the fields the analysis consumes in the compact row must equal what
+    the compaction rule that PRODUCED the compact rows gives for the accepted full row; duplicate full rows must agree with each other. A mismatch blocks the comparison.
+    `compaction(full_row, salt) -> compact_row` is that rule. It must be passed when the run's launcher replaced the queue's own compaction: the Stage 1 custody bridge does (it maps its `answer` ending to
+    supported or unsupported and keeps `exact`, `supported_raw` and `name_fix_changed`), and its full rows do not carry the `aborts` and `answer` keys that the queue's default ending rule needs
+    (found on 2026-11-24 when the first version of this check, which always used the queue's default rule, flagged 1,588 of 1,803 rows; only the `ending` field differed). Without `compaction`, the queue's
+    default derivation is used (supported flag, ending class, tokens, requests)."""
     opaque = opaque_factory(snapshot["salt"])
-    consumed = lambda full: dict(supported=bool(full.get("supported_complete")), ending=Q.ending_class(full), input_tokens=full.get("input_tokens"), output_tokens=full.get("output_tokens"),
-                                 requests=full.get("llm_requests"))
+    if compaction is None:
+        derive = lambda full: dict(supported=bool(full.get("supported_complete")), ending=Q.ending_class(full), input_tokens=full.get("input_tokens"), output_tokens=full.get("output_tokens"),
+                                   requests=full.get("llm_requests"))
+    else:
+        derive = lambda full: {k: v for k, v in compaction(with_identity(full), snapshot["salt"]).items() if k in OUTCOME_FIELDS}
     by_id = defaultdict(list)
     for full in snapshot["full_rows"]:
         by_id[full["cell_id"]].append(full)
     compact_of = {r["cell"]: r for r in snapshot["compact"]}
-    bad = 0
+    bad, fields = 0, Counter()
     for cell_id, rows in by_id.items():
-        expected = [consumed(r) for r in rows]
+        expected = [derive(r) for r in rows]
         row = compact_of.get(opaque(cell_id))
-        if row is None or any(e != expected[0] for e in expected) or any(row.get(k) != v for k, v in expected[0].items()):
+        disagree = [k for k, v in expected[0].items() if row is None or row.get(k) != v] + (["duplicate_full_rows"] if any(e != expected[0] for e in expected) else [])
+        if disagree:
             bad += 1
+            fields.update(disagree)
     if bad:
-        raise IntegrityError(f"{bad} compact row(s) disagree with their accepted full row on analysis fields (or duplicate full rows disagree): the comparison is blocked")
+        raise IntegrityError(f"{bad} compact row(s) disagree with their accepted full row on analysis fields {dict(fields)} (or duplicate full rows disagree): the comparison is blocked")
 
 
 def cause_of(cell_id, how, snapshot):
@@ -266,10 +285,10 @@ def load_analyzer():
     return module
 
 
-def compute(snapshot, report, A, primary, baseline, models, draws, seed, Q=None):
+def compute(snapshot, report, A, primary, baseline, models, draws, seed, Q=None, compaction=None):
     """The comparison per group. Needs a validated, analysable report. Returns dict group -> dict(primary=analyzer result, sensitivity=...)."""
     if Q is not None:
-        validate_outcome_fields(snapshot, Q)
+        validate_outcome_fields(snapshot, Q, compaction)
     opaque = opaque_factory(snapshot["salt"])
     internal = report["_internal"]
     states, pairs, excluded = internal["states"], internal["pairs"], internal["excluded"]
@@ -321,6 +340,7 @@ def main(argv=None):
     parser.add_argument("--artifacts")
     parser.add_argument("--compact")
     parser.add_argument("--salt")
+    parser.add_argument("--compaction-from", help="python file defining compact_result(row, salt, base_compact): the launcher's own compaction rule (Stage 1: custodian_stage1_20261121/queue_bridge.py)")
     parser.add_argument("--out")
     parser.add_argument("--draws", type=int, default=10000)
     parser.add_argument("--result-look-approved", action="store_true")
@@ -346,7 +366,14 @@ def main(argv=None):
     if args.command == "check":
         return 0
     try:
-        results = compute(snapshot, report, A, args.primary, args.baseline, models, args.draws, A.DEFAULT_BOOTSTRAP_SEED, Q)
+        compaction = None
+        if args.compaction_from:
+            sys.path.insert(0, str(Path(args.compaction_from).resolve().parent))
+            module_spec = importlib.util.spec_from_file_location("launcher_compaction", args.compaction_from)
+            launcher = importlib.util.module_from_spec(module_spec)
+            module_spec.loader.exec_module(launcher)
+            compaction = lambda row, salt: launcher.compact_result(row, salt, Q.compact)
+        results = compute(snapshot, report, A, args.primary, args.baseline, models, args.draws, A.DEFAULT_BOOTSTRAP_SEED, Q, compaction)
     except IntegrityError as error:
         print(json.dumps(dict(status="integrity_problem", problems=[str(error)])))
         return 2

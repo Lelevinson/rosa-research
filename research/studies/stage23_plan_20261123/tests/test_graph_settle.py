@@ -15,9 +15,11 @@ import graph_settle as g
 
 def test_pattern_separates_cli_from_fixture_nodes():
     assert g.is_transient_cli_node("/_ros2cli_48213")
-    assert g.is_transient_cli_node("/_ros2cli_daemon_0_ab12cd")
+    assert g.is_transient_cli_node("/_ros2cli_daemon_0_0123456789abcdef0123456789abcdef")
     assert not g.is_transient_cli_node("/turtlesim")
     assert not g.is_transient_cli_node("/my_ros2cli_tool")      # name merely contains the text
+    assert not g.is_transient_cli_node("/_ros2cli_controller")
+    assert not g.is_transient_cli_node("/ns/_ros2cli_42")
     assert not g.is_transient_cli_node("/ns/controller_server")
 
 

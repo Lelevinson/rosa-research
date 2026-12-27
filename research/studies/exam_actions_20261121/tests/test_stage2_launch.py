@@ -87,7 +87,7 @@ def test_exam_mode_needs_a_verified_matching_freeze(world):
     with pytest.raises(E.EnvironmentRefused, match="bridge file is not the one"):
         prep(world, verify=lambda: ({}, []))
     write_freeze(world, spec_sha="other")
-    with pytest.raises(E.EnvironmentRefused, match="spec file is not the one"):
+    with pytest.raises(E.EnvironmentRefused, match="spec file is not one of those"):
         prep(world, verify=lambda: ({}, []))
     write_freeze(world)
     env, record = prep(world, verify=lambda: ({}, []))
@@ -218,7 +218,7 @@ def test_freeze_refuses_a_spec_that_is_not_the_generated_exam_spec(tmp_path, cap
     monkeypatch.setattr(FZ, "CUSTODY_BRIDGE", record)
     monkeypatch.setattr(FZ, "untracked_files", lambda: [])
     assert FZ.freeze(SimpleNamespace(spec=str(spec), live_check_record=str(record), timing_record=str(record), approved_by="owner", pool_size=14, skip_tests=True)) == 2
-    assert "not the exam spec produced by stage2_spec.py" in capsys.readouterr().out
+    assert "is not the exam spec produced by stage2_spec.py" in capsys.readouterr().out
 
 
 def test_verify_frozen_and_manifest_problems(tmp_path):
@@ -316,11 +316,12 @@ def test_ollama_state_pins_four_models_and_fails_when_one_is_missing(monkeypatch
         FZ.ollama_state("http://x")
 
 
-def test_freeze_happy_path_writes_a_verifiable_manifest_and_records_inputs(tmp_path, monkeypatch, capsys):
+def test_freeze_happy_path_pins_two_specs_and_records_inputs(tmp_path, monkeypatch, capsys):
     record = tmp_path / "record.md"
     record.write_text("record")
-    spec = tmp_path / "spec.json"
-    spec.write_text(json.dumps(SP.exam_spec(2)))
+    spec3, spec2 = tmp_path / "exam3.json", tmp_path / "exam2.json"
+    spec3.write_text(json.dumps(SP.exam_spec(3)))
+    spec2.write_text(json.dumps(SP.exam_spec(2)))
     bridge = tmp_path / "bridge.py"
     bridge.write_text("# bridge")
     monkeypatch.setattr(FZ, "FILES", ["exam_actions_20261121/claim_counter.py"])
@@ -329,11 +330,159 @@ def test_freeze_happy_path_writes_a_verifiable_manifest_and_records_inputs(tmp_p
     monkeypatch.setattr(FZ, "untracked_files", lambda: [])
     monkeypatch.setattr(FZ, "ollama_state", lambda url=None: dict(version="0.40.17", digests={m: "d" for m in FZ.CORE_MODELS}))
     monkeypatch.setattr(FZ.subprocess, "run", lambda *a, **k: SimpleNamespace(stdout="", returncode=0))
-    args = SimpleNamespace(spec=str(spec), live_check_record=str(record), timing_record=str(record), approved_by="owner", pool_size=14, skip_tests=True, ollama_url=None)
-    assert FZ.freeze(args) == 0 and "FROZEN, verified" in capsys.readouterr().out and "cells expected 336" in capsys.readouterr().out + "cells expected 336"
+    args = SimpleNamespace(spec=[str(spec3), str(spec2)], live_check_record=str(record), timing_record=str(record), approved_by="owner", pool_size=14, skip_tests=True, ollama_url=None, dry_run=False)
+    assert FZ.freeze(args) == 0
     manifest = json.loads((tmp_path / "FREEZE_STAGE2.json").read_text())
-    assert manifest["approved_by"] == "owner" and manifest["cells_expected"] == 336 and manifest["seeds"] == [1, 2]
-    assert manifest["spec_sha256"] == sha(spec) and manifest["custody_bridge_sha256"] == sha(bridge) and manifest["ollama"]["version"] == "0.40.17"
+    assert manifest["approved_by"] == "owner" and manifest["custody_bridge_sha256"] == sha(bridge) and manifest["ollama"]["version"] == "0.40.17"
+    assert [(r["file"], r["seeds"], r["cells_expected"]) for r in manifest["specs"]] == [("exam3.json", [1, 2, 3], 504), ("exam2.json", [1, 2], 336)]
+    assert manifest["spec_sha256s"] == [sha(spec3), sha(spec2)] and manifest["spec_sha256"] == sha(spec3)
     assert FZ.verify_frozen(tmp_path / "FREEZE_STAGE2.json")[1] == []
     bridge.write_text("# changed")
     assert any("custody bridge" in p for p in FZ.verify_frozen(tmp_path / "FREEZE_STAGE2.json")[1])
+
+
+def test_freeze_dry_run_checks_everything_and_writes_nothing(tmp_path, monkeypatch, capsys):
+    record = tmp_path / "record.md"
+    record.write_text("record")
+    spec3 = tmp_path / "exam3.json"
+    spec3.write_text(json.dumps(SP.exam_spec(3)))
+    bridge = tmp_path / "bridge.py"
+    bridge.write_text("# bridge")
+    monkeypatch.setattr(FZ, "FILES", ["exam_actions_20261121/claim_counter.py"])
+    monkeypatch.setattr(FZ, "FROZEN", tmp_path / "FREEZE_STAGE2.json")
+    monkeypatch.setattr(FZ, "CUSTODY_BRIDGE", bridge)
+    monkeypatch.setattr(FZ, "untracked_files", lambda: [])
+    monkeypatch.setattr(FZ, "ollama_state", lambda url=None: dict(version="0.40.17", digests={m: "d" for m in FZ.CORE_MODELS}))
+    monkeypatch.setattr(FZ.subprocess, "run", lambda *a, **k: SimpleNamespace(stdout="", returncode=0))
+    args = SimpleNamespace(spec=[str(spec3)], live_check_record=str(record), timing_record=str(record), approved_by=None, pool_size=14, skip_tests=True, ollama_url=None, dry_run=True)
+    assert FZ.freeze(args) == 0
+    out = capsys.readouterr().out
+    assert "DRY RUN" in out and "504 cells" in out and not (tmp_path / "FREEZE_STAGE2.json").exists()
+    assert FZ.freeze(SimpleNamespace(**dict(vars(args), dry_run=False))) == 2                              # a real freeze still needs the approver
+    assert "--approved-by" in capsys.readouterr().out
+    assert FZ.freeze(SimpleNamespace(**dict(vars(args), spec=[str(spec3), str(spec3)]))) == 2           # the same spec twice is refused
+    assert "given twice" in capsys.readouterr().out
+
+
+def test_two_seed_spec_is_a_prefix_of_the_three_seed_spec(tmp_path, monkeypatch):
+    three = [c["id"] for c in cells_of(SP.exam_spec(3), tmp_path, monkeypatch)]
+    two = [c["id"] for c in cells_of(SP.exam_spec(2), tmp_path, monkeypatch)]
+    assert len(three) == 504 and len(two) == 336 and three[:336] == two                                  # same cells, same order: a late laptop runs a complete prefix
+
+
+def test_exam_mode_accepts_any_pinned_spec_and_refuses_others(world):
+    other = world.tmp / "other.json"
+    other.write_text(json.dumps(SP.exam_spec(1)))
+    two = world.tmp / "two.json"
+    two.write_text(json.dumps(SP.exam_spec(2)))
+    world.freeze.write_text(json.dumps(dict(custody_bridge_sha256=sha(world.bridge), spec_sha256s=[sha(world.spec), sha(two)], spec_sha256=sha(world.spec))))
+    ok = lambda spec_path: E.prepare(world.env, "stage2_x", spec_path, stage1_alive=lambda: False, freeze_file=world.freeze, candidate_file=world.candidate, verify_freeze=lambda: ({}, []))
+    assert ok(world.spec)[1]["bridge"] == "custody" and ok(two)[1]["bridge"] == "custody"
+    with pytest.raises(E.EnvironmentRefused, match="not one of those"):
+        ok(other)
+
+
+
+def test_start_script_forwards_custody_environment_before_the_launcher_line():
+    script = HERE / "start_stage2.sh"
+    env = dict(os.environ, STAGE2_DRY="1", ROSA_ACTION_BRIDGE_FILE="/some dir/bridge.py", ROSA_STAGE2_TASKS_FILE="/x/index.json")
+    env.pop("ROSA_ACTION_CUSTODY_DIR", None)
+    out = subprocess.run(["bash", str(script), "live_check", "s2check_dry", "specs/x.json", "laptop"], capture_output=True, text=True, env=env).stdout
+    lines = out.splitlines()
+    launcher = next(i for i, l in enumerate(lines) if "run_actions_queue.py run" in l)
+    exports = [i for i, l in enumerate(lines) if l.startswith("export ROSA_ACTION") or l.startswith("export ROSA_STAGE2_TASKS")]
+    assert len(exports) == 2 and all(i < launcher for i in exports)                                   # forwarded, and before the launcher runs
+    assert "export ROSA_ACTION_BRIDGE_FILE=/some\\ dir/bridge.py" in out                               # quoted safely
+    assert "ROSA_ACTION_CUSTODY_DIR" not in out                                                        # unset variables are not forwarded
+
+
+# ---------------------------------------------------------------- dated analysis-only freeze revisions
+@pytest.fixture
+def frozen_world(tmp_path, monkeypatch):
+    """A tiny pinned tree: one analysis file (in the revision scope) and one runner file (not in it), a FREEZE_STAGE2.json and a bridge file."""
+    studies = tmp_path / "studies"
+    (studies / "analysis_rev3_20261124").mkdir(parents=True)
+    (studies / "exam_actions_20261121").mkdir(parents=True)
+    analysis, runner = studies / "analysis_rev3_20261124/analysis_rev3.py", studies / "exam_actions_20261121/run_actions.py"
+    analysis.write_text("analysis v1\n")
+    runner.write_text("runner v1\n")
+    bridge = tmp_path / "frozen_world_bridge.py"
+    bridge.write_text("bridge\n")
+    monkeypatch.setattr(FZ, "STUDIES", studies)
+    monkeypatch.setattr(FZ, "FILES", ["analysis_rev3_20261124/analysis_rev3.py", "exam_actions_20261121/run_actions.py"])
+    monkeypatch.setattr(FZ, "REVISION_SCOPE", {"analysis_rev3_20261124/analysis_rev3.py"})
+    monkeypatch.setattr(FZ, "CUSTODY_BRIDGE", bridge)
+    frozen = tmp_path / "FREEZE_STAGE2.json"
+    frozen.write_text(json.dumps(dict(git_head="0" * 40, files={f: FZ.digest(f) for f in FZ.FILES}, custody_bridge_sha256=FZ.custody_bridge_digest())))
+    monkeypatch.setattr(FZ.subprocess, "run", lambda *a, **k: SimpleNamespace(stdout="", returncode=0))      # git: clean tree, no head needed
+    return SimpleNamespace(frozen=frozen, analysis=analysis, runner=runner, tmp=tmp_path)
+
+
+def test_unrevised_change_to_a_pinned_file_fails_verification(frozen_world):
+    assert FZ.verify_frozen(frozen_world.frozen)[1] == []
+    frozen_world.analysis.write_text("analysis v2\n")
+    assert FZ.verify_frozen(frozen_world.frozen)[1] == ["analysis_rev3_20261124/analysis_rev3.py: hash differs"]
+
+
+def test_a_revision_for_an_analysis_file_makes_a_resume_pass(frozen_world):
+    frozen_world.analysis.write_text("analysis v2\n")
+    code, message = FZ.revise("fix the validator", "owner instruction", frozen_path=frozen_world.frozen)
+    assert code == 0 and "VERIFIED (frozen)" in message and (frozen_world.tmp / "FREEZE_STAGE2_REV1.json").exists()
+    assert FZ.verify_frozen(frozen_world.frozen)[1] == []
+    rev = json.loads((frozen_world.tmp / "FREEZE_STAGE2_REV1.json").read_text())
+    assert list(rev["changed_files"]) == ["analysis_rev3_20261124/analysis_rev3.py"] and rev["codex_verification"] is None and rev["pinned_files_unchanged"] == 1
+    frozen_world.analysis.write_text("analysis v3\n")                                                       # a further change needs a further revision
+    assert FZ.verify_frozen(frozen_world.frozen)[1] == ["analysis_rev3_20261124/analysis_rev3.py: hash differs"]
+    assert FZ.revise("second fix", "owner instruction", frozen_path=frozen_world.frozen)[0] == 0 and FZ.verify_frozen(frozen_world.frozen)[1] == []
+
+
+def test_a_revision_can_never_re_pin_a_file_the_experiment_executes(frozen_world):
+    frozen_world.runner.write_text("runner v2\n")
+    code, message = FZ.revise("tempting", "owner instruction", frozen_path=frozen_world.frozen)
+    assert code == 2 and "outside the analysis-only scope" in message and not (frozen_world.tmp / "FREEZE_STAGE2_REV1.json").exists()
+    assert FZ.verify_frozen(frozen_world.frozen)[1] == ["exam_actions_20261121/run_actions.py: hash differs"]
+    forged = dict(revision=1, original_freeze_sha256=sha(frozen_world.frozen), changed_files={"exam_actions_20261121/run_actions.py": {"from": FZ.digest("exam_actions_20261121/run_actions.py"), "to": FZ.digest("exam_actions_20261121/run_actions.py")}})
+    (frozen_world.tmp / "FREEZE_STAGE2_REV1.json").write_text(json.dumps(dict(forged, changed_files={"exam_actions_20261121/run_actions.py": dict(**{"from": json.loads(frozen_world.frozen.read_text())["files"]["exam_actions_20261121/run_actions.py"]}, to=FZ.digest("exam_actions_20261121/run_actions.py"))})))
+    assert any("outside the analysis-only scope" in p for p in FZ.verify_frozen(frozen_world.frozen)[1])         # a hand-written revision is refused by the verifier too
+
+
+def test_a_revision_is_bound_to_its_freeze_file_and_its_chain(frozen_world):
+    frozen_world.analysis.write_text("analysis v2\n")
+    assert FZ.revise("r", "i", frozen_path=frozen_world.frozen)[0] == 0
+    rev_path = frozen_world.tmp / "FREEZE_STAGE2_REV1.json"
+    original = rev_path.read_text()
+    rev_path.write_text(original.replace('"revision": 1', '"revision": 2'))
+    assert any("revision number" in p for p in FZ.verify_frozen(frozen_world.frozen)[1])
+    rev = json.loads(original)
+    rev["original_freeze_sha256"] = "0" * 64
+    rev_path.write_text(json.dumps(rev))
+    assert any("different FREEZE_STAGE2.json" in p for p in FZ.verify_frozen(frozen_world.frozen)[1])
+    rev = json.loads(original)
+    rev["changed_files"]["analysis_rev3_20261124/analysis_rev3.py"]["from"] = "f" * 64
+    rev_path.write_text(json.dumps(rev))
+    assert any("`from` hash" in p for p in FZ.verify_frozen(frozen_world.frozen)[1])
+
+
+def test_revise_refuses_when_nothing_changed_and_supports_a_dry_run(frozen_world):
+    assert FZ.revise("r", "i", frozen_path=frozen_world.frozen)[1].startswith("nothing to revise")
+    frozen_world.analysis.write_text("analysis v2\n")
+    code, message = FZ.revise("r", "i", dry_run=True, frozen_path=frozen_world.frozen)
+    assert code == 0 and message.startswith("DRY RUN") and not (frozen_world.tmp / "FREEZE_STAGE2_REV1.json").exists()
+
+
+def test_launcher_environment_check_accepts_the_revised_freeze_and_refuses_the_unrevised(frozen_world, world):
+    """Exam-mode `stage2_env.prepare` (what every start and every resume goes through) with the revision-aware verifier."""
+    write_freeze(world)
+    verify = lambda: FZ.verify_frozen(frozen_world.frozen)
+    frozen_world.analysis.write_text("analysis v2\n")
+    with pytest.raises(E.EnvironmentRefused, match="does not verify"):
+        prep(world, verify=verify)                                                                          # an unrevised change blocks the start or resume
+    assert FZ.revise("r", "i", frozen_path=frozen_world.frozen)[0] == 0
+    env, record = prep(world, verify=verify)
+    assert record["bridge"] == "custody" and env["ROS_DOMAIN_ID"] == "220"                                  # the revised freeze passes
+
+
+def test_the_real_committed_tree_verifies_with_its_revisions():
+    """The guard that matters: a resume of the running laptop job verifies against the real freeze and the real revisions."""
+    manifest, problems = FZ.verify_frozen()
+    assert manifest is not None and problems == [], problems

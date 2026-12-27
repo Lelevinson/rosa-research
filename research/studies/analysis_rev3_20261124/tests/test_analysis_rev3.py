@@ -277,3 +277,49 @@ def test_denominator_guard_blocks_when_the_analyzer_pairs_fewer_than_the_plan(tm
             return A.analyse(rows[2:], *args)
     with pytest.raises(R.IntegrityError, match="plan gives"):
         R.compute(snap, report, ShortAnalyzer, "EX-M", "E1", MODELS, 100, 1, Q)
+
+
+def test_launcher_compaction_rule_is_used_when_given(tmp_path):
+    """The Stage 1 custody bridge case: full rows carry ending "answer" and no aborts/answer keys; the launcher's compaction maps it to supported/unsupported. The default derivation would flag
+    every such row; the launcher's own rule checks them correctly and still catches a real disagreement."""
+    snap = snapshot(tmp_path)
+    for f in snap["full_rows"]:
+        f.pop("aborts"); f.pop("answer"); f["ending"] = "answer"
+    report = R.assess(snap, "tier1", "EX-M", "E1", MODELS, 0)
+    with pytest.raises(R.IntegrityError, match="'ending'"):
+        R.compute(snap, report, A, "EX-M", "E1", MODELS, 100, 1, Q)                                 # the default rule cannot read these rows (the 2026-11-24 finding)
+    def launcher_compaction(full, salt):
+        ending = "supported" if full["supported_complete"] else "unsupported"
+        return dict(supported=bool(full["supported_complete"]), ending=ending, input_tokens=full["input_tokens"], output_tokens=full["output_tokens"], requests=full["llm_requests"])
+    R.compute(snap, report, A, "EX-M", "E1", MODELS, 100, 1, Q, launcher_compaction)                # passes
+    index = next(i for i, r in enumerate(snap["compact"]) if r["system"] == "EX-M")
+    snap["compact"][index] = dict(snap["compact"][index], ending="unsupported", supported=False)    # a genuine disagreement is still blocked
+    with pytest.raises(R.IntegrityError, match="disagree"):
+        R.compute(snap, report, A, "EX-M", "E1", MODELS, 100, 1, Q, launcher_compaction)
+
+
+def test_launcher_compaction_also_checks_the_name_fix_fields(tmp_path):
+    snap = snapshot(tmp_path)
+    for f in snap["full_rows"]:
+        f["supported_raw"], f["name_fix_changed"] = f["supported_complete"], False
+    report = R.assess(snap, "tier1", "EX-M", "E1", MODELS, 0)
+    rule = lambda full, salt: dict(supported=bool(full["supported_complete"]), ending="supported" if full["supported_complete"] else "unsupported", input_tokens=full["input_tokens"],
+                                   output_tokens=full["output_tokens"], requests=full["llm_requests"], supported_raw=full["supported_raw"], name_fix_changed=full["name_fix_changed"])
+    with pytest.raises(R.IntegrityError, match="supported_raw"):
+        R.compute(snap, report, A, "EX-M", "E1", MODELS, 100, 1, Q, rule)                           # compact rows lack the name-fix fields: reported as disagreement
+
+
+def test_legacy_full_rows_without_model_and_seed_get_them_from_the_cell_id(tmp_path):
+    snap = snapshot(tmp_path)
+    for f in snap["full_rows"]:
+        f.pop("aborts"); f.pop("answer"); f["ending"] = "answer"
+    legacy = snap["full_rows"][0]
+    expected_model = legacy["cell_id"].split("|")[3]
+    assert "model" not in legacy and R.with_identity(legacy)["model"] == expected_model and R.with_identity(legacy)["seed"] == int(legacy["cell_id"].split("|")[4])
+    seen = []
+    def rule(full, salt):
+        seen.append((full["model"], full["seed"]))                                                 # the rule needs both, as queue_core.compact does
+        return dict(supported=bool(full["supported_complete"]), ending="supported" if full["supported_complete"] else "unsupported", input_tokens=full["input_tokens"],
+                    output_tokens=full["output_tokens"], requests=full["llm_requests"])
+    R.validate_outcome_fields(snap, Q, rule)
+    assert len(seen) == len(snap["full_rows"])

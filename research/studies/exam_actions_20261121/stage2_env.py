@@ -100,8 +100,9 @@ def prepare(environ, run_name, spec_path=None, *, stage1_alive=stage1_runner_ali
             raise EnvironmentRefused("the Stage 2 freeze does not verify: " + "; ".join(verified[1][:3]))
         if frozen.get("custody_bridge_sha256") != bridge_sha:
             raise EnvironmentRefused("the bridge file is not the one recorded in FREEZE_STAGE2.json")
-        if spec_path is None or frozen.get("spec_sha256") != sha256_file(spec_path):
-            raise EnvironmentRefused("the spec file is not the one recorded in FREEZE_STAGE2.json")
+        allowed = frozen.get("spec_sha256s") or [frozen.get("spec_sha256")]       # several specs may be pinned (3 seeds; a 2-seed prefix for a late laptop)
+        if spec_path is None or sha256_file(spec_path) not in allowed:
+            raise EnvironmentRefused("the spec file is not one of those recorded in FREEZE_STAGE2.json")
     env["ROS_HOME"] = str(private_dir(Path(custody) / "ros-home"))
     env["ROS_LOG_DIR"] = str(private_dir(Path(custody) / "ros-logs"))
     return env, dict(record, bridge="custody", bridge_sha256=bridge_sha, custody_dir=custody, ros_home=env["ROS_HOME"])

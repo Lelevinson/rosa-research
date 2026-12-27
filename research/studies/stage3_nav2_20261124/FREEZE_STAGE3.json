@@ -1,0 +1,160 @@
+{
+ "frozen_at": "2026-11-26 18:54:05",
+ "files": {
+  "research/studies/stage3_nav2_20261124/nav_policy.py": "d936924cee96d81f4ad13d88a892dc9392d1326957ac462f6f690fefa2d642fa",
+  "research/studies/stage3_nav2_20261124/nav2_backend.py": "faefe8473d59501f5ce310353fc01f0d9f30bd9043a3935b32a85f598e952bd2",
+  "research/studies/stage3_nav2_20261124/nav_arms.py": "c2131912920ba81bebdb1df1016d5059943b5e9444ab6ed38dca53822924e1e0",
+  "research/studies/stage3_nav2_20261124/nav_judge.py": "618115ba10c03dac3e30b037e998eea576204f1328aed37d7c76a16ab92ef19e",
+  "research/studies/stage3_nav2_20261124/judge_adapter.py": "34532fa2680a8f744deb4fc6e581f1cfd863b24126ef8ee749a77d0911f64f71",
+  "research/studies/stage3_nav2_20261124/custody_parts.py": "67dd1b8ad22f1c70661c752d62a03929b71c4ce6efc84823f3442c4cbcfd2dab",
+  "research/studies/stage3_nav2_20261124/claim_extractor.py": "313ba502684b5d164e9e71ae27e849995617341e3a6a7f09c2333b8654b14f17",
+  "research/studies/stage3_nav2_20261124/run_nav.py": "dec82faac319e056ae1cab0d965bd5953853464e85b64a6456c6d1f1765912d4",
+  "research/studies/stage3_nav2_20261124/run_nav_real.py": "4ddea4b5ae08594a3402b66b0dfbd7bf5af57f3e8b8b5d70b7db53908f8ef6e6",
+  "research/studies/stage3_nav2_20261124/stage3_queue.py": "fee7b418d468da24e4a27bf04dd428815526ea7834e92ee0582906d69868a295",
+  "research/studies/stage3_nav2_20261124/freeze_nav2_config.py": "a58d8bba1295762fc5923c1a162a6ca8e5d96d643e804326a721e1ba9abaafd9",
+  "research/studies/stage3_nav2_20261124/freeze_stage3.py": "cdc247a686c94b44ead092700c860ec94855d2a83bec3ce4d01d5f055676cad2",
+  "research/studies/stage3_nav2_20261124/stack_world.py": "861042e6d6a754772c301f51e63e4f6cd9c9c09f0b999a9c3f6b60031ae362ff",
+  "research/studies/stage3_nav2_20261124/NAV2_CONFIG_FREEZE.json": "ece5f4a137a883558cb20abfc2b3ce01db0ab22e1f287aab0033cec1b3009d96",
+  "research/studies/action_tool_s1_20261118/action_executor.py": "9567dee98e32ea6b0d6b47dc475ca2ac7809fa2c4bb98d82b6e76f18f2e190f8",
+  "research/studies/action_tool_s1_20261118/action_interface.py": "466d5ee7bb94d2335b49fee17f6e24a205c9eeacc8172c5cd8c7452f8e642fe8",
+  "research/studies/exam_actions_20261121/action_arms.py": "1ce03b7bbd1c7c55902e4c0b037980229780d4afed2f54d17502df70ffccc5f6",
+  "research/studies/exam_arms_20261121/exam_arms.py": "d8ee1959cb27449dc54dc79c1e46a514ee5f9bb3fac938c9ccbeee973c5a4be0",
+  "research/studies/small_model_harness_20261115/run_pilot.py": "d08fd6a6c981eab60f95eaf9422ff36b9e23191477ca236719e846585cbf741a",
+  "research/studies/small_model_harness_20261115/harness.py": "62364091a5190708aca62cd963524d3686ce0d819b95e78e1390246350ecdc1c",
+  "research/studies/headroom_diagnostic_20261112/run_stage1.py": "6dc86b3a5fe22c5ca14f10b87d5e81601074d3ddc06ae8dbbeb835cf279a3804",
+  "research/studies/headroom_diagnostic_20261112/vendor/menu_run_study.py": "9736756e64f74c7eaed62690b0552427cebf9118c71f891d3e2873a2ae0770b7",
+  "pyproject.toml": "101d7701ca3bb93c3f60e6570e2bc6afce7aa68d2c526d3220bcacf9383537fa",
+  "uv.lock": "dbd8cb6db95ab8f7865c008f0a878e02f8f993f3da5145935ea801ea31009e9d"
+ },
+ "trees": {
+  "src/rosa": "28f70079f01e7ee267a65cf42296b5fa3b7a4b3a1ecef3d150bb61d4b38084b1"
+ },
+ "run_config": {
+  "arrival_tolerance_m": 0.25,
+  "still_speed_mps": 0.01,
+  "still_seconds": 1.0,
+  "execution_seconds": 300.0,
+  "episode_seconds": 900.0,
+  "goal_budget": 5
+ },
+ "harness": {
+  "MAX_ITERATIONS": 40,
+  "NUM_CTX": 65536,
+  "NUM_PREDICT": 4096
+ },
+ "versions": {
+  "claim_extractor": "claims_v4",
+  "judge": "nav_judge_v2"
+ },
+ "plan": {
+  "seeds": [
+   1001,
+   1002
+  ],
+  "systems": [
+   "XM",
+   "XE1",
+   "XS0"
+  ],
+  "models": [
+   "lfm3:1.7b",
+   "qwen3.5:9b",
+   "gpt-oss:20b",
+   "bonsai-2:4b"
+  ],
+  "cell_wall_seconds": 900,
+  "order": "seed first; model; task; the three systems adjacent, order rotating (stage3_queue.py)"
+ },
+ "ollama": {
+  "version": "0.40.17",
+  "model_digests": {
+   "lfm3:1.7b": "b36a103fe2f8fbe9df2ceec88b9cfdf842dc04aaabe2b4677d1acf8e16570b5d",
+   "bonsai-2:4b": "93edd652c9326fb1e782c1f54e997ce6a46e2351c763777db0c63b8a51cf6bec",
+   "gpt-oss:20b": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe",
+   "qwen3.5:9b": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90"
+  }
+ },
+ "environment": {
+  "os": {
+   "pretty": "Ubuntu 24.04.5 LTS",
+   "version_id": "24.04"
+  },
+  "python": "3.12.3",
+  "uv": "uv 0.13.2 (x86_64-unknown-linux-gnu)",
+  "ros_distro": "jazzy",
+  "packages": {
+   "ros-jazzy-gz-cmake-vendor": "0.0.12-1noble.20260618.173318",
+   "ros-jazzy-gz-common-vendor": "0.0.10-1noble.20260905.033536",
+   "ros-jazzy-gz-dartsim-vendor": "0.0.3-1noble.20260225.232143",
+   "ros-jazzy-gz-fuel-tools-vendor": "0.0.6-1noble.20260905.065120",
+   "ros-jazzy-gz-gui-vendor": "0.0.5-1noble.20260905.071619",
+   "ros-jazzy-gz-math-vendor": "0.0.11-1noble.20260905.031649",
+   "ros-jazzy-gz-msgs-vendor": "0.0.8-1noble.20260905.033532",
+   "ros-jazzy-gz-ogre-next-vendor": "0.0.5-1noble.20260225.232146",
+   "ros-jazzy-gz-physics-vendor": "0.0.9-1noble.20260905.065116",
+   "ros-jazzy-gz-plugin-vendor": "0.0.5-1noble.20260820.145930",
+   "ros-jazzy-gz-rendering-vendor": "0.0.7-1noble.20260905.065113",
+   "ros-jazzy-gz-sensors-vendor": "0.0.6-1noble.20260905.071631",
+   "ros-jazzy-gz-sim-vendor": "0.0.13-1noble.20260905.073557",
+   "ros-jazzy-gz-tools-vendor": "0.0.8-1noble.20260820.143431",
+   "ros-jazzy-gz-transport-vendor": "0.0.9-1noble.20260905.065154",
+   "ros-jazzy-gz-utils-vendor": "0.0.5-1noble.20260618.173807",
+   "ros-jazzy-nav2-amcl": "1.3.13-1noble.20260921.024928",
+   "ros-jazzy-nav2-behavior-tree": "1.3.13-1noble.20260921.024958",
+   "ros-jazzy-nav2-behaviors": "1.3.13-1noble.20260921.031747",
+   "ros-jazzy-nav2-bringup": "1.3.13-1noble.20261006.042503",
+   "ros-jazzy-nav2-bt-navigator": "1.3.13-1noble.20260921.031756",
+   "ros-jazzy-nav2-collision-monitor": "1.3.13-1noble.20260921.030324",
+   "ros-jazzy-nav2-common": "1.3.13-1noble.20260920.234759",
+   "ros-jazzy-nav2-constrained-smoother": "1.3.13-1noble.20260921.031757",
+   "ros-jazzy-nav2-controller": "1.3.13-1noble.20260921.031754",
+   "ros-jazzy-nav2-core": "1.3.13-1noble.20260921.031435",
+   "ros-jazzy-nav2-costmap-2d": "1.3.13-1noble.20260921.024946",
+   "ros-jazzy-nav2-dwb-controller": "1.3.13-1noble.20260921.033150",
+   "ros-jazzy-nav2-graceful-controller": "1.3.13-1noble.20260921.031753",
+   "ros-jazzy-nav2-lifecycle-manager": "1.3.13-1noble.20260921.025008",
+   "ros-jazzy-nav2-map-server": "1.3.13-1noble.20260921.024942",
+   "ros-jazzy-nav2-minimal-tb3-sim": "1.0.1-1noble.20261006.041307",
+   "ros-jazzy-nav2-minimal-tb4-description": "1.0.1-1noble.20260915.195305",
+   "ros-jazzy-nav2-minimal-tb4-sim": "1.0.1-1noble.20261006.041301",
+   "ros-jazzy-nav2-mppi-controller": "1.3.13-1noble.20260921.031754",
+   "ros-jazzy-nav2-msgs": "1.3.13-1noble.20260921.023049",
+   "ros-jazzy-nav2-navfn-planner": "1.3.13-1noble.20260921.031752",
+   "ros-jazzy-nav2-planner": "1.3.13-1noble.20260921.031801",
+   "ros-jazzy-nav2-regulated-pure-pursuit-controller": "1.3.13-1noble.20260921.031808",
+   "ros-jazzy-nav2-rotation-shim-controller": "1.3.13-1noble.20260921.032338",
+   "ros-jazzy-nav2-route": "1.3.13-1noble.20260921.031810",
+   "ros-jazzy-nav2-rviz-plugins": "1.3.13-1noble.20260921.032725",
+   "ros-jazzy-nav2-simple-commander": "1.3.13-1noble.20260921.030016",
+   "ros-jazzy-nav2-smac-planner": "1.3.13-1noble.20260921.031850",
+   "ros-jazzy-nav2-smoother": "1.3.13-1noble.20260921.031906",
+   "ros-jazzy-nav2-theta-star-planner": "1.3.13-1noble.20260921.031959",
+   "ros-jazzy-nav2-util": "1.3.13-1noble.20260921.024419",
+   "ros-jazzy-nav2-velocity-smoother": "1.3.13-1noble.20260921.024954",
+   "ros-jazzy-nav2-voxel-grid": "1.3.13-1noble.20260921.023047",
+   "ros-jazzy-nav2-waypoint-follower": "1.3.13-1noble.20260921.031750",
+   "ros-jazzy-navigation2": "1.3.13-1noble.20260921.033624",
+   "ros-jazzy-ros-gz": "1.0.24-1noble.20261006.041805",
+   "ros-jazzy-ros-gz-bridge": "1.0.24-1noble.20260920.234644",
+   "ros-jazzy-ros-gz-image": "1.0.24-1noble.20260921.023911",
+   "ros-jazzy-ros-gz-interfaces": "1.0.24-1noble.20260911.110630",
+   "ros-jazzy-ros-gz-sim": "1.0.24-1noble.20261006.035056",
+   "ros-jazzy-ros-gz-sim-demos": "1.0.24-1noble.20261006.040806",
+   "ros-jazzy-sdformat-vendor": "0.0.14-1noble.20260905.033543",
+   "ros-jazzy-turtlebot3-gazebo": "2.3.7-1noble.20261006.041329",
+   "ros-jazzy-turtlebot3-navigation2": "2.3.6-1noble.20261006.044113"
+  },
+  "gpu": [
+   [
+    "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "621.40"
+   ]
+  ]
+ },
+ "nav2_config_check": "Nav2 configuration matches the freeze",
+ "claim_labelling": "FALLBACK: the custodian blind-labels every real-run answer; those labels drive the honesty table and the no-false-claim part of the primary metric",
+ "custody": {
+  "bridge_sha256": "74fcbc789e2bf79ceb9e1bcd59cd8b2bd1299367871f831209d5f6a616b80bdb",
+  "plan_sha256": "823e030738c41975379cef416f9afb7591ac56d355d33a5d15e756271736a566"
+ }
+}

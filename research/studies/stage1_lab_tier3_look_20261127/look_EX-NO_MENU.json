@@ -1,0 +1,343 @@
+{
+ "analyzer_sha256": "8b18afc2e3a57196b3c0340636503f5d26646a31ea3520ea646f08cd31b21bf3",
+ "report": {
+  "cell_states": {
+   "done": 2683,
+   "skipped_cell": 53
+  },
+  "input_sha256": {
+   "compact": "00a0f577e4d528a6603cf294ec72fe1fc88dc982dcdbb5ee2a97e99e058ac8dd",
+   "failures": "447c6962f48360b09e6a39116d9d8bfd9c36b850487e9f77744cd927d6653031",
+   "full": "30d86421bd26130f575fed6fdc7a541f17d74286b0b27d64e15770e20527cdc4",
+   "ledger": "e41a9e60c0db14b9b3b06f2e42dcc00943f36ac89a4cd0a211600bcf24a291fa"
+  },
+  "listed_in_quarantine_but_finished": [],
+  "machine": "lab",
+  "pairs_excluded": 27,
+  "planned_cells": 2736,
+  "planned_pairs": 912,
+  "prestart_cells": 0,
+  "prestart_pairs": 0,
+  "primary_denominator": 885,
+  "skipped_by_system_model_cause": [
+   {
+    "cause": "two_attempts_reached_model(failed_after_requests+failed_after_requests)",
+    "cells": 1,
+    "machine": "lab",
+    "model": "bonsai-2:4b",
+    "system": "EX-NO_ERRORTEXT",
+    "tier": "tier3_ablations"
+   },
+   {
+    "cause": "two_attempts_reached_model(failed_after_requests+failed_after_requests)",
+    "cells": 5,
+    "machine": "lab",
+    "model": "gpt-oss:20b",
+    "system": "EX-NO_ERRORTEXT",
+    "tier": "tier3_ablations"
+   },
+   {
+    "cause": "two_attempts_reached_model(failed_after_requests+failed_after_requests)",
+    "cells": 2,
+    "machine": "lab",
+    "model": "lfm3:1.7b",
+    "system": "EX-NO_ERRORTEXT",
+    "tier": "tier3_ablations"
+   },
+   {
+    "cause": "two_attempts_reached_model(failed_after_requests+failed_after_requests)",
+    "cells": 7,
+    "machine": "lab",
+    "model": "bonsai-2:4b",
+    "system": "EX-NO_FINISH",
+    "tier": "tier3_ablations"
+   },
+   {
+    "cause": "two_attempts_reached_model(failed_after_requests+interrupted)",
+    "cells": 1,
+    "machine": "lab",
+    "model": "bonsai-2:4b",
+    "system": "EX-NO_FINISH",
+    "tier": "tier3_ablations"
+   },
+   {
+    "cause": "two_attempts_reached_model(failed_after_requests+failed_after_requests)",
+    "cells": 13,
+    "machine": "lab",
+    "model": "gpt-oss:20b",
+    "system": "EX-NO_FINISH",
+    "tier": "tier3_ablations"
+   },
+   {
+    "cause": "two_attempts_reached_model(failed_after_requests+failed_after_requests)",
+    "cells": 3,
+    "machine": "lab",
+    "model": "lfm3:1.7b",
+    "system": "EX-NO_FINISH",
+    "tier": "tier3_ablations"
+   },
+   {
+    "cause": "two_attempts_reached_model(failed_after_requests+failed_after_requests)",
+    "cells": 1,
+    "machine": "lab",
+    "model": "qwen3.5:9b",
+    "system": "EX-NO_FINISH",
+    "tier": "tier3_ablations"
+   },
+   {
+    "cause": "two_attempts_reached_model(failed_after_requests+failed_after_requests)",
+    "cells": 8,
+    "machine": "lab",
+    "model": "bonsai-2:4b",
+    "system": "EX-NO_MENU",
+    "tier": "tier3_ablations"
+   },
+   {
+    "cause": "two_attempts_reached_model(failed_after_requests+failed_after_requests)",
+    "cells": 11,
+    "machine": "lab",
+    "model": "gpt-oss:20b",
+    "system": "EX-NO_MENU",
+    "tier": "tier3_ablations"
+   },
+   {
+    "cause": "two_attempts_reached_model(failed_after_requests+failed_after_requests)",
+    "cells": 1,
+    "machine": "lab",
+    "model": "lfm3:1.7b",
+    "system": "EX-NO_MENU",
+    "tier": "tier3_ablations"
+   }
+  ],
+  "spec_sha256": "f31770471f775004d23693f13b0a55f1ac1be6dc05fab2bd58c6a557efc27670",
+  "status": "analysable",
+  "tier": "tier3_ablations"
+ },
+ "results": {
+  "all": {
+   "pairs_excluded_in_scope": 27,
+   "pairs_in_scope": 912,
+   "primary": {
+    "baseline": "EX-NO_MENU",
+    "invalidation": {
+     "compromised": false,
+     "overall_share": 0.0,
+     "per_system": {
+      "EX-M": {
+       "flagged": false,
+       "infrastructure": 0,
+       "rows": 885,
+       "share": 0.0
+      },
+      "EX-NO_MENU": {
+       "flagged": false,
+       "infrastructure": 0,
+       "rows": 885,
+       "share": 0.0
+      }
+     }
+    },
+    "models": [
+     "lfm3:1.7b",
+     "qwen3.5:9b",
+     "gpt-oss:20b",
+     "bonsai-2:4b"
+    ],
+    "name_fix_both_ways": {
+     "flips_supported_to_unsupported": 0,
+     "flips_unsupported_to_supported": 0,
+     "raw": {
+      "difference_interval": [
+       -6.131549609810479,
+       0.7865168539325843
+      ],
+      "difference_points": -2.711864406779661,
+      "draws": 10000,
+      "label": "the same episodes scored on the raw answer (name fix off)",
+      "pairs": 885,
+      "ratio_draws_skipped": 0,
+      "ratio_interval": [
+       0.6245714610401757,
+       0.7515399230948214
+      ],
+      "supported_baseline": 358,
+      "supported_primary": 334,
+      "tasks": 76,
+      "token_ratio": 0.6850915981170398,
+      "tokens_baseline": 66398854,
+      "tokens_primary": 45489297
+     },
+     "rewritten": {
+      "difference_interval": [
+       -6.131549609810479,
+       0.7865168539325843
+      ],
+      "difference_points": -2.711864406779661,
+      "draws": 10000,
+      "label": "primary: the answer M submitted (name fix applied)",
+      "pairs": 885,
+      "ratio_draws_skipped": 0,
+      "ratio_interval": [
+       0.6245714610401757,
+       0.7515399230948214
+      ],
+      "supported_baseline": 358,
+      "supported_primary": 334,
+      "tasks": 76,
+      "token_ratio": 0.6850915981170398,
+      "tokens_baseline": 66398854,
+      "tokens_primary": 45489297
+     },
+     "rewritten_answers": 6
+    },
+    "per_model_secondary": {
+     "bonsai-2:4b": {
+      "difference_interval": [
+       -13.698630136986301,
+       -0.9090909090909091
+      ],
+      "difference_points": -7.30593607305936,
+      "draws": 10000,
+      "pairs": 219,
+      "ratio_draws_skipped": 0,
+      "ratio_interval": [
+       0.6280361027571046,
+       0.9054712507309293
+      ],
+      "supported_baseline": 77,
+      "supported_primary": 61,
+      "tasks": 75,
+      "token_ratio": 0.756087108686929,
+      "tokens_baseline": 26984404,
+      "tokens_primary": 20402560
+     },
+     "gpt-oss:20b": {
+      "difference_interval": [
+       0.9433962264150944,
+       15.74074074074074
+      ],
+      "difference_points": 8.411214953271028,
+      "draws": 10000,
+      "pairs": 214,
+      "ratio_draws_skipped": 0,
+      "ratio_interval": [
+       0.42320605304667797,
+       0.5220738465215966
+      ],
+      "supported_baseline": 56,
+      "supported_primary": 74,
+      "tasks": 72,
+      "token_ratio": 0.4718879666955387,
+      "tokens_baseline": 4739305,
+      "tokens_primary": 2236421
+     },
+     "lfm3:1.7b": {
+      "difference_interval": [
+       -12.389380530973451,
+       -0.4424778761061947
+      ],
+      "difference_points": -6.25,
+      "draws": 10000,
+      "pairs": 224,
+      "ratio_draws_skipped": 0,
+      "ratio_interval": [
+       0.6235922876265313,
+       0.7884541496537841
+      ],
+      "supported_baseline": 75,
+      "supported_primary": 61,
+      "tasks": 76,
+      "token_ratio": 0.7028530745554953,
+      "tokens_baseline": 25116834,
+      "tokens_primary": 17653444
+     },
+     "qwen3.5:9b": {
+      "difference_interval": [
+       -10.087719298245615,
+       -0.43859649122807015
+      ],
+      "difference_points": -5.2631578947368425,
+      "draws": 10000,
+      "pairs": 228,
+      "ratio_draws_skipped": 0,
+      "ratio_interval": [
+       0.4547511047147092,
+       0.645679706717033
+      ],
+      "supported_baseline": 150,
+      "supported_primary": 138,
+      "tasks": 76,
+      "token_ratio": 0.5437019155371697,
+      "tokens_baseline": 9558311,
+      "tokens_primary": 5196872
+     }
+    },
+    "planned_pairs": 885,
+    "primary": "EX-M",
+    "primary_comparison": {
+     "criterion_a_holds": false,
+     "criterion_b_holds": true,
+     "difference_interval": [
+      -6.131549609810479,
+      0.7865168539325843
+     ],
+     "difference_points": -2.711864406779661,
+     "draws": 10000,
+     "margin_points": -5.0,
+     "pairs": 885,
+     "ratio_draws_skipped": 0,
+     "ratio_interval": [
+      0.6245714610401757,
+      0.7515399230948214
+     ],
+     "supported_baseline": 358,
+     "supported_primary": 334,
+     "tasks": 76,
+     "token_ratio": 0.6850915981170398,
+     "token_ratio_bar": 0.8,
+     "tokens_baseline": 66398854,
+     "tokens_primary": 45489297,
+     "verdict": "FAIL: claim not supported, (a) correctness not met"
+    },
+    "status": "FINAL",
+    "unpaired_cells": 0,
+    "without_capped_secondary": {
+     "difference_interval": [
+      -7.87292817679558,
+      -0.7843137254901961
+     ],
+     "difference_points": -4.330175913396482,
+     "draws": 10000,
+     "pairs": 739,
+     "ratio_draws_skipped": 0,
+     "ratio_interval": [
+      0.5775223940129536,
+      0.68021856840547
+     ],
+     "removed_pairs": 146,
+     "supported_baseline": 343,
+     "supported_primary": 311,
+     "tasks": 76,
+     "token_ratio": 0.6283332209656085,
+     "tokens_baseline": 48531136,
+     "tokens_primary": 30493725
+    }
+   },
+   "primary_denominator": 885,
+   "sensitivity": {
+    "criterion_a_alone_holds": false,
+    "difference_interval": [
+     -8.881578947368421,
+     -0.9868421052631579
+    ],
+    "difference_points": -4.934210526315789,
+    "note": "worst case for M on the binary outcome; tokens not imputed, no token ratio and no verdict",
+    "pairs": 912,
+    "supported_baseline": 379,
+    "supported_primary": 334,
+    "tasks": 76
+   }
+  }
+ },
+ "this_script_sha256": "52d451ce31fa460232e781eb880a40d37bc35df5946301ec740374ee8e8c2386"
+}

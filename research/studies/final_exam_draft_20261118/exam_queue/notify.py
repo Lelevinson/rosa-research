@@ -1,7 +1,7 @@
 """Status-only notifications: ntfy (default) and optional Gmail. Never carries research content.
 Config lives OUTSIDE the repository in ~/.config/rosa-exam/ (never committed): notify.env holds NTFY_TOPIC (random) and, optionally, the Gmail app password:
     NTFY_SERVER=https://ntfy.sh        NTFY_TOPIC=<random string made by `notify.py init`>
-    EMAIL_ENABLED=1  GMAIL_USER=<GMAIL_ADDRESS>  GMAIL_APP_PASSWORD=<16-character app password>  EMAIL_TO=...
+    EMAIL_ENABLED=1  GMAIL_USER=...@gmail.com  GMAIL_APP_PASSWORD=<16-character app password>  EMAIL_TO=...
 Usage:  python notify.py init | test KIND | test-all | show-topic
 Safety: a message is built only from the fixed templates below; every value must be an integer or a short token of letters, digits, space, dot, dash or underscore.
 Task ids, model answers, trace paths and file names cannot pass the check."""

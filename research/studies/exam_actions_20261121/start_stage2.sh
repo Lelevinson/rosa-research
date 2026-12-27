@@ -17,11 +17,16 @@ QDIR="$REPO/research/studies/final_exam_draft_20261118/exam_queue"
 LOG_DIR="$REPO/research/_artifacts/exam_stage2_logs"
 SESSION="exam-$RUN"
 WRAPPER="$LOG_DIR/run_$RUN.sh"
+# tmux windows start from the tmux SERVER's environment, not from this shell's: forward the custody and ROS settings explicitly (printf %q quotes them safely), only the ones that are set.
+FORWARDS=""
+for VAR in ROSA_ACTION_BRIDGE_FILE ROSA_ACTION_CUSTODY_DIR ROSA_STAGE2_TASKS_FILE ROSA_STAGE2_ROS_DOMAIN ROSA_OLLAMA_URL; do
+  if [ -n "${!VAR:-}" ]; then FORWARDS="$FORWARDS$(printf 'export %s=%q' "$VAR" "${!VAR}")"$'\n'; fi
+done
 read -r -d '' WRAPPER_BODY <<EOF || true
 #!/usr/bin/env bash
 cd '$REPO'
 export ROSA_STAGE2_MODE='$MODE' ROSA_EXAM_MACHINE='$MACHINE'
-uv run python research/studies/exam_actions_20261121/run_actions_queue.py run --spec '$SPEC' --run-name '$RUN' --machine '$MACHINE' --machines '$MACHINES' 2>&1 | tee -a '$LOG_DIR/$RUN.log'
+${FORWARDS}uv run python research/studies/exam_actions_20261121/run_actions_queue.py run --spec '$SPEC' --run-name '$RUN' --machine '$MACHINE' --machines '$MACHINES' 2>&1 | tee -a '$LOG_DIR/$RUN.log'
 code=\${PIPESTATUS[0]}
 python3 '$QDIR/notify_exit.py' '$RUN' '$MACHINE' "\$code" | tee -a '$LOG_DIR/$RUN.log'
 exit "\$code"
