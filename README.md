@@ -57,7 +57,7 @@ Models: `lfm3:1.7b`, `bonsai-2:4b`, `qwen3.5:9b` and `gpt-oss:20b`, run locally 
 | Stage 1, repeated on a laptop | ROSA-tuned | 333 / 280 of 889 | +6.0 (+2.7 to +9.3) | 0.67 (0.60 to 0.74) |
 | Stage 1, lab computer | original ROSA | 326 / 206 of 873 | +13.7 (+9.4 to +18.3) | 0.76 (0.68 to 0.85) |
 | Stage 1, lab computer | MetaTool port | 329 / 179 of 879 | +17.1 (+12.5 to +21.8) | 0.72 (0.62 to 0.82) |
-| Stage 1, three further models, lab computer | ROSA-tuned | 153 / 102 of 661 | +7.7 (+4.5 to +11.0) | 0.60 (0.50 to 0.71) |
+| Stage 1, three further models, lab computer | ROSA-tuned | 153 / 102 of 661 | +7.7 (+4.6 to +11.0) | 0.60 (0.50 to 0.71) |
 | Stage 2: turning a simulated turtle, 14 tasks | ROSA-tuned | 152 / 134 of 168 | +10.7 (+4.8 to +17.3) | 0.20 (0.15 to 0.30) |
 | Stage 2 | original ROSA | 152 / 95 of 168 | +33.9 (+28.0 to +39.3) | 0.27 (0.22 to 0.34) |
 | Stage 3: driving a simulated robot (Nav2), 9 tasks | ROSA-tuned | 54 / 55 of 70 | -1.4 (-13.0 to +8.7) | 0.85 (0.60 to 1.19) |
