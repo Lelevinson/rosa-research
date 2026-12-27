@@ -10,9 +10,11 @@ ROSA-Lite does not train or change the model. It only changes how the model and 
 ![ROSA-Lite in one picture: a short tool menu, errors returned as text, a structured finish and a name rewrite around the normal ROSA loop](docs/figures/rosa_lite_overview.png)
 
 **Authors:** Levinson, Marvel Aiken and Carlene Amelya. **Advisor:** Prof. Naeem Ul Islam.
-International Bachelor Program of Informatics, Yuan Ze University, Taiwan.
+International Bachelor Program in Informatics, Yuan Ze University, Taiwan.
 
 This is a student research project. It is **not affiliated with, or endorsed by, NASA or JPL**.
+
+The branch [`rosa-lite`](https://github.com/Lelevinson/rosa-research/tree/rosa-lite) keeps the version that belongs to our report.
 
 ## The four parts
 
@@ -108,7 +110,7 @@ The folder names carry dates and stay as they were, because the study code and i
 You need Ubuntu 24.04, ROS 2 Jazzy, Python 3.12 and [uv](https://docs.astral.sh/uv/). [Ollama](https://ollama.com) is needed only for runs with a real model.
 
 ```bash
-git clone --branch rosa-lite https://github.com/Lelevinson/rosa-research.git
+git clone https://github.com/Lelevinson/rosa-research.git
 cd rosa-research
 source /opt/ros/jazzy/setup.bash
 uv sync --python /usr/bin/python3
