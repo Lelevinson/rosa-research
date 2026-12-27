@@ -1,0 +1,42 @@
+plan check: finished 1335 skipped 33 planned cells 1368 planned pairs 684 | pairs with both systems planned: 684 | tasks 76 models ['granite4.2:8b', 'llama3.1:8b', 'ministral-3:8b'] seeds [1, 2, 3]
+compact rows 1335 | full rows 1335 | rows that differ between compact and full on supported/tokens/ending (multiset comparison): 0
+
+ALL EXTRA MODELS (lab stratum): pairs 661 (excluded 23), tasks 76
+  supported M / E1: 153 / 102; M minus E1 +7.72 points (+4.52 to +11.03)
+  token ratio M/E1 0.600 (0.502 to 0.709)
+  worst case for M: +4.68 (+0.44 to +8.77) over 684 pairs
+  without capped pairs: +6.05 (+2.02 to +10.00), 512 pairs (removed 149)
+
+model granite4.2:8b (secondary): pairs 222 (excluded 6), tasks 76
+  supported M / E1: 76 / 66; M minus E1 +4.50 points (-1.38 to +10.76)
+  token ratio M/E1 0.570 (0.462 to 0.692)
+  worst case for M: +1.75 (-4.82 to +8.33) over 228 pairs
+  without capped pairs: +3.12 (-3.09 to +9.52), 192 pairs (removed 30)
+
+model llama3.1:8b (secondary): pairs 228 (excluded 0), tasks 76
+  supported M / E1: 9 / 0; M minus E1 +3.95 points (+1.32 to +7.02)
+  token ratio M/E1 0.677 (0.436 to 1.026)
+  worst case for M: +3.95 (+1.32 to +7.02) over 228 pairs
+  without capped pairs: +2.34 (+0.56 to +4.94), 171 pairs (removed 57)
+
+model ministral-3:8b (secondary): pairs 211 (excluded 17), tasks 72
+  supported M / E1: 68 / 36; M minus E1 +15.17 points (+8.53 to +21.80)
+  token ratio M/E1 0.744 (0.585 to 0.931)
+  worst case for M: +8.33 (-0.44 to +16.67) over 228 pairs
+  without capped pairs: +14.09 (+5.37 to +22.76), 149 pairs (removed 62)
+
+== skipped cells by system x model
+[(('E1', 'granite4.2:8b'), 6), (('E1', 'ministral-3:8b'), 13), (('EX-M', 'ministral-3:8b'), 14)]
+== endings by system (finished cells)
+EX-M {'timeout': 5, 'answer': 599, 'no_answer': 54, 'backend_error': 12}
+E1 {'timeout': 5, 'answer': 553, 'no_answer': 87, 'backend_error': 20}
+== capped share by system x model (finished cells)
+EX-M granite4.2:8b 18/228 supported 76/228
+EX-M llama3.1:8b 24/228 supported 9/228
+EX-M ministral-3:8b 29/214 supported 68/214
+E1 granite4.2:8b 27/222 supported 66/222
+E1 llama3.1:8b 41/228 supported 0/228
+E1 ministral-3:8b 44/215 supported 36/215
+== infrastructure share (ending == 'infrastructure' or zero requests) by system
+EX-M 0 of 670
+E1 0 of 665

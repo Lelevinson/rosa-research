@@ -1,0 +1,134 @@
+{
+ "run": "s2time_laptop_01",
+ "machine": "laptop",
+ "speedup_assumed": 1.0,
+ "overhead_factor_assumed": 1.15,
+ "summary": {
+  "table": [
+   {
+    "system": "XE1",
+    "model": "bonsai-2:4b",
+    "cells": 3,
+    "mean_s": 42.3,
+    "median_s": 32.1,
+    "max_s": 63.6
+   },
+   {
+    "system": "XE1",
+    "model": "gpt-oss:20b",
+    "cells": 3,
+    "mean_s": 74.0,
+    "median_s": 72.6,
+    "max_s": 112.0
+   },
+   {
+    "system": "XE1",
+    "model": "lfm3:1.7b",
+    "cells": 3,
+    "mean_s": 41.6,
+    "median_s": 33.9,
+    "max_s": 61.7
+   },
+   {
+    "system": "XE1",
+    "model": "qwen3.5:9b",
+    "cells": 3,
+    "mean_s": 86.0,
+    "median_s": 93.0,
+    "max_s": 108.0
+   },
+   {
+    "system": "XM",
+    "model": "bonsai-2:4b",
+    "cells": 3,
+    "mean_s": 59.8,
+    "median_s": 59.6,
+    "max_s": 89.0
+   },
+   {
+    "system": "XM",
+    "model": "gpt-oss:20b",
+    "cells": 3,
+    "mean_s": 50.8,
+    "median_s": 39.2,
+    "max_s": 75.7
+   },
+   {
+    "system": "XM",
+    "model": "lfm3:1.7b",
+    "cells": 3,
+    "mean_s": 64.8,
+    "median_s": 60.0,
+    "max_s": 99.5
+   },
+   {
+    "system": "XM",
+    "model": "qwen3.5:9b",
+    "cells": 3,
+    "mean_s": 55.8,
+    "median_s": 47.5,
+    "max_s": 73.0
+   },
+   {
+    "system": "XS0",
+    "model": "bonsai-2:4b",
+    "cells": 3,
+    "mean_s": 49.1,
+    "median_s": 35.4,
+    "max_s": 79.6
+   },
+   {
+    "system": "XS0",
+    "model": "gpt-oss:20b",
+    "cells": 3,
+    "mean_s": 40.1,
+    "median_s": 30.2,
+    "max_s": 63.3
+   },
+   {
+    "system": "XS0",
+    "model": "lfm3:1.7b",
+    "cells": 3,
+    "mean_s": 52.8,
+    "median_s": 62.8,
+    "max_s": 65.5
+   },
+   {
+    "system": "XS0",
+    "model": "qwen3.5:9b",
+    "cells": 3,
+    "mean_s": 69.3,
+    "median_s": 78.3,
+    "max_s": 85.7
+   }
+  ],
+  "per_model_mean_s": {
+   "bonsai-2:4b": 50.4,
+   "gpt-oss:20b": 55.0,
+   "lfm3:1.7b": 53.1,
+   "qwen3.5:9b": 70.4
+  },
+  "usable_rows": 36,
+  "excluded_infrastructure": 0,
+  "excluded_contended": 0,
+  "per_model_complete": true
+ },
+ "projection_hours": {
+  "1": {
+   "cells": 168,
+   "hours": 3.1
+  },
+  "2": {
+   "cells": 336,
+   "hours": 6.1
+  },
+  "3": {
+   "cells": 504,
+   "hours": 9.2
+  }
+ },
+ "hours_available": 24.0,
+ "margin": 0.8,
+ "seeds_that_fit": 3,
+ "note": "projection uses the PUBLIC dev timing cells; held-out tasks may differ (more steps, retries). Hours are wall-clock for the whole queue, excluding fixture failures and re-runs."
+}

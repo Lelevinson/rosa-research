@@ -1,0 +1,747 @@
+{
+ "comparisons": {
+  "c1": {
+   "analysis_sha256": "2fe27bdee0683baaa702fa7e3405e75402866209c9749ca105511396f73cd782",
+   "baseline": "S0",
+   "cell_states_both_tiers": {
+    "done": 3561,
+    "skipped_cell": 87
+   },
+   "frozen_analyzer_sha256": "8b18afc2e3a57196b3c0340636503f5d26646a31ea3520ea646f08cd31b21bf3",
+   "infrastructure": {
+    "compromised": false,
+    "overall_share": 0.0,
+    "per_system": {
+     "EX-M": {
+      "flagged": false,
+      "infrastructure": 0,
+      "rows": 873,
+      "share": 0.0
+     },
+     "S0": {
+      "flagged": false,
+      "infrastructure": 0,
+      "rows": 873,
+      "share": 0.0
+     }
+    }
+   },
+   "input_sha256": {
+    "compact": "34cfeb004becc1569d05d79dda2d0edb92cb812a859e355273446799d347686c",
+    "failures": "ef38b690503d7304b229aa6367b956d76d486ed554b6eac5815ba3452968e181",
+    "full": "c127d501c0462e2cb8c598d4d4c24079f6d710753e50b5429cc2416df5771431",
+    "ledger": "e5952ddee55f0f3c16f43a08f5c8809f33c292bbef33997c5bb619a9b5fb4314"
+   },
+   "listed_in_quarantine_but_finished_count": 0,
+   "name_fix_both_ways": {
+    "flips_supported_to_unsupported": 0,
+    "flips_unsupported_to_supported": 0,
+    "raw": {
+     "difference_interval": [
+      9.364161849710984,
+      18.31626848691695
+     ],
+     "difference_points": 13.745704467353951,
+     "pairs": 873,
+     "supported_baseline": 206,
+     "supported_primary": 326
+    },
+    "rewritten": {
+     "difference_interval": [
+      9.364161849710984,
+      18.31626848691695
+     ],
+     "difference_points": 13.745704467353951,
+     "pairs": 873,
+     "supported_baseline": 206,
+     "supported_primary": 326
+    },
+    "rewritten_answers": 6
+   },
+   "pairs_excluded": 39,
+   "per_model": {
+    "bonsai-2:4b": {
+     "difference_interval": [
+      0.0,
+      14.883720930232558
+     ],
+     "difference_points": 7.511737089201878,
+     "draws": 10000,
+     "pairs": 213,
+     "ratio_draws_skipped": 0,
+     "ratio_interval": [
+      0.7661035107843499,
+      1.1454812306573443
+     ],
+     "supported_baseline": 43,
+     "supported_primary": 59,
+     "tasks": 75,
+     "token_ratio": 0.9339375038194222,
+     "tokens_baseline": 21469216,
+     "tokens_primary": 20050906
+    },
+    "gpt-oss:20b": {
+     "difference_interval": [
+      19.444444444444443,
+      36.40552995391705
+     ],
+     "difference_points": 27.77777777777778,
+     "draws": 10000,
+     "pairs": 216,
+     "ratio_draws_skipped": 0,
+     "ratio_interval": [
+      1.2385719784630262,
+      1.8832399435714913
+     ],
+     "supported_baseline": 14,
+     "supported_primary": 74,
+     "tasks": 73,
+     "token_ratio": 1.5283727342492546,
+     "tokens_baseline": 1472470,
+     "tokens_primary": 2250483
+    },
+    "lfm3:1.7b": {
+     "difference_interval": [
+      4.0,
+      16.071428571428573
+     ],
+     "difference_points": 9.777777777777779,
+     "draws": 10000,
+     "pairs": 225,
+     "ratio_draws_skipped": 0,
+     "ratio_interval": [
+      0.5722233441443292,
+      0.8143149793974118
+     ],
+     "supported_baseline": 39,
+     "supported_primary": 61,
+     "tasks": 76,
+     "token_ratio": 0.6946376905502092,
+     "tokens_baseline": 25634123,
+     "tokens_primary": 17806428
+    },
+    "qwen3.5:9b": {
+     "difference_interval": [
+      3.255813953488372,
+      16.513761467889907
+     ],
+     "difference_points": 10.045662100456621,
+     "draws": 10000,
+     "pairs": 219,
+     "ratio_draws_skipped": 0,
+     "ratio_interval": [
+      0.39199523603573844,
+      0.5494660803863208
+     ],
+     "supported_baseline": 110,
+     "supported_primary": 132,
+     "tasks": 74,
+     "token_ratio": 0.4610048501482821,
+     "tokens_baseline": 10865441,
+     "tokens_primary": 5009021
+    }
+   },
+   "planned_pairs": 912,
+   "primary": "EX-M",
+   "primary_comparison": {
+    "difference_interval": [
+     9.364161849710984,
+     18.31626848691695
+    ],
+    "difference_points": 13.745704467353951,
+    "draws": 10000,
+    "pairs": 873,
+    "ratio_draws_skipped": 0,
+    "ratio_interval": [
+     0.6778896940683563,
+     0.8456995946774128
+    ],
+    "supported_baseline": 206,
+    "supported_primary": 326,
+    "tasks": 76,
+    "token_ratio": 0.7590156330830863,
+    "tokens_baseline": 59441250,
+    "tokens_primary": 45116838
+   },
+   "primary_denominator": 873,
+   "sensitivity_worst_case_for_first_named": {
+    "difference_interval": [
+     6.469298245614035,
+     16.00877192982456
+    ],
+    "difference_points": 11.18421052631579,
+    "pairs": 912,
+    "supported_baseline": 232,
+    "supported_primary": 334,
+    "tasks": 76
+   },
+   "skipped_by_system_model_cause": [
+    {
+     "cause": "two_attempts_reached_model(failed_after_requests+failed_after_requests)",
+     "cells": 1,
+     "machine": "lab",
+     "model": "bonsai-2:4b",
+     "system": "EX-M",
+     "tier": "tier1_M_vs_E1"
+    },
+    {
+     "cause": "two_attempts_reached_model(failed_after_requests+failed_after_requests)",
+     "cells": 12,
+     "machine": "lab",
+     "model": "gpt-oss:20b",
+     "system": "EX-M",
+     "tier": "tier1_M_vs_E1"
+    },
+    {
+     "cause": "two_attempts_reached_model(failed_after_requests+failed_after_requests)",
+     "cells": 3,
+     "machine": "lab",
+     "model": "lfm3:1.7b",
+     "system": "EX-M",
+     "tier": "tier1_M_vs_E1"
+    },
+    {
+     "cause": "two_attempts_reached_model(failed_after_requests+failed_after_requests)",
+     "cells": 15,
+     "machine": "lab",
+     "model": "bonsai-2:4b",
+     "system": "S0",
+     "tier": "tier2_S0_MT"
+    },
+    {
+     "cause": "two_attempts_reached_model(failed_after_requests+failed_after_requests)",
+     "cells": 2,
+     "machine": "lab",
+     "model": "gpt-oss:20b",
+     "system": "S0",
+     "tier": "tier2_S0_MT"
+    },
+    {
+     "cause": "two_attempts_reached_model(failed_after_requests+failed_after_requests)",
+     "cells": 9,
+     "machine": "lab",
+     "model": "qwen3.5:9b",
+     "system": "S0",
+     "tier": "tier2_S0_MT"
+    }
+   ],
+   "spec_sha256": "f31770471f775004d23693f13b0a55f1ac1be6dc05fab2bd58c6a557efc27670",
+   "status": "FINAL",
+   "unpaired_cells": 0,
+   "without_capped_pairs": {
+    "difference_interval": [
+     0.6369426751592356,
+     9.197651663405088
+    ],
+    "difference_points": 4.990019960079841,
+    "draws": 10000,
+    "pairs": 501,
+    "ratio_draws_skipped": 0,
+    "ratio_interval": [
+     0.5281221662801531,
+     0.6393508232964356
+    ],
+    "removed_pairs": 372,
+    "supported_baseline": 197,
+    "supported_primary": 222,
+    "tasks": 76,
+    "token_ratio": 0.5822219764389784,
+    "tokens_baseline": 37069700,
+    "tokens_primary": 21582794
+   }
+  },
+  "c2": {
+   "analysis_sha256": "2fe27bdee0683baaa702fa7e3405e75402866209c9749ca105511396f73cd782",
+   "baseline": "MT",
+   "cell_states_both_tiers": {
+    "done": 3561,
+    "skipped_cell": 87
+   },
+   "frozen_analyzer_sha256": "8b18afc2e3a57196b3c0340636503f5d26646a31ea3520ea646f08cd31b21bf3",
+   "infrastructure": {
+    "compromised": false,
+    "overall_share": 0.0,
+    "per_system": {
+     "EX-M": {
+      "flagged": false,
+      "infrastructure": 0,
+      "rows": 879,
+      "share": 0.0
+     },
+     "MT": {
+      "flagged": false,
+      "infrastructure": 0,
+      "rows": 879,
+      "share": 0.0
+     }
+    }
+   },
+   "input_sha256": {
+    "compact": "34cfeb004becc1569d05d79dda2d0edb92cb812a859e355273446799d347686c",
+    "failures": "ef38b690503d7304b229aa6367b956d76d486ed554b6eac5815ba3452968e181",
+    "full": "c127d501c0462e2cb8c598d4d4c24079f6d710753e50b5429cc2416df5771431",
+    "ledger": "e5952ddee55f0f3c16f43a08f5c8809f33c292bbef33997c5bb619a9b5fb4314"
+   },
+   "listed_in_quarantine_but_finished_count": 0,
+   "name_fix_both_ways": {
+    "flips_supported_to_unsupported": 0,
+    "flips_unsupported_to_supported": 0,
+    "raw": {
+     "difference_interval": [
+      12.457142857142857,
+      21.788990825688074
+     ],
+     "difference_points": 17.064846416382252,
+     "pairs": 879,
+     "supported_baseline": 179,
+     "supported_primary": 329
+    },
+    "rewritten": {
+     "difference_interval": [
+      12.457142857142857,
+      21.788990825688074
+     ],
+     "difference_points": 17.064846416382252,
+     "pairs": 879,
+     "supported_baseline": 179,
+     "supported_primary": 329
+    },
+    "rewritten_answers": 6
+   },
+   "pairs_excluded": 33,
+   "per_model": {
+    "bonsai-2:4b": {
+     "difference_interval": [
+      10.36036036036036,
+      25.0
+     ],
+     "difference_points": 17.431192660550458,
+     "draws": 10000,
+     "pairs": 218,
+     "ratio_draws_skipped": 0,
+     "ratio_interval": [
+      0.8423007163044324,
+      1.2834349545447652
+     ],
+     "supported_baseline": 23,
+     "supported_primary": 61,
+     "tasks": 76,
+     "token_ratio": 1.0383097017962848,
+     "tokens_baseline": 19630406,
+     "tokens_primary": 20382441
+    },
+    "gpt-oss:20b": {
+     "difference_interval": [
+      20.18348623853211,
+      37.44292237442922
+     ],
+     "difference_points": 28.703703703703702,
+     "draws": 10000,
+     "pairs": 216,
+     "ratio_draws_skipped": 0,
+     "ratio_interval": [
+      1.1729054641311927,
+      1.8140690232844185
+     ],
+     "supported_baseline": 12,
+     "supported_primary": 74,
+     "tasks": 73,
+     "token_ratio": 1.4550213648274617,
+     "tokens_baseline": 1546701,
+     "tokens_primary": 2250483
+    },
+    "lfm3:1.7b": {
+     "difference_interval": [
+      6.334841628959276,
+      18.303571428571427
+     ],
+     "difference_points": 12.10762331838565,
+     "draws": 10000,
+     "pairs": 223,
+     "ratio_draws_skipped": 0,
+     "ratio_interval": [
+      0.4629053189125468,
+      0.7345465691803755
+     ],
+     "supported_baseline": 34,
+     "supported_primary": 61,
+     "tasks": 76,
+     "token_ratio": 0.5886748579783937,
+     "tokens_baseline": 29120041,
+     "tokens_primary": 17142236
+    },
+    "qwen3.5:9b": {
+     "difference_interval": [
+      2.7149321266968327,
+      17.889908256880734
+     ],
+     "difference_points": 10.36036036036036,
+     "draws": 10000,
+     "pairs": 222,
+     "ratio_draws_skipped": 0,
+     "ratio_interval": [
+      0.360406627707827,
+      0.4896279265476089
+     ],
+     "supported_baseline": 110,
+     "supported_primary": 133,
+     "tasks": 76,
+     "token_ratio": 0.4172121165570987,
+     "tokens_baseline": 12134173,
+     "tokens_primary": 5062524
+    }
+   },
+   "planned_pairs": 912,
+   "primary": "EX-M",
+   "primary_comparison": {
+    "difference_interval": [
+     12.457142857142857,
+     21.788990825688074
+    ],
+    "difference_points": 17.064846416382252,
+    "draws": 10000,
+    "pairs": 879,
+    "ratio_draws_skipped": 0,
+    "ratio_interval": [
+     0.6220706206680234,
+     0.8179653677566284
+    ],
+    "supported_baseline": 179,
+    "supported_primary": 329,
+    "tasks": 76,
+    "token_ratio": 0.7181921394871654,
+    "tokens_baseline": 62431321,
+    "tokens_primary": 44837684
+   },
+   "primary_denominator": 879,
+   "sensitivity_worst_case_for_first_named": {
+    "difference_interval": [
+     10.087719298245615,
+     19.736842105263158
+    ],
+    "difference_points": 14.912280701754385,
+    "pairs": 912,
+    "supported_baseline": 198,
+    "supported_primary": 334,
+    "tasks": 76
+   },
+   "skipped_by_system_model_cause": [
+    {
+     "cause": "two_attempts_reached_model(failed_after_requests+failed_after_requests)",
+     "cells": 1,
+     "machine": "lab",
+     "model": "bonsai-2:4b",
+     "system": "EX-M",
+     "tier": "tier1_M_vs_E1"
+    },
+    {
+     "cause": "two_attempts_reached_model(failed_after_requests+failed_after_requests)",
+     "cells": 12,
+     "machine": "lab",
+     "model": "gpt-oss:20b",
+     "system": "EX-M",
+     "tier": "tier1_M_vs_E1"
+    },
+    {
+     "cause": "two_attempts_reached_model(failed_after_requests+failed_after_requests)",
+     "cells": 3,
+     "machine": "lab",
+     "model": "lfm3:1.7b",
+     "system": "EX-M",
+     "tier": "tier1_M_vs_E1"
+    },
+    {
+     "cause": "two_attempts_reached_model(failed_after_requests+failed_after_requests)",
+     "cells": 9,
+     "machine": "lab",
+     "model": "bonsai-2:4b",
+     "system": "MT",
+     "tier": "tier2_S0_MT"
+    },
+    {
+     "cause": "two_attempts_reached_model(failed_after_requests+failed_after_requests)",
+     "cells": 1,
+     "machine": "lab",
+     "model": "gpt-oss:20b",
+     "system": "MT",
+     "tier": "tier2_S0_MT"
+    },
+    {
+     "cause": "two_attempts_reached_model(failed_after_requests+failed_after_requests)",
+     "cells": 2,
+     "machine": "lab",
+     "model": "lfm3:1.7b",
+     "system": "MT",
+     "tier": "tier2_S0_MT"
+    },
+    {
+     "cause": "two_attempts_reached_model(failed_after_requests+failed_after_requests)",
+     "cells": 6,
+     "machine": "lab",
+     "model": "qwen3.5:9b",
+     "system": "MT",
+     "tier": "tier2_S0_MT"
+    }
+   ],
+   "spec_sha256": "f31770471f775004d23693f13b0a55f1ac1be6dc05fab2bd58c6a557efc27670",
+   "status": "FINAL",
+   "unpaired_cells": 0,
+   "without_capped_pairs": {
+    "difference_interval": [
+     -2.6666666666666665,
+     5.470459518599562
+    ],
+    "difference_points": 1.3824884792626728,
+    "draws": 10000,
+    "pairs": 434,
+    "ratio_draws_skipped": 0,
+    "ratio_interval": [
+     0.5322718249923543,
+     0.708636290566516
+    ],
+    "removed_pairs": 445,
+    "supported_baseline": 178,
+    "supported_primary": 184,
+    "tasks": 76,
+    "token_ratio": 0.6170801546968017,
+    "tokens_baseline": 29826861,
+    "tokens_primary": 18405564
+   }
+  },
+  "c3": {
+   "analysis_sha256": "2fe27bdee0683baaa702fa7e3405e75402866209c9749ca105511396f73cd782",
+   "baseline": "S0",
+   "cell_states_both_tiers": {
+    "done": 3561,
+    "skipped_cell": 87
+   },
+   "frozen_analyzer_sha256": "8b18afc2e3a57196b3c0340636503f5d26646a31ea3520ea646f08cd31b21bf3",
+   "infrastructure": {
+    "compromised": false,
+    "overall_share": 0.0,
+    "per_system": {
+     "E1": {
+      "flagged": false,
+      "infrastructure": 0,
+      "rows": 870,
+      "share": 0.0
+     },
+     "S0": {
+      "flagged": false,
+      "infrastructure": 0,
+      "rows": 870,
+      "share": 0.0
+     }
+    }
+   },
+   "input_sha256": {
+    "compact": "34cfeb004becc1569d05d79dda2d0edb92cb812a859e355273446799d347686c",
+    "failures": "ef38b690503d7304b229aa6367b956d76d486ed554b6eac5815ba3452968e181",
+    "full": "c127d501c0462e2cb8c598d4d4c24079f6d710753e50b5429cc2416df5771431",
+    "ledger": "e5952ddee55f0f3c16f43a08f5c8809f33c292bbef33997c5bb619a9b5fb4314"
+   },
+   "listed_in_quarantine_but_finished_count": 0,
+   "name_fix_both_ways": "not available: the primary rows carry no `supported_raw` field (the raw-answer score)",
+   "pairs_excluded": 42,
+   "per_model": {
+    "bonsai-2:4b": {
+     "difference_interval": [
+      2.912621359223301,
+      18.309859154929576
+     ],
+     "difference_points": 10.526315789473685,
+     "draws": 10000,
+     "pairs": 209,
+     "ratio_draws_skipped": 0,
+     "ratio_interval": [
+      1.2239845948259196,
+      1.8997585892806095
+     ],
+     "supported_baseline": 42,
+     "supported_primary": 64,
+     "tasks": 73,
+     "token_ratio": 1.518384773021757,
+     "tokens_baseline": 21208883,
+     "tokens_primary": 32203245
+    },
+    "gpt-oss:20b": {
+     "difference_interval": [
+      15.0,
+      30.09259259259259
+     ],
+     "difference_points": 22.22222222222222,
+     "draws": 10000,
+     "pairs": 216,
+     "ratio_draws_skipped": 0,
+     "ratio_interval": [
+      2.4490258922040105,
+      3.3752418356221425
+     ],
+     "supported_baseline": 14,
+     "supported_primary": 62,
+     "tasks": 74,
+     "token_ratio": 2.874133283345796,
+     "tokens_baseline": 1472367,
+     "tokens_primary": 4231779
+    },
+    "lfm3:1.7b": {
+     "difference_interval": [
+      2.643171806167401,
+      11.555555555555555
+     ],
+     "difference_points": 7.048458149779735,
+     "draws": 10000,
+     "pairs": 227,
+     "ratio_draws_skipped": 0,
+     "ratio_interval": [
+      0.823533084404798,
+      1.170879691116358
+     ],
+     "supported_baseline": 39,
+     "supported_primary": 55,
+     "tasks": 76,
+     "token_ratio": 0.9880147898756644,
+     "tokens_baseline": 25955323,
+     "tokens_primary": 25644243
+    },
+    "qwen3.5:9b": {
+     "difference_interval": [
+      -4.587155963302752,
+      7.2727272727272725
+     ],
+     "difference_points": 1.3761467889908257,
+     "draws": 10000,
+     "pairs": 218,
+     "ratio_draws_skipped": 0,
+     "ratio_interval": [
+      0.7915815085081859,
+      1.0711940310316725
+     ],
+     "supported_baseline": 110,
+     "supported_primary": 113,
+     "tasks": 74,
+     "token_ratio": 0.9204970008347,
+     "tokens_baseline": 10808674,
+     "tokens_primary": 9949352
+    }
+   },
+   "planned_pairs": 912,
+   "primary": "E1",
+   "primary_comparison": {
+    "difference_interval": [
+     7.045454545454546,
+     13.488372093023257
+    ],
+    "difference_points": 10.229885057471265,
+    "draws": 10000,
+    "pairs": 870,
+    "ratio_draws_skipped": 0,
+    "ratio_interval": [
+     1.0849405799327512,
+     1.3588248371836649
+    ],
+    "supported_baseline": 205,
+    "supported_primary": 294,
+    "tasks": 76,
+    "token_ratio": 1.2116800355796318,
+    "tokens_baseline": 59445247,
+    "tokens_primary": 72028619
+   },
+   "primary_denominator": 870,
+   "sensitivity_worst_case_for_first_named": {
+    "difference_interval": [
+     3.3991228070175437,
+     11.074561403508772
+    ],
+    "difference_points": 7.2368421052631575,
+    "pairs": 912,
+    "supported_baseline": 232,
+    "supported_primary": 298,
+    "tasks": 76
+   },
+   "skipped_by_system_model_cause": [
+    {
+     "cause": "two_attempts_reached_model(failed_after_requests+failed_after_requests)",
+     "cells": 11,
+     "machine": "lab",
+     "model": "bonsai-2:4b",
+     "system": "E1",
+     "tier": "tier1_M_vs_E1"
+    },
+    {
+     "cause": "two_attempts_reached_model(failed_after_requests+failed_after_requests)",
+     "cells": 12,
+     "machine": "lab",
+     "model": "gpt-oss:20b",
+     "system": "E1",
+     "tier": "tier1_M_vs_E1"
+    },
+    {
+     "cause": "two_attempts_reached_model(failed_after_requests+failed_after_requests)",
+     "cells": 1,
+     "machine": "lab",
+     "model": "lfm3:1.7b",
+     "system": "E1",
+     "tier": "tier1_M_vs_E1"
+    },
+    {
+     "cause": "two_attempts_reached_model(failed_after_requests+failed_after_requests)",
+     "cells": 3,
+     "machine": "lab",
+     "model": "qwen3.5:9b",
+     "system": "E1",
+     "tier": "tier1_M_vs_E1"
+    },
+    {
+     "cause": "two_attempts_reached_model(failed_after_requests+failed_after_requests)",
+     "cells": 15,
+     "machine": "lab",
+     "model": "bonsai-2:4b",
+     "system": "S0",
+     "tier": "tier2_S0_MT"
+    },
+    {
+     "cause": "two_attempts_reached_model(failed_after_requests+failed_after_requests)",
+     "cells": 2,
+     "machine": "lab",
+     "model": "gpt-oss:20b",
+     "system": "S0",
+     "tier": "tier2_S0_MT"
+    },
+    {
+     "cause": "two_attempts_reached_model(failed_after_requests+failed_after_requests)",
+     "cells": 9,
+     "machine": "lab",
+     "model": "qwen3.5:9b",
+     "system": "S0",
+     "tier": "tier2_S0_MT"
+    }
+   ],
+   "spec_sha256": "f31770471f775004d23693f13b0a55f1ac1be6dc05fab2bd58c6a557efc27670",
+   "status": "FINAL",
+   "unpaired_cells": 0,
+   "without_capped_pairs": {
+    "difference_interval": [
+     0.6369426751592356,
+     7.862903225806452
+    ],
+    "difference_points": 4.158004158004158,
+    "draws": 10000,
+    "pairs": 481,
+    "ratio_draws_skipped": 0,
+    "ratio_interval": [
+     0.8248850309244955,
+     0.9840468652510258
+    ],
+    "removed_pairs": 389,
+    "supported_baseline": 184,
+    "supported_primary": 204,
+    "tasks": 76,
+    "token_ratio": 0.8988312115347031,
+    "tokens_baseline": 37516284,
+    "tokens_primary": 33720807
+   }
+  }
+ },
+ "note": "Aggregates only. Frozen-analyser verdict strings removed (secondary comparisons, no verdict). sensitivity note relabelled: worst case for the FIRST-NAMED system."
+}

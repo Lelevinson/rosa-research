@@ -1,0 +1,31 @@
+{
+ "revision": 1,
+ "date": "2026-11-24T16:15:53+0800",
+ "kind": "analysis-only revision: the Stage 1 analysis script and its test, and the launch tests",
+ "original_freeze_sha256": "fa3f4fef0dcf12cee14407824bfd44c2d44df90d5ee2fbaf4a1f7acea11cfc45",
+ "git_head": "193c57c67c1c8897b8d196e33fa65c724e976122",
+ "reason": "The first Stage 1 look (laptop tier 1, owner-approved 2026-11-24) stopped at the Stage 1 analysis script's own integrity gate: the outcome-field check derived the ending with the queue default instead of the custody bridge's own compaction rule. The check now uses the rule that produced the compact rows (statistics code and the frozen analyzer unchanged) and fills model and seed of two legacy rows from the cell id; tests added. The Stage 2 launch tests gained the revision tests. None of these files is executed by the Stage 2 queue process or any episode worker.",
+ "owner_instruction": "Owner message of 2026-11-24 after the first Stage 1 look: make sure a resume of stage2_laptop_01 after a crash still passes verification, by a dated analysis-only freeze revision with Codex verifying, or a documented resume procedure; do not touch the running laptop job.",
+ "changed_files": {
+  "exam_actions_20261121/tests/test_stage2_launch.py": {
+   "from": "86c207141cfb6b5ee06aa95fc2a536bd8e97abfabd5222ae3995f5e0e9268885",
+   "to": "876fb382b6b152f23d05511520ae5087e9e5e6d06d49643f1b0d96a37408e86e"
+  },
+  "analysis_rev3_20261124/analysis_rev3.py": {
+   "from": "cd13c449791c5e94c86dad716932f75b621c4dc00ced738d08b363dd2a3c5e02",
+   "to": "52d451ce31fa460232e781eb880a40d37bc35df5946301ec740374ee8e8c2386"
+  },
+  "analysis_rev3_20261124/tests/test_analysis_rev3.py": {
+   "from": "7cc0b771c00f032185895c1c8d39f7d6cc489386a176a2600783cc26729a7402",
+   "to": "7e678f31a6e6438d7322012e3e45ec8c7b9e44ea442c03a90f88caa687b830c8"
+  }
+ },
+ "scope": [
+  "analysis_rev3_20261124/analysis_rev3.py",
+  "analysis_rev3_20261124/tests/test_analysis_rev3.py",
+  "exam_actions_20261121/tests/test_stage2_launch.py"
+ ],
+ "pinned_files_unchanged": 71,
+ "effect_on_running_job": "none: no changed file is executed by the Stage 2 queue process or any episode worker; the running job loaded its code before the changes and a resume verifies the revised hashes",
+ "codex_verification": null
+}

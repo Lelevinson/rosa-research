@@ -1821,6 +1821,7 @@ dependencies = [
     { name = "python-dotenv", version = "1.2.4", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.10'" },
     { name = "pyyaml" },
     { name = "rich" },
+    { name = "rosa-llm", extra = ["langchain"], marker = "python_full_version >= '3.11'" },
 ]
 
 [package.optional-dependencies]
@@ -1872,6 +1873,7 @@ requires-dist = [
     { name = "python-dotenv", specifier = ">=1.0.1" },
     { name = "pyyaml", specifier = "==6.0.1" },
     { name = "rich" },
+    { name = "rosa-llm", extras = ["langchain"], marker = "python_full_version >= '3.11'", specifier = "==0.1.0" },
 ]
 provides-extras = ["anthropic", "ollama", "all"]
 
@@ -4747,6 +4749,25 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/c0/8f/0722ca900cc807c13a6a0c696dacf35430f72e0ec571c4275d2371fca3e9/rich-15.0.0.tar.gz", hash = "sha256:edd07a4824c6b40189fb7ac9bc4c52536e9780fbbfbddf6f1e2502c31b068c36", size = 230680, upload-time = "2026-04-12T08:24:00.75Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/82/3b/64d4899d73f91ba49a8c18a8ff3f0ea8f1c1d75481760df8c68ef5235bf5/rich-15.0.0-py3-none-any.whl", hash = "sha256:33bd4ef74232fb73fe9279a257718407f169c09b78a87ad3d296f548e27de0bb", size = 310654, upload-time = "2026-04-12T08:24:02.83Z" },
+]
+
+[[package]]
+name = "rosa-llm"
+version = "0.1.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "httpx" },
+    { name = "pyjwt", extra = ["crypto"] },
+    { name = "python-dotenv", version = "1.2.4", source = { registry = "https://pypi.org/simple" } },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/05/ec/8e6353da7b8d153a71cf1afb391a36d60de7b3b20b4971856e4264fd486b/rosa_llm-0.1.0.tar.gz", hash = "sha256:34a24283fc8c0500bcc41c997bd462749fefdb7ca244f1fbfba95b90783640a5", size = 47761, upload-time = "2026-10-25T17:03:15.328Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/e3/09/77f8b56bafc61986332ed8b2ce6b9683edc967a9f9d3854688831deca211/rosa_llm-0.1.0-py3-none-any.whl", hash = "sha256:1a43f50861310c2bd87af05552a7921d2f493ca29c292b604db5c3dd598f0f06", size = 46020, upload-time = "2026-10-25T17:03:13.972Z" },
+]
+
+[package.optional-dependencies]
+langchain = [
+    { name = "langchain-core" },
 ]
 
 [[package]]
