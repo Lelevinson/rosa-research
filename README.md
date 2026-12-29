@@ -6,6 +6,7 @@ ROSA-Lite does not train or change the model. It only changes how the model and 
 
 **Main result:** on 76 held-out ROS questions with four small local models, ROSA-Lite used 0.62 times the tokens of a tuned version of ROSA and was not less correct.
 **Main limit:** on two outside benchmarks it also used fewer tokens, but it was **not** more accurate.
+**How we tested:** [the tasks of Stages 1 to 3, with practice examples](TASKS.md).
 
 ![ROSA-Lite in one picture: a short tool menu, errors returned as text, a structured finish and a name rewrite around the normal ROSA loop](docs/figures/rosa_lite_overview.png)
 
@@ -66,6 +67,8 @@ Models: `lfm3:1.7b`, `bonsai-2:4b`, `qwen3.5:9b` and `gpt-oss:20b`, run locally 
 | RoboEval | original ROSA | 19 / 18 of 84 | +1.2 (-7.1 to +11.9) | 0.61 (0.43 to 0.88) |
 | ALFWorld, 108 household games | ROSA-tuned | 74 / 90 of 432 | **-3.7** (-7.9 to +0.2) | 0.44 (0.40 to 0.48) |
 | ALFWorld | original ROSA | 74 / 83 of 432 | **-2.1** (-6.0 to +1.9) | 0.59 (0.53 to 0.66) |
+
+What the tasks of Stages 1 to 3 are, who made them and what counts as solved: [TASKS.md](TASKS.md).
 
 The test fixed in advance was the first row: not more than 5 points worse, and fewer than 0.80 times the tokens. It passed on both computers.
 
